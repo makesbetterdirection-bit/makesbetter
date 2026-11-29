@@ -232,7 +232,7 @@ def sol(book, today):
 def yahoo_fill(book, today):
     """공시를 못 읽은 종목: 배당락이 지난 뒤 야후 기록으로 금액만 채운다(날짜는 규칙·예정 그대로)."""
     for (code, ym), e in list(book.ev.items()):
-        if e.get("amt") is not None or date.fromisoformat(e["rec"]) > today:
+        if e.get("amt") is not None or add_biz(date.fromisoformat(e["rec"]), -1) > today:   # 배당락일(기준일 1영업일 전)이 지나면 조회
             continue
         try:
             for d, amt in from_yahoo(code)["divs"] or []:
