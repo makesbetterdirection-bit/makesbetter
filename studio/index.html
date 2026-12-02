@@ -773,7 +773,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <script>document.documentElement.classList.add('js')</script>
 <style>/* v11 hero order + tagline + footer line */
 .hero .tagl{font-family:var(--text);letter-spacing:-.03em}
-.js .hero .tagl{opacity:0;transition:opacity .9s ease}
+.js .hero .tagl{opacity:0;transition:opacity .45s ease}
 .js .hero .tagl.on{opacity:1}
 footer .nomagic{font-family:var(--display);font-size:16px;line-height:22px;letter-spacing:-.02em;color:rgba(255,255,255,.55);margin:0 0 20px}
 @media (prefers-reduced-motion:reduce){.js .hero .tagl{opacity:1;transition:none}}
@@ -784,7 +784,7 @@ footer .nomagic{font-family:var(--display);font-size:16px;line-height:22px;lette
 .js .hero h1.engd .ch{opacity:1!important;filter:none!important;transform:none!important;color:transparent!important;transition:none!important}
 .hero h1 > span:first-child{font-weight:700;letter-spacing:-.035em}
 .hero .nomagic{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:1;margin:0 auto;padding:0 var(--gr,20px) 0 var(--g,20px);max-width:560px;font-family:var(--display);font-size:14px;line-height:20px;letter-spacing:-.01em;color:#8A8A8A}
-.js .hero .nomagic{opacity:0;transition:opacity 1s ease}
+.js .hero .nomagic{opacity:0;transition:opacity .5s ease}
 .js .hero .nomagic.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.js .hero .nomagic{opacity:1;transition:none}}
 </style><style>/* 섹션 제목이 아이폰에서 두 줄로 꺾이지 않게 */
@@ -1923,10 +1923,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&view.classL
     if(rm||still){em.style.setProperty('opacity','1','important');done&&done();return}
     var pen=d.createElement('span');pen.className='pen-fly';pen.textContent=em.textContent;w.appendChild(pen);
     var place=function(x,y){pen.style.transform='translate('+(x-fs*.08)+'px,'+(y-fs*1.02)+'px)'};
-    place(ux0,uy);pen.style.transition='opacity .35s ease';requestAnimationFrame(function(){pen.style.opacity='1'});
-    setTimeout(function(){tween(780,function(t){var e=inout(t);l.style.strokeDashoffset=Ln*(1-e);place(ux0+(ux1-ux0)*e,uy)},function(){
+    place(ux0,uy);pen.style.transition='opacity .18s ease';requestAnimationFrame(function(){pen.style.opacity='1'});
+    setTimeout(function(){tween(390,function(t){var e=inout(t);l.style.strokeDashoffset=Ln*(1-e);place(ux0+(ux1-ux0)*e,uy)},function(){
       var bx=er.left-wr.left+fs*.08,by=er.top-wr.top+fs*1.02-fs*.02,ax=ux1,ay=uy;
-      tween(520,function(t){var e=ease(t);place(ax+(bx-ax)*e,ay+(by-ay)*e)},function(){em.style.setProperty('opacity','1','important');pen.remove();done&&done()})})},380);
+      tween(260,function(t){var e=ease(t);place(ax+(bx-ax)*e,ay+(by-ay)*e)},function(){em.style.setProperty('opacity','1','important');pen.remove();done&&done()})})},190);
   }
 
   /* --- 순서 --- */
@@ -1938,19 +1938,19 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&view.classL
     if(rm){settle();underline();tl&&tl.classList.add('on');nm&&nm.classList.add('on');finished=true;return}
     LIGHT.a=A0;LIGHT.alt=0;drawAll();
     // 1) 빛: 왼쪽에서 낮게 깔렸다가 왼쪽 위로 떠오름 → 홈 속 그림자가 짧아지며 돌아감
-    tween(2800,function(t){var e=inout(t);LIGHT.a=A0+(A1-A0)*e;LIGHT.alt=e;drawAll()});
+    tween(1400,function(t){var e=inout(t);LIGHT.a=A0+(A1-A0)*e;LIGHT.alt=e;drawAll()});
     // 2) Cash Flow 솟고, Design·Studio 눌림 (살짝 넘쳤다가 자리)
     S.L.forEach(function(g,i){setTimeout(function(){
-      tween(950,function(t){g.k=t<.7?ease(t/.7)*1.16:1.16-.16*inout((t-.7)/.3);draw(g)},function(){g.k=1;draw(g)})},i*200)});
+      tween(475,function(t){g.k=t<.7?ease(t/.7)*1.16:1.16-.16*inout((t-.7)/.3);draw(g)},function(){g.k=1;draw(g)})},i*100)});
     // 3) Cash Flow: 건반을 치듯 글자마다 눌리며 검게 채워짐 (Cash · Flow 사이 한 박자 쉼)
-    var K=S.L[0]&&S.L[0].keys,beat=[0,95,190,285,450,545,640,735];
+    var K=S.L[0]&&S.L[0].keys,beat=[0,48,95,143,225,273,320,368];
     if(K)K.forEach(function(q,i){setTimeout(function(){
-      tween(70,function(t){q.p=ease(t);q.ink=Math.max(q.ink,ease(t));S.L[0].ink=K.reduce(function(a,b){return a+b.ink},0)/K.length;draw(S.L[0])},function(){
-        tween(240,function(t){q.p=1-inout(t);draw(S.L[0])},function(){q.p=0;draw(S.L[0])})})},2100+(beat[i]!=null?beat[i]:i*95))});
+      tween(35,function(t){q.p=ease(t);q.ink=Math.max(q.ink,ease(t));S.L[0].ink=K.reduce(function(a,b){return a+b.ink},0)/K.length;draw(S.L[0])},function(){
+        tween(120,function(t){q.p=1-inout(t);draw(S.L[0])},function(){q.p=0;draw(S.L[0])})})},1050+(beat[i]!=null?beat[i]:i*48))});
     // 4) Design·Studio: 잉크가 왼쪽부터 흘러 채움
-    S.L.forEach(function(g,i){if(i===0)return;setTimeout(function(){tween(900,function(t){g.ink=inout(t);draw(g)},function(){g.ink=1;draw(g)})},2950+(i-1)*220)});
+    S.L.forEach(function(g,i){if(i===0)return;setTimeout(function(){tween(450,function(t){g.ink=inout(t);draw(g)},function(){g.ink=1;draw(g)})},1475+(i-1)*110)});
     // 5) 만년필 밑줄 → 태그라인 → No magic
-    setTimeout(function(){underline(function(){finished=true;if(need)rebuild();setTimeout(function(){tl&&tl.classList.add('on')},150);setTimeout(function(){nm&&nm.classList.add('on')},700)})},3900);
+    setTimeout(function(){underline(function(){finished=true;if(need)rebuild();setTimeout(function(){tl&&tl.classList.add('on')},75);setTimeout(function(){nm&&nm.classList.add('on')},350)})},1950);
   }
   // 글꼴이 다 도착한 뒤 시작 (늦으면 최대 2.5초까지만 기다림)
   function afterFonts(cb){var ok=false,f=function(){if(!ok){ok=true;cb()}};if(d.fonts&&d.fonts.ready)d.fonts.ready.then(f);setTimeout(f,2500)}
