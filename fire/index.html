@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>내 파이어 나이 계산기 | MAKESBETTER</title>
+<meta name="description" content="나이, 실수령, 저축 세 가지로 내 파이어 나이를 바로 계산해요.">
+<meta property="og:title" content="내 파이어 나이 계산기">
+<meta property="og:description" content="세 가지 숫자로, 회사를 떠날 수 있는 나이를 계산해요.">
+<meta name="theme-color" content="#F4F4F4">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#F4F4F4;--card:#fff;--ink:#141414;--g1:#555;--g2:#888;--g3:#BBB;--ln:#E6E6E6;--red:#CA0101;--redbg:#FBEDED;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;font-size:16px;line-height:1.6;letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.col{max-width:480px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px)) 56px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0 0;font-size:12px;font-weight:800;letter-spacing:.18em}
+.top span:last-child{color:var(--g2);font-weight:600;letter-spacing:.04em}
+.tag{display:inline-block;margin-top:34px;background:var(--red);color:#fff;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:6px}
+h1{margin-top:14px;font-size:min(30px,8vw);line-height:1.32;font-weight:800;letter-spacing:-.045em}
+.lead{margin-top:12px;font-size:15.5px;color:var(--g1)}
+
+.card{margin-top:22px;background:var(--card);border-radius:18px;padding:22px 20px}
+.f{display:block;padding:12px 0;border-bottom:1px solid var(--ln)}
+.f:first-child{padding-top:0}.f:last-of-type{border-bottom:0}
+.f .lb{display:flex;justify-content:space-between;font-size:14.5px;font-weight:700}
+.f .lb small{font-weight:500;color:var(--g2);font-size:12.5px}
+.in{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.in input{flex:1;min-width:0;border:0;border-bottom:2px solid var(--ink);background:none;font:inherit;font-size:26px;font-weight:700;padding:2px 0 4px;color:var(--ink);font-variant-numeric:tabular-nums;border-radius:0;-webkit-appearance:none;appearance:none}
+.in input::placeholder{color:var(--g3);font-weight:600}
+.in input:focus{outline:0;border-bottom-color:var(--red)}
+.in .u{font-size:16px;font-weight:600;color:var(--g1)}
+.go{display:block;width:100%;margin-top:18px;border:0;border-radius:14px;background:var(--red);color:#fff;font:inherit;font-size:17px;font-weight:800;padding:17px;cursor:pointer}
+.go:focus-visible,.kk:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.err{margin-top:12px;font-size:14px;color:var(--red);font-weight:600;min-height:1px}
+
+#out{display:none}
+#out.on{display:block}
+.res{margin-top:26px;background:var(--card);border-radius:18px;padding:26px 20px 22px;text-align:center}
+.res .k{font-size:14.5px;color:var(--g1);font-weight:600}
+.res .age{margin-top:4px;font-size:64px;line-height:1.1;font-weight:800;color:var(--red);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.res .age small{font-size:26px;margin-left:2px}
+.res .yr{margin-top:6px;font-size:16px;font-weight:700}
+.rows{margin-top:18px;border-top:1px solid var(--ln);text-align:left}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:14.5px;color:var(--g1);font-weight:600}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.row b{font-size:17px;color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+h2{margin-top:38px;font-size:21px;line-height:1.4;font-weight:800;letter-spacing:-.04em}
+.sub{margin-top:6px;font-size:14.5px;color:var(--g1)}
+.box{margin-top:14px;background:var(--card);border-radius:18px;padding:6px 20px}
+.box .row:first-child{padding-top:14px}.box .row:last-child{padding-bottom:14px}
+.row.hi,.row.hi b{color:var(--red)}
+.row .t{display:block}
+.row .t small{display:block;font-size:12.5px;color:var(--g2);font-weight:500}
+
+.cmp{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{background:var(--card);border-radius:18px;padding:18px 16px;text-align:center}
+.cmp .n{font-size:13px;color:var(--g1);font-weight:700}
+.cmp .v{margin-top:6px;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.cmp .v small{font-size:15px;font-weight:700}
+.cmp .hi{background:var(--redbg)}
+.cmp .hi .v{color:var(--red)}
+.ins{margin-top:14px;padding-left:14px;border-left:4px solid var(--red);font-size:16px;font-weight:700;line-height:1.55}
+
+.cta{margin-top:40px;background:var(--red);color:#fff;border-radius:20px;padding:26px 20px 22px}
+.cta h3{font-size:21px;line-height:1.4;font-weight:800;letter-spacing:-.04em}
+.cta p{margin-top:8px;font-size:14.5px;opacity:.92}
+.kk{display:block;margin-top:18px;background:#fff;color:var(--red);border-radius:12px;text-align:center;font-size:16.5px;font-weight:800;padding:15px}
+.cta .s{margin-top:10px;font-size:12.5px;opacity:.85;text-align:center}
+
+.src{margin-top:28px;font-size:12px;line-height:1.7;color:var(--g2)}
+.src li{list-style:none;padding-left:10px;text-indent:-10px}
+.src li:before{content:"· "}
+</style>
+</head>
+<body>
+<main class="col">
+  <div class="top"><span>MAKES·BETTER</span><span>현실 파이어 PART 02</span></div>
+  <span class="tag">파이어 나이 계산기</span>
+  <h1>세 가지 숫자로,<br>내 파이어 나이를 찾아요</h1>
+  <p class="lead">회사를 떠나도 배당으로 생활비가 나오는 나이를 계산해요.</p>
+
+  <form class="card" id="f" novalidate>
+    <label class="f"><span class="lb">① 지금 나이</span>
+      <span class="in"><input id="age" inputmode="numeric" placeholder="35" autocomplete="off"><span class="u">살</span></span></label>
+    <label class="f"><span class="lb">② 한 달 실수령 <small>세금 떼고 받는 월급</small></span>
+      <span class="in"><input id="inc" inputmode="numeric" placeholder="300" autocomplete="off"><span class="u">만 원</span></span></label>
+    <label class="f"><span class="lb">③ 한 달 저축·투자 <small>적금·연금·투자 모두</small></span>
+      <span class="in"><input id="sav" inputmode="numeric" placeholder="90" autocomplete="off"><span class="u">만 원</span></span></label>
+    <label class="f"><span class="lb">지금까지 모은 돈 <small>없으면 비워 두세요</small></span>
+      <span class="in"><input id="has" inputmode="numeric" placeholder="0" autocomplete="off"><span class="u">만 원</span></span></label>
+    <button class="go" type="submit">내 파이어 나이 계산하기</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <section id="out" aria-live="polite">
+    <div class="res">
+      <div class="k">내 파이어 나이</div>
+      <div class="age"><span id="rAge">-</span><small>살</small></div>
+      <div class="yr" id="rYr"></div>
+      <div class="rows">
+        <div class="row"><span>저축률</span><b id="rRate"></b></div>
+        <div class="row"><span>한 달 생활비</span><b id="rSpend"></b></div>
+        <div class="row"><span>필요한 돈 (생활비 × 25)</span><b id="rNeed"></b></div>
+      </div>
+    </div>
+
+    <h2>저축률을 조금만 올리면</h2>
+    <p class="sub">한 달에 더 남기는 돈이 은퇴 나이를 당겨요.</p>
+    <div class="box" id="up"></div>
+
+    <h2>자유는 한 번에 오지 않고<br>하나씩 와요</h2>
+    <p class="sub">모은 돈에서 연 4% 배당이 나온다면</p>
+    <div class="box" id="steps"></div>
+
+    <h2>같은 1억, 매달 받는 돈이 달라요</h2>
+    <div class="cmp">
+      <div><div class="n">연 4% 기준</div><div class="v">33<small>만 원</small></div></div>
+      <div class="hi"><div class="n">메이크스베러 7.2</div><div class="v">약 85<small>만 원</small></div></div>
+    </div>
+    <p class="ins" id="rCmp"></p>
+
+    <div class="cta">
+      <h3>내 숫자로 만든<br>1:1 파이어 설계를 받아 보세요</h3>
+      <p>카카오 채널로 이 계산 결과를 보내 주시면, 월배당 첫 단계까지 함께 답장드려요.</p>
+      <a class="kk" href="https://pf.kakao.com/_eETXxj" target="_blank" rel="noopener">카카오 채널로 1:1 파이어 설계 신청</a>
+      <div class="s">신청하신 순서대로 차례차례 답장드려요.</div>
+    </div>
+  </section>
+
+  <ul class="src">
+    <li>파이어 나이: 물가를 뺀 수익 연 5%로 굴려, 모은 돈이 한 달 생활비 × 12 × 25에 닿는 시점 (Mr. Money Mustache 2012 계산 방식)</li>
+    <li>생활비의 25배 = 배당 연 4%로 생활비를 받는 기준 · 세전</li>
+    <li>메이크스베러 7.2(makesbetter7.ver2) 1억당 월 약 85만 원은 구성 ETF 평균 분배율(월 약 0.85%, 2026.9.23 기준)을 비중대로 계산한 세전 값이에요. 분배금은 매달 바뀌고 원금도 오르내려요.</li>
+    <li>본 계산은 정보 제공용이며 투자 권유가 아닙니다.</li>
+  </ul>
+</main>
+<script>
+(function(){
+  var R=0.05, MULT=25;
+  var $=function(id){return document.getElementById(id)};
+  function num(id){var v=($(id).value||"").replace(/[^0-9.]/g,"");return v===""?NaN:parseFloat(v)}
+  function man(v){ // 만 원 단위 → 읽기 쉬운 금액
+    v=Math.round(v);
+    if(v>=10000){var e=Math.floor(v/10000),m=Math.round((v%10000)/100)*100;if(m===10000){e++;m=0}
+      return e+"억"+(m?" "+m.toLocaleString("ko-KR")+"만":"")+" 원"}
+    return v.toLocaleString("ko-KR")+"만 원"}
+  // 연 단위: 처음 has(만 원), 매년 12*sav 적립, 목표 target에 닿는 햇수
+  function years(has,sav,target){
+    if(has>=target) return 0;
+    var S=sav*12;
+    if(S<=0) return Infinity;
+    return Math.log((target*R+S)/(has*R+S))/Math.log(1+R);
+  }
+  function yrTxt(n){return n<1?"1년 안에":"약 "+Math.round(n)+"년 뒤"}
+  function calc(e){
+    if(e) e.preventDefault();
+    var age=num("age"),inc=num("inc"),sav=num("sav"),has=num("has");if(isNaN(has))has=0;
+    var err=$("err");err.textContent="";
+    if(isNaN(age)||age<15||age>80){err.textContent="지금 나이를 확인해 주세요.";return}
+    if(isNaN(inc)||inc<=0){err.textContent="한 달 실수령을 만 원 단위로 적어 주세요. (예: 300)";return}
+    if(isNaN(sav)||sav<=0){err.textContent="한 달에 모으는 돈이 있어야 계산할 수 있어요.";return}
+    if(sav>=inc){err.textContent="한 달 저축은 실수령보다 적게 적어 주세요.";return}
+    var spend=inc-sav, target=spend*12*MULT, n=years(has,sav,target), rate=sav/inc*100;
+    var fa=age+Math.round(n);
+    $("rAge").textContent=n===0?age:fa;
+    $("rYr").textContent=n===0?"이미 파이어 숫자에 닿았어요":"지금부터 "+yrTxt(n);
+    $("rRate").textContent=Math.round(rate)+"%";
+    $("rSpend").textContent=man(spend);
+    $("rNeed").textContent=man(target);
+
+    // 저축률 +10%p, +20%p
+    var up="",base=Math.round(rate);
+    [10,20].forEach(function(p){
+      var r2=base+p; if(r2>=95) return;
+      var s2=inc*r2/100, sp2=inc-s2, n2=years(has,s2,sp2*12*MULT), d=Math.round(n)-Math.round(n2);
+      up+='<div class="row'+(p===10?' hi':'')+'"><span class="t">저축률 '+r2+'%<small>한 달 '+man(s2-sav)+' 더 남기면</small></span><b>'+(age+Math.round(n2))+'살'+(d>0?' · '+d+'년 당겨요':'')+'</b></div>';
+    });
+    $("up").innerHTML=up||'<div class="row"><span>이미 아주 높은 저축률이에요.</span><b></b></div>';
+
+    // 하나씩 오는 자유: 월배당 10만 / 50만 / 생활비 전체
+    var st=[[10,"월배당 10만 원 · 통신비가 사라져요"],[50,"월배당 50만 원 · 관리비와 공과금이 사라져요"]].filter(function(x){return x[0]<spend});
+    st.push([spend,"월배당 "+man(spend)+" · 회사가 선택이 돼요"]);
+    $("steps").innerHTML=st.map(function(x,i){
+      var need=x[0]*12/0.04, ny=years(has,sav,need), last=i===st.length-1;
+      return '<div class="row'+(last?' hi':'')+'"><span class="t">'+x[1]+'<small>모은 돈 '+man(need)+'</small></span><b>'+(ny===0?'이미 닿았어요':(age+Math.round(ny))+'살')+'</b></div>';
+    }).join("");
+
+    // 1억 비교 → 내 목표 금액에 대입
+    $("rCmp").innerHTML="같은 돈을 모아도, 어디에 심느냐에 따라<br>매달 받는 돈이 달라져요.<br>7.2 안에 무엇이 있는지는<br>PART 03(12월 9일 수)에서 보여 드려요.";
+
+    var o=$("out");o.classList.add("on");
+    setTimeout(function(){o.scrollIntoView({behavior:"smooth",block:"start"})},50);
+  }
+  $("f").addEventListener("submit",calc);
+})();
+</script>
+</body>
+</html>
