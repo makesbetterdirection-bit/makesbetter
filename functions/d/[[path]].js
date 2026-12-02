@@ -13,7 +13,7 @@ export async function onRequest({ request, env, next }) {
   const res = await env.ASSETS.fetch(new Request(new URL("/d/", url), request));
   const by = (url.searchParams.get("by") || "").replace(/\s+/g, "").slice(0, 10);
   // mbkr.my/lee(이종호 본인이 보내는 /d/lee, by 없음)만 JONGHO.LEE 흑백 사진 + 이름 아래 빨간 MAKESBETTER 로고(12/2). 지인이 보낸 /d/lee?by=·현대차판·다른 디렉터는 그대로
-  const img = `${url.origin}/d/og/${k === "lee" && !by ? "lee-1202c" : MALE.has(k) ? "m-1117" : "f-1117b"}.jpg`;
+  const img = `${url.origin}/d/og/${k === "lee" && !by ? "lee-1202d" : MALE.has(k) ? "m-1117" : "f-1117b"}.jpg`;
   const title = by ? `${esc(by)} 님이 보낸 초대장` : `${NAMES[k]} 디렉터의 초대장`;
   const desc = k === "lee1" ? "현대자동차\u2028퇴직연금 DC & IRP 상담 신청" : by ? `${NAMES[k]} 디렉터 · 메이크스베러` : "MAKES.BETTER\u2028현금흐름을 디자인하다";
   return new HTMLRewriter()
