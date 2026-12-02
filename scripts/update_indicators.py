@@ -99,7 +99,15 @@ def build():
             failed.append(key)
             log("FAIL", key, e)
 
-    put("US2Y|美 2년물", lambda: bp_item(yahoo("2YY=F", "3mo")))
+    def us2y():
+        # 야후 2YY=F(2년물 선물 수익률)가 막히는 날이 있어 FRED DGS2(재무부 2년물)로 대신한다
+        try:
+            return bp_item(yahoo("2YY=F", "3mo"))
+        except Exception as e:  # noqa: BLE001
+            log("US2Y 야후 실패 → FRED DGS2", e)
+            return bp_item(fred("DGS2"))
+
+    put("US2Y|美 2년물", us2y)
     put("US10Y|美 10년물", lambda: bp_item(yahoo("%5ETNX", "3mo")))
     put("US30Y|美 30년물", lambda: bp_item(yahoo("%5ETYX", "3mo")))
 
