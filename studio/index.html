@@ -238,6 +238,24 @@ footer .fine{margin-top:64px;display:grid;row-gap:8px;color:var(--dark-sub);font
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
 .chips button{height:40px;border-radius:20px;border:0;background:#F2F2F2;font-size:14px;font-weight:500;cursor:pointer;letter-spacing:-.02em}
 .chips button.on{background:var(--ink);color:#fff}
+/* 금액 입력 유도 */
+.amt-in{position:relative}
+.amt-in input::placeholder{color:#C4C4C4;font-size:28px;letter-spacing:-.03em}
+.amt-card.nudge{position:relative;box-shadow:0 0 0 2px #FF5A1F inset;animation:amtGlow 2s ease-in-out infinite}
+@keyframes amtGlow{0%,100%{box-shadow:0 0 0 2px #FF5A1F inset,0 0 0 0 rgba(255,90,31,.35)}50%{box-shadow:0 0 0 2px #FF5A1F inset,0 0 0 10px rgba(255,90,31,0)}}
+.amt-card.nudge .amt-in{border-bottom-color:#FF5A1F}
+.amt-in .caret{display:none}
+.amt-card.nudge .amt-in input:not(:focus)+.caret{display:block;position:absolute;left:2px;top:6px;width:2px;height:34px;background:#FF5A1F;animation:caretB 1s steps(1) infinite}
+@keyframes caretB{50%{opacity:0}}
+.amt-card.nudge .amt-in input:not(:focus){padding-left:10px}
+.amt-hint{display:none;margin-top:12px;font-size:14px;font-weight:600;color:#FF5A1F;letter-spacing:-.02em}
+.amt-card.nudge .amt-hint{display:flex;align-items:center;gap:6px}
+.amt-hint .hand{display:inline-block;animation:handB 1.2s ease-in-out infinite}
+@keyframes handB{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#picks.noamt .amt-card~.card{opacity:.35;filter:grayscale(1);pointer-events:none;transition:opacity .4s}
+#picks .amt-card~.card{transition:opacity .4s,filter .4s}
+@media (prefers-reduced-motion:reduce){.amt-card.nudge,.amt-hint .hand,.amt-in .caret{animation:none!important}}
+
 .frac{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px}
 .frac small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
 .sw{position:relative;flex:none;width:52px;height:32px;border-radius:16px;border:0;background:#D6D6D6;cursor:pointer;padding:0;transition:background .2s}
@@ -995,10 +1013,11 @@ html.nohero #signal a.btn::after{background:linear-gradient(100deg,transparent 3
 
     <div class="card pk-st" id="pkState"></div>
 
-    <div class="card amt-card">
+    <div class="card amt-card nudge" id="amtCard">
       <label class="mono lab" for="amt">월배당 수령 금액</label>
-      <div class="amt-in"><input id="amt" inputmode="numeric" autocomplete="off" value="1,000,000" aria-describedby="amtHelp"><span>원</span></div>
-      <div class="chips" id="chips"><button type="button" data-v="300000">30만</button><button type="button" data-v="500000">50만</button><button type="button" data-v="1000000" class="on">100만</button><button type="button" data-v="3000000">300만</button></div>
+      <div class="amt-in"><input id="amt" inputmode="numeric" autocomplete="off" value="" placeholder="받은 금액 입력" aria-describedby="amtHelp"><i class="caret" aria-hidden="true"></i><span>원</span></div>
+      <p class="amt-hint" id="amtHint"><span class="hand" aria-hidden="true">👆</span>이번 달 받은 월배당금을 넣어 보세요</p>
+      <div class="chips" id="chips"><button type="button" data-v="300000">30만</button><button type="button" data-v="500000">50만</button><button type="button" data-v="1000000">100만</button><button type="button" data-v="3000000">300만</button></div>
       <div class="frac"><span id="amtHelp">소수점 매수<small>증권사 소수점 거래를 쓸 때</small></span><button type="button" class="sw" id="frac" role="switch" aria-checked="false" aria-label="소수점 매수"></button></div>
     </div>
 
@@ -1462,7 +1481,7 @@ $('#sigList').innerHTML=rowsHome.map(function(x){return '<li><span class="pill '
 
 // ---------- view
 var DN={'488770':'머니마켓','332610':'미국단기회사채','494300':'나스닥100커버드콜','441640':'미국배당커버드콜','0022T0':'국제금커버드콜','480030':'미국500커버드콜','473330':'미국30년국채커버드콜','498400':'200위클리커버드콜','0036R0':'휴머노이드로봇','485690':'AI밸류체인','497570':'필라AI반도체'};
-var view=$('#picks'),amount=1000000,frac=false,openSet={};
+var view=$('#picks'),amount=0,frac=false,openSet={};
 var PXLABEL=ASOF.replace('2026.','').replace(' 장마감','')+' 종가';
 function spark(s){var W=300,Hh=40,mn=Math.min.apply(null,s),mx=Math.max.apply(null,s),n=s.length;
   var d=s.map(function(v,i){return (i?'L':'M')+(i/(n-1)*W).toFixed(1)+' '+(3+(mx-v)/(mx-mn||1)*(Hh-6)).toFixed(1)}).join(' ');
@@ -1502,7 +1521,7 @@ function render(){
   var won=function(v){return v%10000===0?fmt(v/10000)+'만원':fmt(v)+'원'};
   render.text='[베러 추천 ETF]\n'+(window.__RV?window.__RV.copyLine:'')+'가격 '+PXLABEL+' 기준\n\n* 월배당 수령 '+won(amount)+'\n\n'+ol.map(function(r){return r.brand+' '+DN[r.code]+'\n'+r.code+' | '+r.qty+'주'}).join('\n\n')+'\n\n매수 '+fmt(spent)+'원 · 남는 돈 '+fmt(left)+'원';
 }
-render();
+render();view.classList.add('noamt');
 // ---------- 성과 기록 (Key facts) — 홈 카드와 #verify 공용
 (function(){
   var SN={"강":"확대","보류":"축소"};
@@ -1583,7 +1602,7 @@ render();
 $('#groups').addEventListener('click',function(e){var b=e.target.closest('.et > button');if(!b)return;var et=b.parentNode,c=et.dataset.c;
   openSet[c]=!openSet[c];et.classList.toggle('open',openSet[c]);b.setAttribute('aria-expanded',String(openSet[c]))});
 var amt=$('#amt');
-function setAmt(v,src){amount=Math.max(0,Math.min(1e9,v||0));if(src!=='input'||document.activeElement!==amt)amt.value=fmt(amount);
+function setAmt(v,src){amount=Math.max(0,Math.min(1e9,v||0));if(src!=='input'||document.activeElement!==amt)amt.value=amount?fmt(amount):'';view.classList.toggle('noamt',!amount);$('#amtCard').classList.toggle('nudge',!amount);
   [].forEach.call(document.querySelectorAll('#chips button'),function(b){b.classList.toggle('on',+b.dataset.v===amount)});render()}
 amt.addEventListener('input',function(){var d=amt.value.replace(/[^0-9]/g,'');var v=+d||0;amt.value=d?fmt(Math.min(v,1e9)):'';setAmt(v,'input')});
 amt.addEventListener('focus',function(){setTimeout(function(){amt.select()},0)});
