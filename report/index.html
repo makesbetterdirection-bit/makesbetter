@@ -453,6 +453,20 @@ html,body{background:#0E0E0E}
 .bdend{font-size:18px;font-weight:700;line-height:1.5;color:var(--pl);letter-spacing:-.02em}
 .bdend em{font-style:normal;color:var(--sd)}
 .bdend small{display:block;margin-top:6px;font-size:13px;font-weight:500;color:var(--mt);letter-spacing:0}
+
+/* 바이더딥 차트 애니메이션 */
+.bd .bdline{stroke-dasharray:1;stroke-dashoffset:1}
+.play.bd .bdline,.bd.play .bdline{animation:bdDraw 1.6s cubic-bezier(.45,.05,.35,1) .3s forwards}
+@keyframes bdDraw{to{stroke-dashoffset:0}}
+.bd .bddot{transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0}
+.bd.play .bddot{animation:bdPop .45s cubic-bezier(.3,1.7,.5,1) var(--d) forwards}
+@keyframes bdPop{60%{transform:scale(1.5);opacity:1}to{transform:scale(1);opacity:1}}
+.bd .bdfc{opacity:0}
+.bd.play .bdfc{animation:bdFade .8s ease 4.7s forwards}
+@keyframes bdFade{to{opacity:1}}
+.bd .bdl span{opacity:0;transform:translateY(6px)}
+.bd.play .bdl span{animation:bdIn .4s ease var(--d) forwards}
+@keyframes bdIn{to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -613,11 +627,11 @@ html,body{background:#0E0E0E}
       <h2>베러는 지금,<br><span class="dim">나스닥을 나눠 사고 있어요.</span></h2>
       <div class="card bdc">
         <span class="ct">나스닥100 · 떨어질 때마다 나눠서 매수</span>
-        <svg viewBox="0 0 340 190" width="100%" style="display:block;overflow:visible" aria-label="나스닥100 10/1~12/1 종가와 매수 지점"><line x1="8" y1="21.9" x2="336" y2="21.9" stroke="#DCC09C" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/><text x="336" y="16.9" font-size="10" fill="#DCC09C" text-anchor="end" font-weight="600">전고점 31,224</text><line x1="8" y1="120.9" x2="300" y2="120.9" stroke="#8F8A82" stroke-width="1" stroke-dasharray="3 4" opacity=".8"/><text x="8" y="116.9" font-size="10" fill="#8F8A82" font-weight="600">−15%</text><line x1="8" y1="153.9" x2="300" y2="153.9" stroke="#E58A8F" stroke-width="1" stroke-dasharray="3 4" opacity=".8"/><text x="8" y="149.9" font-size="10" fill="#E58A8F" font-weight="600">−20%</text><polyline points="8.0,37.2 15.0,30.7 21.9,25.1 28.9,21.9 35.8,23.3 42.8,32.5 49.7,29.1 56.7,33.8 63.6,35.8 70.6,48.8 77.5,49.2 84.5,65.0 91.4,57.7 98.4,58.6 105.3,51.6 112.3,69.8 119.2,69.8 126.2,63.2 133.1,55.2 140.1,51.8 147.0,60.4 154.0,81.9 161.0,90.3 167.9,86.2 174.9,80.8 181.8,119.0 188.8,111.4 195.7,92.0 202.7,95.5 209.6,82.1 216.6,83.9 223.5,91.2 230.5,107.0 237.4,111.1 244.4,108.7 251.3,121.4 258.3,152.8 265.2,116.5 272.2,127.8 279.1,131.3 286.1,117.0 293.0,109.8 300.0,100.1" fill="none" stroke="#F2F1ED" stroke-width="2" stroke-linejoin="round"/><path d="M300.0,100.1 Q 320.0,70.1 336,21.9" fill="none" stroke="#DCC09C" stroke-width="1.5" stroke-dasharray="2 4"/><circle cx="181.8" cy="119.0" r="4.5" fill="#9E2233" stroke="#1F1F1F" stroke-width="1.5"/><circle cx="216.6" cy="83.9" r="4.5" fill="#9E2233" stroke="#1F1F1F" stroke-width="1.5"/><circle cx="230.5" cy="107.0" r="4.5" fill="#9E2233" stroke="#1F1F1F" stroke-width="1.5"/><circle cx="251.3" cy="121.4" r="4.5" fill="#9E2233" stroke="#1F1F1F" stroke-width="1.5"/><circle cx="258.3" cy="152.8" r="4.5" fill="#9E2233" stroke="#1F1F1F" stroke-width="1.5"/><circle cx="272.2" cy="127.8" r="4.5" fill="#9E2233" stroke="#1F1F1F" stroke-width="1.5"/><circle cx="300.0" cy="100.1" r="4.5" fill="#DCC09C" stroke="#1F1F1F" stroke-width="1.5"/><text x="8.0" y="186" font-size="10" fill="#8F8A82" text-anchor="start">10/1</text><text x="181.8" y="186" font-size="10" fill="#8F8A82" text-anchor="middle">11/5</text><text x="300.0" y="186" font-size="10" fill="#8F8A82" text-anchor="middle">12/1</text></svg>
+        <svg viewBox="0 0 340 190" width="100%" style="display:block;overflow:visible" aria-label="나스닥100 10/1~12/1 종가와 매수 지점"><line x1="8" y1="21.9" x2="336" y2="21.9" stroke="#DCC09C" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/><text x="336" y="16.9" font-size="10" fill="#DCC09C" text-anchor="end" font-weight="600">전고점 31,224</text><line x1="8" y1="120.9" x2="300" y2="120.9" stroke="#8F8A82" stroke-width="1" stroke-dasharray="3 4" opacity=".8"/><text x="8" y="116.9" font-size="10" fill="#8F8A82" font-weight="600">−15%</text><line x1="8" y1="153.9" x2="300" y2="153.9" stroke="#E58A8F" stroke-width="1" stroke-dasharray="3 4" opacity=".8"/><text x="8" y="149.9" font-size="10" fill="#E58A8F" font-weight="600">−20%</text><polyline class="bdline" pathLength="1" points="8.0,37.2 15.0,30.7 21.9,25.1 28.9,21.9 35.8,23.3 42.8,32.5 49.7,29.1 56.7,33.8 63.6,35.8 70.6,48.8 77.5,49.2 84.5,65.0 91.4,57.7 98.4,58.6 105.3,51.6 112.3,69.8 119.2,69.8 126.2,63.2 133.1,55.2 140.1,51.8 147.0,60.4 154.0,81.9 161.0,90.3 167.9,86.2 174.9,80.8 181.8,119.0 188.8,111.4 195.7,92.0 202.7,95.5 209.6,82.1 216.6,83.9 223.5,91.2 230.5,107.0 237.4,111.1 244.4,108.7 251.3,121.4 258.3,152.8 265.2,116.5 272.2,127.8 279.1,131.3 286.1,117.0 293.0,109.8 300.0,100.1" fill="none" stroke="#F2F1ED" stroke-width="2" stroke-linejoin="round"/><path class="bdfc" d="M300.0,100.1 Q 320.0,70.1 336,21.9" fill="none" stroke="#DCC09C" stroke-width="1.5" stroke-dasharray="2 4"/><circle class="bddot" style="--d:2.00s" cx="181.8" cy="119.0" r="4.5" fill="#9E2233" stroke="#1F1F1F" stroke-width="1.5"/><circle class="bddot" style="--d:2.38s" cx="216.6" cy="83.9" r="4.5" fill="#9E2233" stroke="#1F1F1F" stroke-width="1.5"/><circle class="bddot" style="--d:2.76s" cx="230.5" cy="107.0" r="4.5" fill="#9E2233" stroke="#1F1F1F" stroke-width="1.5"/><circle class="bddot" style="--d:3.14s" cx="251.3" cy="121.4" r="4.5" fill="#9E2233" stroke="#1F1F1F" stroke-width="1.5"/><circle class="bddot" style="--d:3.52s" cx="258.3" cy="152.8" r="4.5" fill="#9E2233" stroke="#1F1F1F" stroke-width="1.5"/><circle class="bddot" style="--d:3.90s" cx="272.2" cy="127.8" r="4.5" fill="#9E2233" stroke="#1F1F1F" stroke-width="1.5"/><circle class="bddot" style="--d:4.28s" cx="300.0" cy="100.1" r="4.5" fill="#DCC09C" stroke="#1F1F1F" stroke-width="1.5"/><text x="8.0" y="186" font-size="10" fill="#8F8A82" text-anchor="start">10/1</text><text x="181.8" y="186" font-size="10" fill="#8F8A82" text-anchor="middle">11/5</text><text x="300.0" y="186" font-size="10" fill="#8F8A82" text-anchor="middle">12/1</text></svg>
         <div class="bdl">
-          <span><i></i>11/6·9 <b>201만</b></span><span><i></i>11/13 <b>17만</b></span><span><i></i>11/17 <b>45만</b></span>
-          <span><i></i>11/20 <b>52만</b></span><span><i></i>11/23 <b>76만</b></span><span><i></i>11/25 <b>107만</b></span>
-          <span class="nx"><i></i>12/2 분배금 <b>45만</b></span>
+          <span style="--d:2.00s"><i></i>11/6·9 <b>201만</b></span><span style="--d:2.38s"><i></i>11/13 <b>17만</b></span><span style="--d:2.76s"><i></i>11/17 <b>45만</b></span>
+          <span style="--d:3.14s"><i></i>11/20 <b>52만</b></span><span style="--d:3.52s"><i></i>11/23 <b>76만</b></span><span style="--d:3.90s"><i></i>11/25 <b>107만</b></span>
+          <span style="--d:4.28s" class="nx"><i></i>12/2 분배금 <b>45만</b></span>
         </div>
         <div class="bds"><div><small>실제 계좌</small><b>연금저축</b></div><div><small>매수 횟수</small><b>7회</b></div><div><small>총 매수</small><b>542.7만원</b></div></div>
       </div>
