@@ -17,7 +17,7 @@ export async function onRequest({ request, env, next }) {
   const PHOTO = { lee: "lee-1202i", oh: "oh-1202", kang: "kang-1203" };
   const img = `${url.origin}/d/og/${PHOTO[k] && !by ? PHOTO[k] : MALE.has(k) ? "m-1117" : "f-1117b"}.jpg`;
   const title = by ? `${esc(by)} 님이 보낸 초대장` : `${NAMES[k]} 디렉터의 초대장`;
-  const desc = k === "lee1" ? "현대자동차\u2028퇴직연금 DC & IRP 상담 신청" : by ? `${NAMES[k]} 디렉터 · 메이크스베러` : "MAKES.BETTER\u2028현금흐름을 디자인하다";
+  const desc = k === "lee1" ? "현대자동차\u2028퇴직연금 DC & IRP 상담 신청" : by ? `${NAMES[k]} 디렉터 · 메이크스베러` : "메이크스베러\u2028현금흐름을 디자인하다";
   return new HTMLRewriter()
     .on('meta[property="og:title"]', { element(e) { e.setAttribute("content", title); } })
     .on('meta[property="og:description"]', { element(e) { e.setAttribute("content", desc); } })
