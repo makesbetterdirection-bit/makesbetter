@@ -768,7 +768,7 @@ html,body{background:#0E0E0E}
       [0,1,2,3].forEach(function(i){$('a'+i).classList.add('pend');});
       return;
     }
-    $('tot').innerHTML=won(D.total)+'<small>원</small>';
+    $('tot').innerHTML='<span class="nv" data-to="'+D.total+'" data-dec="0" data-pre="" data-suf="" data-ms="1600" data-wait="350">'+won(D.total)+'</span><small>원</small>';
     var d=D.total-D.prev;
     if(d>=0){$('dlt').style.display='';$('dlt').textContent='▲ 10월보다 '+won(d)+'원 더';}
     var b=$('b11');b.classList.remove('q');b.style.height=(D.total/3643944*100).toFixed(1)+'%';b.querySelector('span').textContent=Math.round(D.total/10000)+'만';
@@ -794,7 +794,7 @@ html,body{background:#0E0E0E}
       var to=+el.dataset.to,dec=+el.dataset.dec,pre=el.dataset.pre,suf=el.dataset.suf;
       var fmt=function(x){return (pre==='−'?'<span class="mn">−</span>':pre)+x.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;};
       el.innerHTML=fmt(0);
-      setTimeout(function(){var t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/1000),e=1-Math.pow(1-p,4);el.innerHTML=fmt(to*e);if(p<1)requestAnimationFrame(st);})(t0);},800+k*300);
+      setTimeout(function(){var t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/(+el.dataset.ms||1000)),e=1-Math.pow(1-p,4);el.innerHTML=fmt(to*e);if(p<1)requestAnimationFrame(st);})(t0);},el.dataset.wait?+el.dataset.wait:800+k*300);
     });
   };
   var mine=$('mine');
