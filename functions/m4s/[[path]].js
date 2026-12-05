@@ -3,7 +3,7 @@
 export async function onRequest({ request, env, next }) {
   const url = new URL(request.url);
   const m = /^\/m4s\/([a-z0-9][a-z0-9-]{1,39})\/?$/.exec(url.pathname);
-  if (!m || m[1] === "make") return next();
+  if (!m || m[1] === "make" || m[1] === "report") return next();
   let name = "";
   try {
     const r = env.DB && await env.DB.prepare("SELECT data FROM m4s_links WHERE code=?").bind(m[1]).first();

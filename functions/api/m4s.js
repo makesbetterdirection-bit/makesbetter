@@ -45,7 +45,7 @@ export async function onRequest({ request, env }) {
       return json({ ok: false, msg: "관리자 키가 맞지 않아요." }, 401);
     }
     const code = String(o.code || "").toLowerCase();
-    if (!CODE.test(code) || code === "make") return json({ ok: false, msg: "주소 코드는 영문 소문자·숫자·하이픈 2~40자" }, 400);
+    if (!CODE.test(code) || code === "make" || code === "report") return json({ ok: false, msg: "주소 코드는 영문 소문자·숫자·하이픈 2~40자" }, 400);
     if (o.delete) { await db.prepare("DELETE FROM m4s_links WHERE code=?").bind(code).run(); return json({ ok: true, deleted: code }); }
     const data = JSON.stringify(o.data || {});
     if (data.length > 20000) return json({ ok: false, msg: "too large" }, 400);

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A0A0B">
+<meta name="robots" content="noindex">
+<title>M4S 기준 확인 리포트 | MAKESBETTER</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&display=swap">
+<style>
+/* 디렉터 전용 리포트: 고객이 /m4s/ 에서 보낸 기준 확인을 한 장으로. 데이터는 주소 #d= 안에만 있음 */
+:root{--bk:#0A0A0B;--bk2:#141416;--bk3:#17171A;--wh:#F4F4F2;--g1:#DADAD6;--g2:#A0A0A3;--ln:rgba(255,255,255,.14);--red:#D11010;--up:#5FB37A;
+--en:"Inter Tight","Pretendard Variable",system-ui,sans-serif;--ko:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bk);color:var(--wh);font-family:var(--ko);font-size:15px;line-height:1.65;letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.col{max-width:720px;margin:0 auto;padding:28px 24px 80px}
+.en{font-family:var(--en);letter-spacing:.22em;font-size:12px;font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top button{background:none;border:1px solid var(--ln);color:var(--g1);font:13px var(--ko);padding:8px 12px;cursor:pointer}
+h1{margin-top:40px;font-size:min(34px,8vw);line-height:1.28;font-weight:400;letter-spacing:-.05em}h1 b{font-weight:800}
+.meta{margin-top:12px;color:var(--g2);font-size:13.5px}
+.kpi{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);border-left:1px solid var(--ln)}
+.kpi div{padding:16px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.kpi small{display:block;font-size:12px;color:var(--g2)}
+.kpi b{display:block;margin-top:6px;font-size:min(26px,6.4vw);font-weight:800;letter-spacing:-.04em}
+.kpi em{font-style:normal;font-size:12px;color:var(--g2)}
+.sec{margin-top:56px}
+.no{display:flex;align-items:center;gap:12px}.no:before{content:"";width:28px;height:2px;background:var(--red)}
+h2{margin-top:14px;font-size:22px;font-weight:400;letter-spacing:-.04em}h2 b{font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
+th{font-weight:400;font-size:12px;color:var(--g2);text-align:right;padding:0 0 8px}th:first-child{text-align:left}
+td{padding:11px 0;border-top:1px solid var(--ln);text-align:right;white-space:nowrap}
+td:first-child{text-align:left;white-space:normal}
+td small{display:block;font-size:12px;color:var(--g2);white-space:normal}
+.ch{font-weight:800}.up{color:var(--up)}.dn{color:var(--red)}.mu{color:var(--g2)}
+tr.tot td{font-weight:800;border-top:1px solid rgba(255,255,255,.4)}
+.box{margin-top:16px;padding:18px;background:var(--bk3);font-size:14.5px;line-height:1.7;color:var(--g1)}
+.box b{color:#fff}
+.wh{margin-top:16px;padding:22px;background:var(--wh);color:#0A0A0B}
+.wh small{font-size:13px;color:#55555a}.wh .big{margin-top:4px;font-size:min(34px,8vw);font-weight:800;letter-spacing:-.04em}
+.wh p{margin-top:6px;font-size:14px}
+.tag{display:inline-block;padding:2px 8px;font-size:12px;font-weight:700;border:1px solid var(--ln);color:var(--g2)}
+.tag.on{background:var(--red);border-color:var(--red);color:#fff}
+.todo li{list-style:none;padding:12px 0;border-top:1px solid var(--ln);display:flex;gap:12px}
+.todo li i{font-style:normal;font-family:var(--en);font-weight:700;font-size:12px;color:var(--red);padding-top:2px}
+.empty{margin-top:120px;text-align:center;color:var(--g2)}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--ln);font-size:12px;color:var(--g2)}
+@media(max-width:520px){.kpi{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff;color:#111}:root{--wh:#111;--g1:#333;--g2:#777;--ln:#ddd;--bk3:#f3f3f1}.top button{display:none}.wh{border:1px solid #111}td.ch,.kpi b,h1 b{color:#111}}
+</style>
+</head>
+<body>
+<div class="col" id="app"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const f=n=>n==null||isNaN(n)?'—':(n<0?'−':'')+Math.abs(Math.round(n*10)/10).toLocaleString('ko-KR');
+const eok=n=>n==null?'—':(Math.abs(n)>=10000?(n<0?'−':'')+Math.floor(Math.abs(n)/10000)+'억'+(Math.abs(n)%10000?' '+f(Math.abs(n)%10000):'')+'만':f(n)+'만');
+const sgn=n=>n==null?'':n>0?'+'+f(n):n<0?f(n):'±0';
+function dec(h){try{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))}catch(_){return null}}
+const raw=dec((location.hash.match(/d=([^&]+)/)||[])[1]||'');
+const R=raw&&(raw.report||raw);
+if(!R||!R.sq){$('app').innerHTML='<p class="empty">리포트 데이터가 없습니다. 접수 메일의 "리포트 열기" 버튼으로 들어와 주세요.</p>';}
+else{
+  document.title=`${R.n}님 M4S 기준 확인 리포트 | MAKESBETTER`;
+  const at=new Date(R.at),when=isNaN(at)?'':at.toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'});
+  const A=R.sq.map(x=>x.a!=null?x.a:x.b);
+  const surB=R.sq[0].b-R.sq[1].b-R.sq[2].b-R.sq[3].b, surA=A[0]-A[1]-A[2]-A[3];
+  const pmSum=R.goals.reduce((a,g)=>a+(g.pm||0),0);
+  const savCouple=A[3]+(R.sp||0);
+  const changed=R.sq.filter(x=>x.a!=null&&x.a!==x.b).length;
+  const cashB=R.cash.reduce((a,c)=>a+(c.b||0),0), cashA=R.cash.some(c=>c.a!=null)?R.cash.reduce((a,c)=>a+(c.a!=null?c.a:(c.b||0)),0):null;
+  let h=`<div class="top"><span class="en">MAKESBETTER · M4S REPORT</span><button onclick="print()">PDF로 저장</button></div>
+  <h1><b>${esc(R.n)}</b>님<br>M4S 기준 확인 리포트</h1>
+  <p class="meta">피드백 후 컨펌 · ${esc(when)} · 확인 서명 ${esc(R.sign||'-')} · 단위 만원</p>
+  <div class="kpi">
+   <div><small>월 남는 돈</small><b class="num ${surA<0?'dn':''}">${f(surA)}</b><em>지난 ${f(surB)}</em></div>
+   <div><small>부부 합산 저축</small><b class="num">${f(savCouple)}</b><em>본인 ${f(A[3])} + 배우자 ${R.sp!=null?f(R.sp):'미입력'}</em></div>
+   <div><small>재무목표 월 적립금 합계</small><b class="num">${pmSum?f(pmSum):'—'}</b><em>${R.goals.length}개 목표</em></div>
+  </div>`;
+  h+=`<section class="sec"><span class="no en">01</span><h2>Money 4 Square <b>${changed?changed+'칸 변경':'변경 없음'}</b></h2>
+  <table><thead><tr><th>항목</th><th>지난 기준</th><th>고객 확인</th><th>차이</th></tr></thead><tbody>${R.sq.map((x,i)=>{const d=x.a!=null?x.a-x.b:null;
+   return `<tr><td>${esc(x.t)}<small>${esc(x.d||'')}</small></td><td class="num mu">${f(x.b)}</td><td class="num ${x.a!=null?'ch':''}">${x.a!=null?f(x.a):'변경 없음'}</td><td class="num ${d==null||d===0?'mu':((i===1||i===2)?(d<0?'up':'dn'):(d>0?'up':'dn'))}">${d!=null?sgn(d):''}</td></tr>`}).join('')}
+  <tr class="tot"><td>월 남는 돈</td><td class="num">${f(surB)}</td><td class="num">${f(surA)}</td><td class="num">${sgn(surA-surB)}</td></tr></tbody></table></section>`;
+  if(R.goals.length){h+=`<section class="sec"><span class="no en">02</span><h2>재무목표 <b>${R.goals.length}가지</b></h2>
+  <table><thead><tr><th>목표</th><th>필요자금</th><th>기간</th><th>수익률</th><th>월 적립금</th></tr></thead><tbody>${R.goals.map((g,i)=>`<tr><td>${i+1}. ${esc(g.t)}</td><td class="num">${g.amt!=null?eok(g.amt):'—'}</td><td class="num">${g.y?g.y+'년':'—'}</td><td class="num">${g.r}%</td><td class="num ch">${g.pm?f(g.pm):'—'}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="4">월 적립금 합계</td><td class="num">${pmSum?f(pmSum):'—'}</td></tr></tbody></table>
+  <p class="box">목표 월 적립금 <b>${f(pmSum)}만</b> · 부부 합산 저축 <b>${f(savCouple)}만</b> · 월 남는 돈 <b>${f(surA)}만</b><br>${pmSum?(pmSum<=savCouple?'지금 저축 규모 안에서 목표 적립이 가능합니다.':`목표 적립에 <b>${f(pmSum-savCouple)}만</b>이 더 필요합니다. ${surA>=pmSum-savCouple?'월 남는 돈으로 채울 수 있습니다.':'기간·수익률·필요자금을 다시 조정할 예정입니다.'}`):'필요자금과 기간이 입력되지 않았습니다.'} <span class="mu">(매월 말 적립 · 월 복리 · 세전)</span></p></section>`;}
+  h+=`<section class="sec"><span class="no en">03</span><h2>확인한 <b>숫자</b></h2><table><tbody>${R.chk.map(c=>`<tr><td>${esc(c.t)}</td><td class="num ${c.v!=null?'ch':'mu'}">${c.wait?'받기 전 (추후 전달)':c.v!=null?f(c.v)+'만':'미입력'}</td></tr>`).join('')||'<tr><td class="mu">없음</td><td></td></tr>'}</tbody></table></section>`;
+  h+=`<section class="sec"><span class="no en">04</span><h2>보유 <b>현금</b></h2><table><thead><tr><th>항목</th><th>피드백 자료 ${esc(R.cd||'')}</th><th>고객 확인</th></tr></thead><tbody>${R.cash.map(c=>`<tr><td>${esc(c.t)}</td><td class="num mu">${f(c.b)}</td><td class="num ${c.a!=null?'ch':'mu'}">${c.a!=null?f(c.a):'—'}</td></tr>`).join('')}
+  <tr class="tot"><td>합계</td><td class="num">${f(cashB)}</td><td class="num">${cashA!=null?f(cashA):'—'}</td></tr></tbody></table>${R.x?`<p class="box">${esc(R.x)}</p>`:''}</section>`;
+  const todo=[];
+  if(R.risk&&R.risk.length){h+=`<section class="sec"><span class="no en">05</span><h2>위험자산 <b>점검 · 제안</b></h2><table><tbody>${R.risk.map(r=>`<tr><td>${esc(r.t)}<small>${esc(r.d||'')}</small></td><td><span class="tag ${r.want?'on':''}">${r.want?'점검 원함':'선택 안 함'}</span></td></tr>`).join('')}
+   ${R.rd?`<tr><td>${esc(R.rd.n)} 디렉터 코칭<small>${esc(R.rd.d)}</small></td><td><span class="tag ${R.rd.ok?'on':''}">${R.rd.ok?'동의':'미동의'}</span></td></tr>`:''}</tbody></table></section>`;
+   R.risk.filter(r=>r.want).forEach(r=>todo.push(r.t+' 점검'));if(R.rd&&R.rd.ok)todo.push(R.rd.n+' 디렉터 연결');}
+  if(R.gift){const G=R.gift,r=(G.r||5)/100,Y=G.y||30;let put=0,fv=0;const rows=G.a.map(x=>{const v=Math.round(x[1]*Math.pow(1+r,Y-x[0]));put+=x[1];fv+=v;return `<tr><td>${x[0]}세 · ${esc(x[2]||'')}</td><td class="num">${f(x[1])}</td><td class="num ch">${f(v)}</td></tr>`}).join('');
+   h+=`<section class="sec"><span class="no en">06</span><h2>${esc(G.t||'손주 증여 플랜')} <b>${Y}년</b> <span class="tag ${G.want?'on':''}">${G.want?'상담 원함':'선택 안 함'}</span></h2>
+   <table><thead><tr><th>시점</th><th>증여</th><th>${Y}세 예상</th></tr></thead><tbody>${rows}</tbody></table>
+   <div class="wh"><small>${Y}년 뒤 예상 · 연 ${G.r||5}% 가정</small><div class="big num">${eok(fv)}</div><p>증여한 돈 ${eok(put)} → ${(fv/put).toFixed(2)}배</p></div></section>`;
+   if(G.want)todo.push('손주 증여 플랜 상담');}
+  R.chk.filter(c=>c.wait).forEach(c=>todo.push(c.t+' 수령 후 받기'));
+  if(R.sp==null)todo.push('배우자 월 저축 금액 확인');
+  if(R.goals.some(g=>!g.amt||!g.y))todo.push('재무목표 필요자금 · 기간 보완');
+  h+=`<section class="sec"><span class="no en">NEXT</span><h2>디렉터 <b>다음 할 일</b></h2><ul class="todo">${(todo.length?todo:['확인 내용으로 다음 플랜 반영']).map((t,i)=>`<li><i>0${i+1}</i><span>${esc(t)}</span></li>`).join('')}</ul></section>
+  <footer>디렉터 전용 리포트입니다. 고객에게 보내지 마세요. · 계산은 세전 · 수익률은 가정 · MAKESBETTER</footer>`;
+  $('app').innerHTML=h;
+}
+}
+</script>
+</body>
+</html>

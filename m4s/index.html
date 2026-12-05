@@ -239,7 +239,7 @@ const DEF={n:'',p:'',cd:'',x:'',
 function dec(h){try{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,ch=>ch.charCodeAt(0))))}catch(_){return null}}
 const code=(location.pathname.match(/^\/m4s\/([a-z0-9][a-z0-9-]{1,39})\/?$/)||[])[1];
 let D0=dec((location.hash.match(/d=([^&]+)/)||[])[1]||'');
-if(!D0&&code&&code!=='make'){try{const x=new XMLHttpRequest();x.open('GET','/api/m4s?c='+code,false);x.send();const j=JSON.parse(x.responseText);if(j.ok)D0=j.data}catch(_){}}
+if(!D0&&code&&code!=='make'&&code!=='report'){try{const x=new XMLHttpRequest();x.open('GET','/api/m4s?c='+code,false);x.send();const j=JSON.parse(x.responseText);if(j.ok)D0=j.data}catch(_){}}
 const D=Object.assign({},DEF,D0||{});
 const T=['소득기준','고정지출','변동지출','저축기준'],K=['inc','fix','var','sav'];
 const C={name:D.n,mail:'makesbetterdirection@gmail.com',
@@ -319,6 +319,18 @@ function collect(){
   o['현금 합계 (지금, 빈 칸은 지난 금액)']=$('cT').textContent;
   return o;
 }
+function reportData(){
+  const g=k=>{const n=num($('n_'+k));return n==null?val(k):n};
+  return {v:1,n:C.name,sign:$('sign').value.trim(),at:new Date().toISOString(),p:D.p,
+    sq:C.sq.map(x=>({t:x.t,b:x.v,a:num($('n_'+x.k)),d:x.d})),
+    sp:num($('spouse')),
+    goals:[1,2,3].map(i=>({t:$('gt'+i).value==='기타'?('기타: '+$('ge'+i).value):$('gt'+i).value,amt:num($('ga'+i)),y:+$('gy'+i).value||null,r:+$('gr'+i).value,pm:pmt(num($('ga'+i)),+$('gy'+i).value,+$('gr'+i).value)})).filter(x=>x.t),
+    chk:D.k.map((r,i)=>({t:r[0],v:num($('k'+i)),wait:!!($('kw'+i)&&$('kw'+i).checked)})),
+    cash:C.cash.map((c,i)=>({t:c[0],b:c[1],a:num($('c'+i))})),cd:D.cd,x:D.x,
+    risk:(D.r||[]).map((r,i)=>({t:r[0],d:r[1],want:!!($('rq'+i)&&$('rq'+i).checked)})),
+    rd:D.rd?{n:D.rd.split('|')[0],d:D.rd.split('|')[1]||'',ok:!!($('rdq')&&$('rdq').checked)}:null,
+    gift:D.g&&D.g.a?Object.assign({},D.g,{want:$('gq').checked}):null};
+}
 const asText=o=>Object.entries(o).map(([k,v])=>k+': '+v).join('\n');
 let last='';
 $('send').addEventListener('click',async e=>{
@@ -329,7 +341,7 @@ $('send').addEventListener('click',async e=>{
   // 메일: 머니4스퀘어 PRO 접수 서버(구글 앱스 스크립트)로 보냄 → 담당 디렉터 메일 + 대표 참조, 접수 시트에 기록
   try{
     const r=await fetch(MAIL_ENDPOINT,{method:'POST',body:JSON.stringify({version:'m4s-check-1',submittedAt:new Date().toISOString(),
-      profile:{name:C.name||o['성함 확인']||'고객',phone:'',planner:PLANNER},check:o})});
+      profile:{name:C.name||o['성함 확인']||'고객',phone:'',planner:PLANNER},check:o,report:reportData()})});
     const j=await r.json().catch(()=>({}));mailed=j.ok===true;
   }catch(_){}
   try{
