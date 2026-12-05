@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A0A0B">
+<meta name="robots" content="noindex">
+<title>Money 4 Square 확인 | MAKESBETTER</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700;800&display=swap">
+<style>
+/* VOICE: CASH FLOW DESIGN STUDIO(/p/lee)와 같은 목소리 — 흑백 + 빨강 한 점
+   IDEA: 피드백 덱의 Money 4 Square 장을 고객이 직접 채워 돌려주는 확인서
+   PICTURE: 가는 선으로 나눈 4칸(소득·고정·변동·저축)과 굵은 숫자
+   COLOUR/TYPE: #0A0A0B · #F4F4F2 · #D11010 / Pretendard 400 vs 800, Inter Tight 라벨
+   LAYOUT: 480px 한 줄 — 01 4칸 → 02 재무목표 → 03 체크 → 04 현금 → 05 동의 */
+:root{--bk:#0A0A0B;--bk2:#141416;--bk3:#17171A;--wh:#F4F4F2;--g1:#DADAD6;--g2:#A0A0A3;--ln:rgba(255,255,255,.14);--red:#D11010;
+--en:"Inter Tight","Pretendard Variable",system-ui,sans-serif;--ko:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bk);color:var(--wh);font-family:var(--ko);font-size:16px;line-height:1.7;letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.col{max-width:480px;margin:0 auto}
+.pad{padding-left:28px;padding-right:28px}
+.en{font-family:var(--en);letter-spacing:.22em;font-size:12px;font-weight:700;color:#fff}
+.num{font-variant-numeric:tabular-nums}
+input,select{font:inherit;font-size:16px;letter-spacing:-.02em;color:var(--wh);background:var(--bk2);border:1px solid var(--ln);border-radius:0;padding:0 12px;width:100%;height:48px;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--g2) 50%),linear-gradient(135deg,var(--g2) 50%,transparent 50%);background-position:calc(100% - 17px) 21px,calc(100% - 12px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+input:focus,select:focus{outline:0;border-color:var(--wh)}
+input::placeholder{color:#5c5c60}
+input[type=checkbox]{width:22px;height:22px;padding:0;flex:none;border:1px solid var(--g2);background:none;position:relative;cursor:pointer}
+input[type=checkbox]:checked{background:var(--red);border-color:var(--red)}
+input[type=checkbox]:checked:after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lb{display:block;font-size:12.5px;color:var(--g2);margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="col">
+
+<style>
+.hero{position:relative;height:100svh;min-height:640px;max-height:1040px;overflow:hidden;background:#0A0A0B}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-b{position:absolute;left:0;right:0;bottom:0;z-index:1;padding-top:22px;padding-bottom:calc(26px + env(safe-area-inset-bottom,0px));background:#0A0A0B}
+.hero-b:before{content:"";position:absolute;left:0;right:0;bottom:100%;height:70px;background:linear-gradient(180deg,rgba(10,10,11,0),#0A0A0B)}
+.hero h1{font-size:min(29px,7.5vw);line-height:1.34;font-weight:400;letter-spacing:-.045em}
+.hero h1 b{font-weight:800}
+.who{position:absolute;left:28px;top:calc(20px + env(safe-area-inset-top,0px));z-index:1;font-size:13px;color:var(--g1)}.who b{color:#fff;font-weight:700}
+.scr{position:absolute;right:28px;top:calc(22px + env(safe-area-inset-top,0px));z-index:1}
+.dot{color:var(--red)}
+.go{display:flex;justify-content:space-between;align-items:center;width:100%;height:60px;margin-top:20px;padding:0 22px;background:var(--wh);color:#0A0A0B;font-size:16px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
+.go:after{content:"";width:22px;height:8px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:skewX(45deg);margin-right:4px}
+.lead{padding-top:72px}
+.lead p{font-size:17px;line-height:1.8;color:var(--g1)}.lead p b{color:var(--wh);font-weight:600}
+</style>
+<section class="hero">
+<img src="/open/hero.webp" alt="CASH FLOW DESIGN STUDIO. MAKESBETTER DIRECTION">
+<span class="who"><b id="cname">김창민</b>님 전용</span>
+<span class="scr en">MONEY 4 SQUARE</span>
+<div class="hero-b pad">
+<h1><b id="cname2">김창민</b>님의 돈의 흐름,<br><b>다음 기준을 확정합니다<span class="dot">.</span></b></h1>
+<a class="go" href="#s1">기준 확인 시작하기</a>
+</div>
+</section>
+<div class="lead pad"><span class="no en">CHECK</span><p style="margin-top:22px">지난 피드백 자료의 숫자를 그대로 옮겼습니다. <b>바뀐 부분만</b> 적어 주시면 다음 플랜과 피드백의 기준으로 사용할 예정입니다. 단위는 만원입니다.</p></div>
+
+<style>
+.sec{padding-top:72px}
+.no{display:flex;align-items:center;gap:12px}
+.no:before{content:"";width:28px;height:2px;background:var(--red)}
+.sec h2{margin-top:18px;font-size:min(27px,7vw);line-height:1.3;font-weight:400;letter-spacing:-.05em}
+.sec h2 b{font-weight:800}
+.sec .p{margin-top:12px;font-size:15px;line-height:1.7;color:var(--g2)}
+.sq{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ln);border-left:1px solid var(--ln)}
+.bx{padding:18px 16px 16px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.bx .t{font-size:14px;font-weight:600}
+.bx .tag{display:block;font-size:11.5px;color:var(--red);font-weight:600;margin-top:1px}
+.bx .v{margin-top:14px;font-size:min(34px,8.6vw);line-height:1.1;font-weight:800;letter-spacing:-.04em}
+.bx .v small{font-size:13px;font-weight:400;color:var(--g2);margin-left:3px}
+.bx .d{margin-top:6px;font-size:12px;line-height:1.5;color:var(--g2);min-height:3em}
+.bx input{margin-top:12px;height:44px;text-align:right}
+.bal{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:18px 0;border-bottom:1px solid var(--ln);font-size:14.5px;color:var(--g1)}
+.bal b{font-size:18px;font-weight:800;color:#fff}.bal b.neg{color:var(--red)}
+.sp{margin-top:22px}
+.sp p{margin-top:10px;font-size:14px;color:var(--g1)}.sp p b{font-weight:800;color:#fff}
+</style>
+<section class="sec pad" id="s1">
+<span class="no en">01</span>
+<h2><b>Money 4 Square</b><br>지난 기준과 바뀐 기준</h2>
+<p class="p">큰 숫자는 피드백 자료(<span id="per"></span>)입니다. 달라진 칸만 적어 주세요.</p>
+<div class="sq" id="sq"></div>
+<div class="bal"><span>월 남는 돈</span><span>지난 <b class="num neg" id="b0"></b> <span style="color:var(--g2)">→</span> 변경 <b class="num" id="b1">—</b></span></div>
+<div class="sp">
+<label class="lb" for="spouse">배우자 월 저축 가능 금액 (저축기준 배우자 합산)</label>
+<input id="spouse" inputmode="numeric" placeholder="만원">
+<p>본인 + 배우자 = 부부 합산 저축 <b class="num" id="sumS">—</b></p>
+</div>
+</section>
+
+<style>
+.goal{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);gap:8px 10px;padding:20px 0;border-top:1px solid var(--ln)}
+.goal:last-child{border-bottom:1px solid var(--ln)}
+.goal i{grid-row:1/4;font-family:var(--en);font-style:normal;font-size:13px;font-weight:700;color:var(--red);padding-top:2px}
+.goal .w{grid-column:2/-1}
+.goal .etc{grid-column:2/-1;display:none}
+.goal.other .etc{display:block}
+.goals{margin-top:28px}
+</style>
+<section class="sec pad">
+<span class="no en">02</span>
+<h2>재무목표 <b>세 가지</b></h2>
+<p class="p">우선순위 순서대로 골라 주세요. 기간은 지금부터 목표 시점까지입니다.</p>
+<div class="goals" id="goals"></div>
+</section>
+
+<style>
+.ck{margin-top:28px}
+.ck .r{display:grid;grid-template-columns:minmax(0,1fr) 8.5em;gap:12px;align-items:center;padding:18px 0;border-top:1px solid var(--ln)}
+.ck .r:last-child{border-bottom:1px solid var(--ln)}
+.ck .r p{font-size:15.5px;font-weight:600;line-height:1.45}.ck .r p small{display:block;font-size:12.5px;font-weight:400;color:var(--g2)}
+.ck .r input{text-align:right}
+.tick{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--g1);grid-column:1/-1;cursor:pointer}
+</style>
+<section class="sec pad">
+<span class="no en">03</span>
+<h2>확인이 <b>필요한 숫자</b></h2>
+<p class="p">확인되는 대로 적어 주세요. 비워 두셔도 보낼 수 있습니다.</p>
+<div class="ck" id="ck"></div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+th{font-weight:400;font-size:12px;color:var(--g2);text-align:right;padding:0 0 10px}
+th:first-child{text-align:left}
+td{padding:8px 0;border-top:1px solid var(--ln);vertical-align:middle}
+td.o{text-align:right;color:var(--g2);font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:12px}
+td.i{width:7.5em}
+td.i input{text-align:right;height:42px}
+tr.tot td{font-weight:800;border-top:1px solid rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.4);padding:14px 0}
+tr.tot td.o{color:#fff}tr.tot td.i{text-align:right;padding-right:12px}
+.ex{margin-top:14px;padding:14px 16px;background:var(--bk3);font-size:13px;line-height:1.6;color:var(--g1)}
+.ex b{color:#fff;font-weight:700}
+</style>
+<section class="sec pad">
+<span class="no en">04</span>
+<h2>지금 <b>보유한 현금</b></h2>
+<p class="p">피드백 자료(<span id="cd"></span>) 금액입니다. 지금 금액을 적어 주세요.</p>
+<table><thead><tr><th>항목</th><th>피드백 자료</th><th>지금</th></tr></thead><tbody id="cash"></tbody></table>
+<p class="ex" id="ex"></p>
+</section>
+
+<style>
+.agree{margin-top:28px;padding:24px 22px;background:var(--wh);color:#0A0A0B}
+.agree label.a{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.6;font-weight:500;cursor:pointer}
+.agree input[type=checkbox]{border-color:#0A0A0B}
+.agree .lb{color:#55555a;margin-top:20px}
+.agree #sign{background:#fff;color:#0A0A0B;border-color:#cfcfcb}
+.btn{display:flex;justify-content:space-between;align-items:center;width:100%;height:60px;margin-top:14px;padding:0 22px;background:#0A0A0B;color:#fff;font:700 16px var(--ko);letter-spacing:-.02em;border:0;cursor:pointer}
+.btn:after{content:"";width:22px;height:8px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:skewX(45deg);margin-right:4px}
+.btn:disabled{opacity:.25;cursor:default}
+.btn.red{background:var(--red)}
+#msg{margin-top:12px;font-size:13.5px;min-height:1.4em}
+#msg.err{color:var(--red)}
+#copy{display:none}
+footer{margin-top:80px;padding-top:26px;padding-bottom:48px;border-top:1px solid var(--ln);font-size:12px;line-height:1.7;color:var(--g2)}
+</style>
+<section class="sec pad">
+<span class="no en">05</span>
+<h2>확인하고 <b>보내기</b></h2>
+<div class="agree">
+<label class="a"><input type="checkbox" id="ok"> <span>위 내용이 맞으며, 이 기준을 다음 재무 플랜과 피드백의 기준으로 사용하는 것에 동의합니다.</span></label>
+<label class="lb" for="sign">성함</label><input id="sign" autocomplete="name">
+<button class="btn" id="send" disabled>담당 디렉터에게 보내기</button>
+<div id="msg" role="status"></div>
+<button class="btn red" id="copy">내용 복사하기</button>
+</div>
+</section>
+<footer class="pad"><span class="en" style="font-size:11px">MAKESBETTER</span><br>입력하신 내용은 담당 디렉터에게만 전달되며, 재무 플랜과 피드백 기준을 정하는 데에만 사용합니다.</footer>
+</div>
+
+<script>
+{
+/* 고객 데이터는 링크의 #d= 뒤에 담겨 옴 (서버·저장소에 저장하지 않음). 링크는 /m4s/make/ 에서 만듦 */
+const DEF={n:'',p:'',cd:'',x:'',
+  s:[[null,'',''],[null,'',''],[null,'',''],[null,'','']],
+  c:[['월급통장',null],['CMA',null],['파킹 통장',null],['추가 현금',null],['배우자 보유 현금',null],['기타 현금',null]],
+  k:[]};
+function dec(h){try{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,ch=>ch.charCodeAt(0))))}catch(_){return null}}
+const D=Object.assign({},DEF,dec((location.hash.match(/d=([^&]+)/)||[])[1]||'')||{});
+const T=['소득기준','고정지출','변동지출','저축기준'],K=['inc','fix','var','sav'];
+const C={name:D.n,mail:'makesbetterdirection@gmail.com',
+  sq:D.s.map((r,i)=>({k:K[i],t:T[i],v:r[0],d:r[1]||'',tag:r[2]||''})),cash:D.c};
+const GOALS=['주택자금','결혼자금','대출상환','자녀교육','노후자금','창업자금','기타'];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const f=n=>n==null?'—':(n<0?'−':'')+Math.abs(n).toLocaleString('ko-KR');
+const num=el=>{const v=(el.value||'').replace(/[^\d.-]/g,'');return v===''?null:Number(v)};
+$('cname').textContent=$('cname2').textContent=C.name||'고객';
+document.title=(C.name?C.name+'님 · ':'')+'Money 4 Square 확인 | MAKESBETTER';
+$('per').textContent=D.p||'지난 상담 기준';$('cd').textContent=D.cd||'지난 상담 기준';
+if(D.x)$('ex').textContent=D.x;else $('ex').style.display='none';
+$('ck').innerHTML=D.k.length?D.k.map((r,i)=>`<div class="r"><p>${esc(r[0])}<small>${esc(r[1]||'')}</small></p><input id="k${i}" inputmode="numeric" placeholder="만원">${r[2]?`<label class="tick"><input type="checkbox" id="kw${i}"> 아직 받기 전입니다</label>`:''}</div>`).join(''):'<p class="p">이번에는 따로 확인할 숫자가 없습니다.</p>';
+
+$('sq').innerHTML=C.sq.map(s=>`<div class="bx"><div class="t">${s.t}${s.tag?`<span class="tag">${esc(s.tag)}</span>`:''}</div>
+<div class="v num">${f(s.v)}<small>만</small></div><div class="d">${esc(s.d)}</div>
+<input id="n_${s.k}" inputmode="numeric" placeholder="변경" aria-label="${s.t} 변경"></div>`).join('');
+const val=k=>C.sq.find(s=>s.k===k).v;
+const hv=C.sq.every(x=>x.v!=null);$('b0').textContent=hv?f(val('inc')-val('fix')-val('var')-val('sav'))+'만':'—';if(hv&&val('inc')-val('fix')-val('var')-val('sav')>=0)$('b0').classList.remove('neg');
+
+let opt='';for(let y=1;y<=50;y++)opt+=`<option value="${y}">${y}년</option>`;
+$('goals').innerHTML=[1,2,3].map(i=>`<div class="goal" id="g${i}"><i>0${i}</i>
+<div class="w"><label class="lb" for="gt${i}">목표</label><select id="gt${i}"><option value="">선택</option>${GOALS.map(g=>`<option>${g}</option>`).join('')}</select></div>
+<div class="etc"><input id="ge${i}" placeholder="기타 목표를 적어 주세요"></div>
+<div><label class="lb" for="ga${i}">금액 (만원)</label><input id="ga${i}" inputmode="numeric"></div>
+<div><label class="lb" for="gy${i}">기간</label><select id="gy${i}"><option value="">선택</option>${opt}</select></div></div>`).join('');
+[1,2,3].forEach(i=>$('gt'+i).addEventListener('change',e=>$('g'+i).classList.toggle('other',e.target.value==='기타')));
+
+$('cash').innerHTML=C.cash.map((c,i)=>`<tr><td>${esc(c[0])}</td><td class="o">${f(c[1])}</td><td class="i"><input id="c${i}" inputmode="numeric" aria-label="${esc(c[0])} 지금 금액"></td></tr>`).join('')
+ +`<tr class="tot"><td>합계</td><td class="o">${f(C.cash.reduce((a,c)=>a+(c[1]||0),0))}</td><td class="i" id="cT">—</td></tr>`;
+
+function calc(){
+  const g=k=>{const n=num($('n_'+k));return n==null?(val(k)||0):n};
+  const changed=C.sq.some(s=>num($('n_'+s.k))!=null);
+  const b=g('inc')-g('fix')-g('var')-g('sav');
+  $('b1').textContent=changed?f(b)+'만':'—';$('b1').className='num'+(changed&&b<0?' neg':'');
+  const sp=num($('spouse'));$('sumS').textContent=sp==null?'—':f(g('sav')+sp)+'만';
+  const cv=C.cash.map((c,i)=>num($('c'+i)));$('cT').textContent=cv.some(v=>v!=null)?f(cv.reduce((a,v,i)=>a+(v!=null?v:(C.cash[i][1]||0)),0)):'—';
+  $('send').disabled=!($('ok').checked&&$('sign').value.trim());
+}
+document.addEventListener('input',calc);document.addEventListener('change',calc);calc();
+
+function collect(){
+  const o={'고객':C.name,'성함 확인':$('sign').value.trim(),'보낸 시각':new Date().toLocaleString('ko-KR')};
+  C.sq.forEach(s=>{const n=num($('n_'+s.k));o[`${s.t} (지난 ${f(s.v)})`]=n==null?'변경 없음':f(n)});
+  o['배우자 월 저축']=$('spouse').value||'-';o['부부 합산 저축']=$('sumS').textContent;o['월 남는 돈 (변경)']=$('b1').textContent;
+  [1,2,3].forEach(i=>{const t=$('gt'+i).value==='기타'?('기타: '+$('ge'+i).value):$('gt'+i).value;
+    o['재무목표 '+i]=t?`${t} / ${$('ga'+i).value?f(num($('ga'+i))):'-'}만 / ${$('gy'+i).value?$('gy'+i).value+'년':'-'}`:'-'});
+  D.k.forEach((r,i)=>{const w=$('kw'+i);o[r[0]]=w&&w.checked?'받기 전 (추후 전달)':($('k'+i).value?$('k'+i).value+'만':'-')});
+  C.cash.forEach((c,i)=>o[`현금 · ${c[0]} (지난 ${f(c[1])})`]=$('c'+i).value||'-');
+  o['현금 합계 (지금, 빈 칸은 지난 금액)']=$('cT').textContent;
+  return o;
+}
+const asText=o=>Object.entries(o).map(([k,v])=>k+': '+v).join('\n');
+let last='';
+$('send').addEventListener('click',async e=>{
+  e.preventDefault();const o=collect();last=asText(o);
+  $('send').disabled=true;$('msg').className='';$('msg').textContent='보내는 중입니다…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+C.mail,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:`[Money 4 Square] ${C.name}님 확인 완료`,_template:'table',_captcha:'false',...o})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==='false')throw 0;
+    $('msg').textContent='전달되었습니다. 확인 후 다음 플랜에 반영하겠습니다.';
+  }catch(_){
+    $('msg').className='err';$('msg').textContent='전송되지 않았습니다. 아래 버튼으로 내용을 복사해 카카오톡으로 보내 주세요.';
+    $('copy').style.display='flex';$('send').disabled=false;
+  }
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('copy').textContent='복사되었습니다'}catch(_){$('copy').textContent='복사가 막혀 있습니다 · 화면을 캡처해 주세요'}});
+}
+</script>
+</body>
+</html>
