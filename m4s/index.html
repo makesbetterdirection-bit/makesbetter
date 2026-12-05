@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0A0A0B">
 <meta name="robots" content="noindex">
+<meta property="og:title" content="Money 4 Square 기준 확인">
+<meta property="og:description" content="피드백에서 정리한 기준을 확인해 주세요 · MAKESBETTER">
+<meta property="og:image" content="https://calc.makesbetter.co.kr/open/og-man.jpg">
 <title>Money 4 Square 확인 | MAKESBETTER</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700;800&display=swap">
@@ -203,7 +206,10 @@ const DEF={n:'',p:'',cd:'',x:'',
   c:[['월급통장',null],['CMA',null],['파킹 통장',null],['추가 현금',null],['배우자 보유 현금',null],['기타 현금',null]],
   k:[],r:[],rd:''};
 function dec(h){try{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,ch=>ch.charCodeAt(0))))}catch(_){return null}}
-const D=Object.assign({},DEF,dec((location.hash.match(/d=([^&]+)/)||[])[1]||'')||{});
+const code=(location.pathname.match(/^\/m4s\/([a-z0-9][a-z0-9-]{1,39})\/?$/)||[])[1];
+let D0=dec((location.hash.match(/d=([^&]+)/)||[])[1]||'');
+if(!D0&&code&&code!=='make'){try{const x=new XMLHttpRequest();x.open('GET','/api/m4s?c='+code,false);x.send();const j=JSON.parse(x.responseText);if(j.ok)D0=j.data}catch(_){}}
+const D=Object.assign({},DEF,D0||{});
 const T=['소득기준','고정지출','변동지출','저축기준'],K=['inc','fix','var','sav'];
 const C={name:D.n,mail:'makesbetterdirection@gmail.com',
   sq:D.s.map((r,i)=>({k:K[i],t:T[i],v:r[0],d:r[1]||'',tag:r[2]||''})),cash:D.c};
