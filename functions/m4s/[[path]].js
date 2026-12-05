@@ -10,7 +10,7 @@ export async function onRequest({ request, env, next }) {
     if (r) name = (JSON.parse(r.data).n || "").slice(0, 20);
   } catch (e) {}
   const res = await env.ASSETS.fetch(new Request(new URL("/m4s/", url), request));
-  const title = (name ? name + "님 · " : "") + "Money 4 Square 기준 확인";
+  const title = (name ? name + "님 · " : "") + "M4S 기준 확인";
   return new HTMLRewriter()
     .on('meta[property="og:title"]', { element(e) { e.setAttribute("content", title); } })
     .on("title", { element(e) { e.setInnerContent(title + " | MAKESBETTER"); } })
