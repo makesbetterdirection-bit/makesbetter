@@ -100,13 +100,16 @@ input[type=checkbox]:checked:after{content:"";position:absolute;left:7px;top:3px
 </section>
 
 <style>
-.goal{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);gap:8px 10px;padding:20px 0;border-top:1px solid var(--ln)}
+.goal{display:grid;grid-template-columns:28px minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:8px 10px;padding:20px 0;border-top:1px solid var(--ln)}
 .goal:last-child{border-bottom:1px solid var(--ln)}
-.goal i{grid-row:1/4;font-family:var(--en);font-style:normal;font-size:13px;font-weight:700;color:var(--red);padding-top:2px}
+.goal i{grid-row:1/5;font-family:var(--en);font-style:normal;font-size:13px;font-weight:700;color:var(--red);padding-top:2px}
 .goal .w{grid-column:2/-1}
 .goal .etc{grid-column:2/-1;display:none}
 .goal.other .etc{display:block}
 .goals{margin-top:28px}
+.goal .pm{grid-column:2/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px;padding:12px 14px;background:var(--bk3);font-size:13.5px;color:var(--g1)}
+.goal .pm b{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.03em;white-space:nowrap}
+.goal .pm b small{font-size:13px;font-weight:400;color:var(--g2);margin-left:2px}
 </style>
 <section class="sec pad">
 <span class="no en">02</span>
@@ -277,14 +280,19 @@ let opt='';for(let y=1;y<=50;y++)opt+=`<option value="${y}">${y}년</option>`;
 $('goals').innerHTML=[1,2,3].map(i=>`<div class="goal" id="g${i}"><i>0${i}</i>
 <div class="w"><label class="lb" for="gt${i}">목표</label><select id="gt${i}"><option value="">선택</option>${GOALS.map(g=>`<option>${g}</option>`).join('')}</select></div>
 <div class="etc"><input id="ge${i}" placeholder="기타 목표를 적어 주세요"></div>
-<div><label class="lb" for="ga${i}">금액 (만원)</label><input id="ga${i}" inputmode="numeric"></div>
-<div><label class="lb" for="gy${i}">기간</label><select id="gy${i}"><option value="">선택</option>${opt}</select></div></div>`).join('');
+<div><label class="lb" for="ga${i}">필요자금 (만원)</label><input id="ga${i}" inputmode="numeric"></div>
+<div><label class="lb" for="gy${i}">기간</label><select id="gy${i}"><option value="">선택</option>${opt}</select></div>
+<div><label class="lb" for="gr${i}">목표 수익률</label><select id="gr${i}">${[0,3,5,7].map(r=>`<option value="${r}"${r===5?' selected':''}>${r}%</option>`).join('')}</select></div>
+<div class="pm"><span>월 적립금</span><b class="num" id="gm${i}">—</b></div></div>`).join('');
+/* 월 적립금: 매월 말 적립 · 월 복리(연 수익률 ÷ 12) · 세전 */
+function pmt(fv,yr,rate){const n=yr*12,i=rate/1200;if(!fv||!n)return null;return i?fv*i/(Math.pow(1+i,n)-1):fv/n}
 [1,2,3].forEach(i=>$('gt'+i).addEventListener('change',e=>$('g'+i).classList.toggle('other',e.target.value==='기타')));
 
 $('cash').innerHTML=C.cash.map((c,i)=>`<tr><td>${esc(c[0])}</td><td class="o">${f(c[1])}</td><td class="i"><input id="c${i}" inputmode="numeric" aria-label="${esc(c[0])} 지금 금액"></td></tr>`).join('')
  +`<tr class="tot"><td>합계</td><td class="o">${f(C.cash.reduce((a,c)=>a+(c[1]||0),0))}</td><td class="i" id="cT">—</td></tr>`;
 
 function calc(){
+  [1,2,3].forEach(i=>{const m=pmt(num($('ga'+i)),+$('gy'+i).value,+$('gr'+i).value);$('gm'+i).innerHTML=m==null?'—':`${f(Math.round(m*10)/10)}<small>만 / 월</small>`});
   const g=k=>{const n=num($('n_'+k));return n==null?(val(k)||0):n};
   const changed=C.sq.some(s=>num($('n_'+s.k))!=null);
   const b=g('inc')-g('fix')-g('var')-g('sav');
@@ -300,7 +308,7 @@ function collect(){
   C.sq.forEach(s=>{const n=num($('n_'+s.k));o[`${s.t} (지난 ${f(s.v)})`]=n==null?'변경 없음':f(n)});
   o['배우자 월 저축']=$('spouse').value||'-';o['부부 합산 저축']=$('sumS').textContent;o['월 남는 돈 (변경)']=$('b1').textContent;
   [1,2,3].forEach(i=>{const t=$('gt'+i).value==='기타'?('기타: '+$('ge'+i).value):$('gt'+i).value;
-    o['재무목표 '+i]=t?`${t} / ${$('ga'+i).value?f(num($('ga'+i))):'-'}만 / ${$('gy'+i).value?$('gy'+i).value+'년':'-'}`:'-'});
+    o['재무목표 '+i]=t?`${t} / 필요자금 ${$('ga'+i).value?f(num($('ga'+i))):'-'}만 / ${$('gy'+i).value?$('gy'+i).value+'년':'-'} / 수익률 ${$('gr'+i).value}% / 월 적립금 ${$('gm'+i).textContent}`:'-'});
   D.k.forEach((r,i)=>{const w=$('kw'+i);o[r[0]]=w&&w.checked?'받기 전 (추후 전달)':($('k'+i).value?$('k'+i).value+'만':'-')});
   (D.r||[]).forEach((r,i)=>o['위험 · '+r[0]]=$('rq'+i)&&$('rq'+i).checked?'점검 원함':'-');
   if(D.rd)o[D.rd.split('|')[0]+' 디렉터 코칭']=$('rdq')&&$('rdq').checked?'동의':'-';
