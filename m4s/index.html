@@ -148,6 +148,25 @@ tr.tot td.o{color:#fff}tr.tot td.i{text-align:right;padding-right:12px}
 </section>
 
 <style>
+.rk{margin-top:28px}
+.rk .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:18px 0;border-top:1px solid var(--ln)}
+.rk .r:last-child{border-bottom:1px solid var(--ln)}
+.rk .r p{font-size:15.5px;font-weight:600;line-height:1.45}.rk .r p small{display:block;font-size:13px;font-weight:400;color:var(--g1);margin-top:2px}
+.rk .tick{grid-column:auto;font-size:12.5px;white-space:nowrap}
+.dir{margin-top:14px;padding:20px 18px;background:var(--bk3);display:grid;gap:14px}
+.dir small{font-size:12px;color:var(--g2)}
+.dir strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.04em;margin-top:2px}
+.dir strong span{font-size:14px;font-weight:400;color:var(--g1);margin-left:6px}
+</style>
+<section class="sec pad" id="risk" hidden>
+<span class="no en">05</span>
+<h2>위험자산 <b>점검 · 제안</b></h2>
+<p class="p">모은 자산을 지키는 보장도 함께 점검할 예정입니다. 받고 싶은 항목에 체크해 주세요.</p>
+<div class="rk" id="rk"></div>
+<div class="dir" id="dir"></div>
+</section>
+
+<style>
 .agree{margin-top:28px;padding:24px 22px;background:var(--wh);color:#0A0A0B}
 .agree label.a{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.6;font-weight:500;cursor:pointer}
 .agree input[type=checkbox]{border-color:#0A0A0B}
@@ -163,7 +182,7 @@ tr.tot td.o{color:#fff}tr.tot td.i{text-align:right;padding-right:12px}
 footer{margin-top:80px;padding-top:26px;padding-bottom:48px;border-top:1px solid var(--ln);font-size:12px;line-height:1.7;color:var(--g2)}
 </style>
 <section class="sec pad">
-<span class="no en">05</span>
+<span class="no en" id="lastNo">05</span>
 <h2>확인하고 <b>보내기</b></h2>
 <div class="agree">
 <label class="a"><input type="checkbox" id="ok"> <span>위 내용이 맞으며, 이 기준을 다음 재무 플랜과 피드백의 기준으로 사용하는 것에 동의합니다.</span></label>
@@ -182,7 +201,7 @@ footer{margin-top:80px;padding-top:26px;padding-bottom:48px;border-top:1px solid
 const DEF={n:'',p:'',cd:'',x:'',
   s:[[null,'',''],[null,'',''],[null,'',''],[null,'','']],
   c:[['월급통장',null],['CMA',null],['파킹 통장',null],['추가 현금',null],['배우자 보유 현금',null],['기타 현금',null]],
-  k:[]};
+  k:[],r:[],rd:''};
 function dec(h){try{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,ch=>ch.charCodeAt(0))))}catch(_){return null}}
 const D=Object.assign({},DEF,dec((location.hash.match(/d=([^&]+)/)||[])[1]||'')||{});
 const T=['소득기준','고정지출','변동지출','저축기준'],K=['inc','fix','var','sav'];
@@ -197,6 +216,9 @@ $('cname').textContent=$('cname2').textContent=C.name||'고객';
 document.title=(C.name?C.name+'님 · ':'')+'Money 4 Square 확인 | MAKESBETTER';
 $('per').textContent=D.p||'지난 상담 기준';$('cd').textContent=D.cd||'지난 상담 기준';
 if(D.x)$('ex').textContent=D.x;else $('ex').style.display='none';
+if(D.r&&D.r.length){$('risk').hidden=false;$('lastNo').textContent='06';
+  $('rk').innerHTML=D.r.map((r,i)=>`<div class="r"><p>${esc(r[0])}<small>${esc(r[1]||'')}</small></p><label class="tick"><input type="checkbox" id="rq${i}"> 점검 원해요</label></div>`).join('');
+  if(D.rd){const m=D.rd.split('|');$('dir').innerHTML=`<div><small>담당 디렉터 추천</small><strong>${esc(m[0])}<span>${esc(m[1]||'')}</span></strong></div><label class="tick"><input type="checkbox" id="rdq"> ${esc(m[0])} 디렉터 연결을 원합니다</label>`}else $('dir').hidden=true;}
 $('ck').innerHTML=D.k.length?D.k.map((r,i)=>`<div class="r"><p>${esc(r[0])}<small>${esc(r[1]||'')}</small></p><input id="k${i}" inputmode="numeric" placeholder="만원">${r[2]?`<label class="tick"><input type="checkbox" id="kw${i}"> 아직 받기 전입니다</label>`:''}</div>`).join(''):'<p class="p">이번에는 따로 확인할 숫자가 없습니다.</p>';
 
 $('sq').innerHTML=C.sq.map(s=>`<div class="bx"><div class="t">${s.t}${s.tag?`<span class="tag">${esc(s.tag)}</span>`:''}</div>
@@ -234,6 +256,8 @@ function collect(){
   [1,2,3].forEach(i=>{const t=$('gt'+i).value==='기타'?('기타: '+$('ge'+i).value):$('gt'+i).value;
     o['재무목표 '+i]=t?`${t} / ${$('ga'+i).value?f(num($('ga'+i))):'-'}만 / ${$('gy'+i).value?$('gy'+i).value+'년':'-'}`:'-'});
   D.k.forEach((r,i)=>{const w=$('kw'+i);o[r[0]]=w&&w.checked?'받기 전 (추후 전달)':($('k'+i).value?$('k'+i).value+'만':'-')});
+  (D.r||[]).forEach((r,i)=>o['위험 · '+r[0]]=$('rq'+i)&&$('rq'+i).checked?'점검 원함':'-');
+  if(D.rd)o['디렉터 연결 ('+D.rd.split('|')[0]+')']=$('rdq')&&$('rdq').checked?'원함':'-';
   C.cash.forEach((c,i)=>o[`현금 · ${c[0]} (지난 ${f(c[1])})`]=$('c'+i).value||'-');
   o['현금 합계 (지금, 빈 칸은 지난 금액)']=$('cT').textContent;
   return o;

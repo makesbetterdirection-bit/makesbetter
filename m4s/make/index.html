@@ -75,6 +75,12 @@ label{display:block;font-size:12px;color:var(--g2);margin:12px 0 4px}
 <div id="ck"></div>
 <button class="add" id="addk">+ 항목 추가</button>
 
+<h2>위험자산 점검 · 제안 <small>비우면 고객 화면에 안 나옴</small></h2>
+<div class="g g2 row"><span class="hd">항목</span><span class="hd">설명</span></div>
+<div id="rk"></div>
+<button class="add" id="addr">+ 항목 추가</button>
+<label for="rd">추천 디렉터 (이름|설명)</label><input id="rd" placeholder="강소리|경력 16년">
+
 <div class="out">
 <label for="link">고객 링크</label><textarea id="link" readonly></textarea>
 <div class="btns"><button class="btn" id="cp">링크 복사</button><a class="btn red" id="pv" href="#" target="_blank" rel="noopener">미리 보기</a></div>
@@ -92,6 +98,7 @@ const BASE=location.origin+'/m4s/';
 const esc=t=>String(t??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const CASH=['월급통장','CMA','파킹 통장','추가 현금','배우자 보유 현금','기타 현금'];
 const TAGS=['성과금 확인 후 확정','','','배우자 합산'];
+let R=[];
 let K=[['25일 성과금','세후 수령액 · 받은 뒤 다시 전달',1],['삼성 DC','최근 3개월 월평균 분배금',0],['삼성 연금저축','최근 3개월 월평균 분배금',0]];
 
 $('sq').innerHTML=T.map((t,i)=>`<div class="g g4 row"><b>${t}</b><input class="n" id="s${i}v" inputmode="numeric"><input id="s${i}d"><input id="s${i}t" value="${esc(TAGS[i])}"></div>`).join('');
@@ -100,6 +107,11 @@ function drawK(){
   $('ck').innerHTML=K.map((r,i)=>`<div class="g gk row"><input data-k="${i}" data-f="0" value="${esc(r[0])}" aria-label="항목"><input data-k="${i}" data-f="1" value="${esc(r[1])}" aria-label="설명"><label class="cb"><input type="checkbox" data-k="${i}" data-f="2" ${r[2]?'checked':''}> 표시</label><button class="x" data-del="${i}" aria-label="삭제">×</button></div>`).join('');
 }
 drawK();
+function drawR(){$('rk').innerHTML=R.map((r,i)=>`<div class="g gk row"><input data-r="${i}" data-f="0" value="${esc(r[0])}" aria-label="항목"><input data-r="${i}" data-f="1" value="${esc(r[1])}" aria-label="설명"><span></span><button class="x" data-rdel="${i}" aria-label="삭제">×</button></div>`).join('')}
+drawR();
+$('rk').addEventListener('input',e=>{const r=e.target.dataset.r;if(r==null)return;R[r][+e.target.dataset.f]=e.target.value;build()});
+$('rk').addEventListener('click',e=>{const d=e.target.dataset.rdel;if(d!=null){R.splice(+d,1);drawR();build()}});
+$('addr').addEventListener('click',()=>{R.push(['','']);drawR();build()});
 $('ck').addEventListener('input',e=>{const k=e.target.dataset.k;if(k==null)return;const fi=+e.target.dataset.f;K[k][fi]=fi===2?(e.target.checked?1:0):e.target.value;build()});
 $('ck').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!=null){K.splice(+d,1);drawK();build()}});
 $('addk').addEventListener('click',()=>{K.push(['','',0]);drawK();build()});
@@ -109,7 +121,7 @@ function data(){
   return {n:$('n').value.trim(),p:$('p').value.trim(),cd:$('cd').value.trim(),x:$('x').value.trim(),
     s:T.map((_,i)=>[nv(`s${i}v`),$(`s${i}d`).value.trim(),$(`s${i}t`).value.trim()]),
     c:CASH.map((_,i)=>[$(`c${i}l`).value.trim(),nv(`c${i}v`)]).filter(r=>r[0]),
-    k:K.filter(r=>r[0].trim())};
+    k:K.filter(r=>r[0].trim()),r:R.filter(r=>r[0].trim()),rd:$('rd').value.trim()};
 }
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const dec=h=>{try{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))}catch(_){return null}};
@@ -118,7 +130,7 @@ function build(){
   $('link').value=url;$('pv').href=url;
   $('ms').value=`${d.n||'고객'}님, 메이크스베러입니다.\n피드백에서 정리한 Money 4 Square 기준을 확인해 주세요. 바뀐 부분만 적어 보내 주시면 다음 플랜에 반영할 예정입니다.`;
 }
-document.addEventListener('input',e=>{if(e.target.id!=='old'&&e.target.id!=='ms'&&!e.target.dataset.k)build()});
+document.addEventListener('input',e=>{if(e.target.id!=='old'&&e.target.id!=='ms'&&!e.target.dataset.k&&!e.target.dataset.r)build()});
 build();
 
 $('ld').addEventListener('click',()=>{
@@ -127,7 +139,7 @@ $('ld').addEventListener('click',()=>{
   $('n').value=d.n||'';$('p').value=d.p||'';$('cd').value=d.cd||'';$('x').value=d.x||'';
   (d.s||[]).forEach((r,i)=>{if(i>3)return;$(`s${i}v`).value=r[0]??'';$(`s${i}d`).value=r[1]||'';$(`s${i}t`).value=r[2]||''});
   CASH.forEach((_,i)=>{const r=(d.c||[])[i]||['',null];$(`c${i}l`).value=r[0];$(`c${i}v`).value=r[1]??''});
-  K=(d.k||[]).map(r=>[r[0]||'',r[1]||'',r[2]?1:0]);drawK();build();$('st').textContent='불러왔습니다.';
+  K=(d.k||[]).map(r=>[r[0]||'',r[1]||'',r[2]?1:0]);drawK();R=(d.r||[]).map(r=>[r[0]||'',r[1]||'']);drawR();$('rd').value=d.rd||'';build();$('st').textContent='불러왔습니다.';
 });
 async function copy(t,ok){try{await navigator.clipboard.writeText(t);$('st').textContent=ok}catch(_){$('st').textContent='복사가 막혀 있습니다. 칸을 길게 눌러 직접 복사해 주세요.'}}
 $('cp').addEventListener('click',()=>copy($('link').value,'링크를 복사했습니다.'));
