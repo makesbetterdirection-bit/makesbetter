@@ -73,13 +73,14 @@ input[type=checkbox]:checked:after{content:"";position:absolute;left:7px;top:3px
 .sec h2 b{font-weight:800}
 .sec .p{margin-top:12px;font-size:15px;line-height:1.7;color:var(--g2)}
 .sq{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ln);border-left:1px solid var(--ln)}
-.bx{padding:18px 16px 16px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.bx{display:flex;flex-direction:column;padding:18px 16px 16px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
 .bx .t{font-size:14px;font-weight:600}
-.bx .tag{display:block;font-size:11.5px;color:var(--red);font-weight:600;margin-top:1px}
+.bx .tag{display:block;font-size:11.5px;color:var(--red);font-weight:600;margin-top:1px;min-height:1.5em}
 .bx .v{margin-top:14px;font-size:min(34px,8.6vw);line-height:1.1;font-weight:800;letter-spacing:-.04em}
 .bx .v small{font-size:13px;font-weight:400;color:var(--g2);margin-left:3px}
 .bx .d{margin-top:6px;font-size:12px;line-height:1.5;color:var(--g2);min-height:3em}
-.bx input{margin-top:12px;height:44px;text-align:right}
+.bx input{margin-top:auto;height:44px;text-align:right}
+.bx .d{margin-bottom:12px}
 .bal{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:18px 0;border-bottom:1px solid var(--ln);font-size:14.5px;color:var(--g1)}
 .bal b{font-size:18px;font-weight:800;color:#fff}.bal b.neg{color:var(--red)}
 .sp{margin-top:22px}
@@ -227,7 +228,7 @@ if(D.r&&D.r.length){$('risk').hidden=false;$('lastNo').textContent='06';
   if(D.rd){const m=D.rd.split('|');$('dir').innerHTML=`<div><small>담당 디렉터 추천</small><strong>${esc(m[0])}<span>${esc(m[1]||'')}</span></strong></div><label class="tick"><input type="checkbox" id="rdq"> ${esc(m[0])} 디렉터 연결을 원합니다</label>`}else $('dir').hidden=true;}
 $('ck').innerHTML=D.k.length?D.k.map((r,i)=>`<div class="r"><p>${esc(r[0])}<small>${esc(r[1]||'')}</small></p><input id="k${i}" inputmode="numeric" placeholder="만원">${r[2]?`<label class="tick"><input type="checkbox" id="kw${i}"> 아직 받기 전입니다</label>`:''}</div>`).join(''):'<p class="p">이번에는 따로 확인할 숫자가 없습니다.</p>';
 
-$('sq').innerHTML=C.sq.map(s=>`<div class="bx"><div class="t">${s.t}${s.tag?`<span class="tag">${esc(s.tag)}</span>`:''}</div>
+$('sq').innerHTML=C.sq.map(s=>`<div class="bx"><div class="t">${s.t}<span class="tag">${esc(s.tag||'')}</span></div>
 <div class="v num">${f(s.v)}<small>만</small></div><div class="d">${esc(s.d)}</div>
 <input id="n_${s.k}" inputmode="numeric" placeholder="변경" aria-label="${s.t} 변경"></div>`).join('');
 const val=k=>C.sq.find(s=>s.k===k).v;
