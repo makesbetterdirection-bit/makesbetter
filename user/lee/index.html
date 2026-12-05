@@ -338,7 +338,8 @@ function renderLinks(){
       lrow("머니4스퀘어 베이직",ME.basic||("mbkr.my/cash"+ME.k),"내 이름으로 접수되는 베이직",1)+
       lrow("머니4스퀘어 PRO","mbkr.my/pro-"+ME.k,"2·3차 PT 전 작성 · 접수 메일이 나에게",1)+
       lrow("금융 IQ 테스트","mbkr.my/meta"+ME.k,"결과·리포트가 내 메일로 접수",1)+
-      lrow("코칭 신청서",ME.sip||("calc.makesbetter.co.kr/sip"+ME.k),"내가 담당으로 지정된 신청서",1);
+      lrow("코칭 신청서",ME.sip||("calc.makesbetter.co.kr/sip"+ME.k),"내가 담당으로 지정된 신청서",1)+
+      (ME.k==="lee"?lrow("Money 4 Square 기준 확인","calc.makesbetter.co.kr/m4s/","피드백 후 고객 전용 링크로 발송 · 접수 메일이 나에게",1):"");
   }
   document.getElementById("lCommon").innerHTML=`<small>모든 디렉터 공통</small><strong>고객에게 보내는 링크</strong>`+COMMON.filter(r=>!ME||!/^(머니4스퀘어|금융 IQ)/.test(r[0])).map(([a,b,c])=>lrow(a,b,c,1)).join("");
   document.getElementById("lPlanner").innerHTML=`<small>보내지 않는 링크</small><strong>플래너 전용</strong>`+PLANNER.map(([a,b,c,w])=>lrow(a,b,c,0,w)).join("");
