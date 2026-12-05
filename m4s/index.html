@@ -322,11 +322,15 @@ let last='';
 $('send').addEventListener('click',async e=>{
   e.preventDefault();const o=collect();last=asText(o);
   $('send').disabled=true;$('msg').className='';$('msg').textContent='보내는 중입니다…';
+  let saved=false,mailed=false;
+  try{const r=await fetch('/api/m4s?submit=1&c='+encodeURIComponent(code||''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});saved=(await r.json()).ok===true}catch(_){}
   try{
     const r=await fetch('https://formsubmit.co/ajax/'+C.mail,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({_subject:`[Money 4 Square] ${C.name}님 확인 완료`,_template:'table',_captcha:'false',...o})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)==='false')throw 0;
+      body:JSON.stringify({_subject:`[M4S] ${C.name}님 확인 완료`,_template:'table',_captcha:'false',...o})});
+    const j=await r.json().catch(()=>({}));mailed=r.ok&&String(j.success)!=='false';
+  }catch(_){}
+  try{
+    if(!saved&&!mailed)throw 0;
     $('msg').textContent='전달되었습니다. 확인 후 다음 플랜에 반영하겠습니다.';
   }catch(_){
     $('msg').className='err';$('msg').textContent='전송되지 않았습니다. 아래 버튼으로 내용을 복사해 카카오톡으로 보내 주세요.';

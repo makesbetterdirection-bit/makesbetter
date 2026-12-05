@@ -17,6 +17,21 @@ export async function onRequest({ request, env }) {
   if (!db) return json({ ok: false, err: "no DB binding" }, 500);
   await db.prepare("CREATE TABLE IF NOT EXISTS m4s_links (code TEXT PRIMARY KEY, data TEXT NOT NULL, at INTEGER NOT NULL)").run();
   const url = new URL(request.url);
+  if (request.method === "POST" && url.searchParams.get("submit") === "1") {
+    // 고객 제출 백업 — 메일이 안 가도 여기 남는다 (보기: 관리자 키로 GET ?subs=1)
+    const o = await request.json().catch(() => ({}));
+    const v = JSON.stringify(o);
+    if (v.length > 20000) return json({ ok: false }, 400);
+    await db.prepare("CREATE TABLE IF NOT EXISTS m4s_subs (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, at INTEGER, data TEXT)").run();
+    await db.prepare("INSERT INTO m4s_subs (code, at, data) VALUES (?, ?, ?)").bind(String(url.searchParams.get("c") || "").slice(0, 40), Date.now(), v).run();
+    return json({ ok: true });
+  }
+  if (request.method === "GET" && url.searchParams.get("subs") === "1") {
+    if (!ADMIN_HASHES.has(await sha(url.searchParams.get("key") || ""))) return json({ ok: false }, 401);
+    await db.prepare("CREATE TABLE IF NOT EXISTS m4s_subs (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, at INTEGER, data TEXT)").run();
+    const { results } = await db.prepare("SELECT id, code, at, data FROM m4s_subs ORDER BY id DESC LIMIT 200").all();
+    return json({ ok: true, subs: results.map((r) => ({ ...r, data: JSON.parse(r.data) })) });
+  }
   if (request.method === "POST") {
     // 짧은 키라서 IP별로 1시간에 10번 틀리면 막는다
     const ip = request.headers.get("cf-connecting-ip") || "?";
