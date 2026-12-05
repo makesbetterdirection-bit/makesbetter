@@ -244,6 +244,8 @@ const D=Object.assign({},DEF,D0||{});
 const T=['소득기준','고정지출','변동지출','저축기준'],K=['inc','fix','var','sav'];
 const C={name:D.n,mail:'makesbetterdirection@gmail.com',
   sq:D.s.map((r,i)=>({k:K[i],t:T[i],v:r[0],d:r[1]||'',tag:r[2]||''})),cash:D.c};
+const MAIL_ENDPOINT='https://script.google.com/macros/s/AKfycbzBVmXbnOnTu87cnFtl0XnLsncoM9AEvbMuN-mI0zEvCUxCTpGycBKFBAS1LMlx5ah5fA/exec';
+const PLANNER='이종호';
 const GOALS=['주택자금','결혼자금','대출상환','자녀교육','노후자금','창업자금','기타'];
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -324,10 +326,11 @@ $('send').addEventListener('click',async e=>{
   $('send').disabled=true;$('msg').className='';$('msg').textContent='보내는 중입니다…';
   let saved=false,mailed=false;
   try{const r=await fetch('/api/m4s?submit=1&c='+encodeURIComponent(code||''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});saved=(await r.json()).ok===true}catch(_){}
+  // 메일: 머니4스퀘어 PRO 접수 서버(구글 앱스 스크립트)로 보냄 → 담당 디렉터 메일 + 대표 참조, 접수 시트에 기록
   try{
-    const r=await fetch('https://formsubmit.co/ajax/'+C.mail,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({_subject:`[M4S] ${C.name}님 확인 완료`,_template:'table',_captcha:'false',...o})});
-    const j=await r.json().catch(()=>({}));mailed=r.ok&&String(j.success)!=='false';
+    const r=await fetch(MAIL_ENDPOINT,{method:'POST',body:JSON.stringify({version:'m4s-check-1',submittedAt:new Date().toISOString(),
+      profile:{name:C.name||o['성함 확인']||'고객',phone:'',planner:PLANNER},check:o})});
+    const j=await r.json().catch(()=>({}));mailed=j.ok===true;
   }catch(_){}
   try{
     if(!saved&&!mailed)throw 0;
