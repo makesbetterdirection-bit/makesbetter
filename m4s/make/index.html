@@ -105,7 +105,7 @@ const BASE=location.origin+'/m4s/';
 const esc=t=>String(t??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const CASH=['월급통장','CMA','파킹 통장','추가 현금','배우자 보유 현금','기타 현금'];
 const TAGS=['성과금 확인 후 확정','','','배우자 합산'];
-let R=[];
+let R=[];let EXTRA={};
 let K=[['25일 성과금','세후 수령액 · 받은 뒤 다시 전달',1],['삼성 DC','최근 3개월 월평균 분배금',0],['삼성 연금저축','최근 3개월 월평균 분배금',0]];
 
 $('sq').innerHTML=T.map((t,i)=>`<div class="g g4 row"><b>${t}</b><input class="n" id="s${i}v" inputmode="numeric"><input id="s${i}d"><input id="s${i}t" value="${esc(TAGS[i])}"></div>`).join('');
@@ -128,7 +128,7 @@ function data(){
   return {n:$('n').value.trim(),p:$('p').value.trim(),cd:$('cd').value.trim(),x:$('x').value.trim(),
     s:T.map((_,i)=>[nv(`s${i}v`),$(`s${i}d`).value.trim(),$(`s${i}t`).value.trim()]),
     c:CASH.map((_,i)=>[$(`c${i}l`).value.trim(),nv(`c${i}v`)]).filter(r=>r[0]),
-    k:K.filter(r=>r[0].trim()),r:R.filter(r=>r[0].trim()),rd:$('rd').value.trim()};
+    k:K.filter(r=>r[0].trim()),r:R.filter(r=>r[0].trim()),rd:$('rd').value.trim(),...EXTRA};
 }
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const dec=h=>{try{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))}catch(_){return null}};
@@ -146,7 +146,7 @@ $('ld').addEventListener('click',()=>{
   $('n').value=d.n||'';$('p').value=d.p||'';$('cd').value=d.cd||'';$('x').value=d.x||'';
   (d.s||[]).forEach((r,i)=>{if(i>3)return;$(`s${i}v`).value=r[0]??'';$(`s${i}d`).value=r[1]||'';$(`s${i}t`).value=r[2]||''});
   CASH.forEach((_,i)=>{const r=(d.c||[])[i]||['',null];$(`c${i}l`).value=r[0];$(`c${i}v`).value=r[1]??''});
-  K=(d.k||[]).map(r=>[r[0]||'',r[1]||'',r[2]?1:0]);drawK();R=(d.r||[]).map(r=>[r[0]||'',r[1]||'']);drawR();$('rd').value=d.rd||'';build();$('st').textContent='불러왔습니다.';
+  K=(d.k||[]).map(r=>[r[0]||'',r[1]||'',r[2]?1:0]);drawK();R=(d.r||[]).map(r=>[r[0]||'',r[1]||'']);drawR();EXTRA=d.g?{g:d.g}:{};$('rd').value=d.rd||'';build();$('st').textContent='불러왔습니다.';
 });
 async function copy(t,ok){try{await navigator.clipboard.writeText(t);$('st').textContent=ok}catch(_){$('st').textContent='복사가 막혀 있습니다. 칸을 길게 눌러 직접 복사해 주세요.'}}
 try{$('akey').value=localStorage.getItem('m4s-key')||''}catch(_){}

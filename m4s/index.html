@@ -171,6 +171,33 @@ tr.tot td.o{color:#fff}tr.tot td.i{text-align:right;padding-right:12px}
 </section>
 
 <style>
+.gf{margin-top:28px}
+.gf .tl{border-top:1px solid var(--ln)}
+.gf .r{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--ln)}
+.gf .r i{font-family:var(--en);font-style:normal;font-size:13px;font-weight:700;color:var(--red)}
+.gf .r p{font-size:15.5px;font-weight:600;line-height:1.45}.gf .r p small{display:block;font-size:12.5px;font-weight:400;color:var(--g2)}
+.gf .r b{font-size:17px;font-weight:800;white-space:nowrap}.gf .r b small{font-size:12px;font-weight:400;color:var(--g2);margin-left:2px}
+.gf .r.u{border-bottom:1px solid rgba(255,255,255,.4)}.gf .r.u p{font-weight:800}
+.res{margin-top:18px;padding:24px 22px;background:var(--wh);color:#0A0A0B}
+.res small{font-size:13px;color:#55555a}
+.res .big{margin-top:6px;font-size:min(40px,10vw);line-height:1.1;font-weight:800;letter-spacing:-.04em}
+.res .big span{font-size:16px;font-weight:500;margin-left:4px}
+.res .cmp{margin-top:10px;font-size:14.5px;line-height:1.6}
+.res .cmp b{font-weight:800}
+.gn{margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--g2)}
+.gq{margin-top:16px}
+</style>
+<section class="sec pad" id="gift" hidden>
+<span class="no en" id="giftNo">06</span>
+<h2 id="gt"></h2>
+<p class="p" id="gp"></p>
+<div class="gf"><div class="tl" id="gtl"></div>
+<div class="res" id="gres"></div>
+<p class="gn" id="gn"></p>
+<label class="tick gq"><input type="checkbox" id="gq"> 이 플랜 상담을 원합니다</label></div>
+</section>
+
+<style>
 .agree{margin-top:28px;padding:24px 22px;background:var(--wh);color:#0A0A0B}
 .agree label.a{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.6;font-weight:500;cursor:pointer}
 .agree input[type=checkbox]{border-color:#0A0A0B}
@@ -205,7 +232,7 @@ footer{margin-top:80px;padding-top:26px;padding-bottom:48px;border-top:1px solid
 const DEF={n:'',p:'',cd:'',x:'',
   s:[[null,'',''],[null,'',''],[null,'',''],[null,'','']],
   c:[['월급통장',null],['CMA',null],['파킹 통장',null],['추가 현금',null],['배우자 보유 현금',null],['기타 현금',null]],
-  k:[],r:[],rd:''};
+  k:[],r:[],rd:'',g:null};
 function dec(h){try{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,ch=>ch.charCodeAt(0))))}catch(_){return null}}
 const code=(location.pathname.match(/^\/m4s\/([a-z0-9][a-z0-9-]{1,39})\/?$/)||[])[1];
 let D0=dec((location.hash.match(/d=([^&]+)/)||[])[1]||'');
@@ -223,9 +250,21 @@ $('cname').textContent=$('cname2').textContent=C.name||'고객';
 document.title=(C.name?C.name+'님 · ':'')+'Money 4 Square 확인 | MAKESBETTER';
 $('per').textContent=D.p||'지난 상담 기준';$('cd').textContent=D.cd||'지난 상담 기준';
 if(D.x)$('ex').textContent=D.x;else $('ex').style.display='none';
-if(D.r&&D.r.length){$('risk').hidden=false;$('lastNo').textContent='06';
+if(D.r&&D.r.length){$('risk').hidden=false;
   $('rk').innerHTML=D.r.map((r,i)=>`<div class="r"><p>${esc(r[0])}<small>${esc(r[1]||'')}</small></p><label class="tick"><input type="checkbox" id="rq${i}"> 점검 원해요</label></div>`).join('');
-  if(D.rd){const m=D.rd.split('|');$('dir').innerHTML=`<div><small>담당 디렉터 추천</small><strong>${esc(m[0])}<span>${esc(m[1]||'')}</span></strong></div><label class="tick"><input type="checkbox" id="rdq"> ${esc(m[0])} 디렉터 연결을 원합니다</label>`}else $('dir').hidden=true;}
+  if(D.rd){const m=D.rd.split('|');$('dir').innerHTML=`<div><small>담당 디렉터 추천</small><strong>${esc(m[0])}<span>${esc(m[1]||'')}</span></strong></div><label class="tick"><input type="checkbox" id="rdq"> ${esc(m[0])} 디렉터 코칭에 동의합니다</label>`}else $('dir').hidden=true;}
+let secN=5;if(D.r&&D.r.length){$('risk').querySelector('.no').textContent='0'+secN;secN++}
+if(D.g&&D.g.a&&D.g.a.length){const G=D.g,R=(G.r||5)/100,Y=G.y||30;$('gift').hidden=false;$('giftNo').textContent='0'+secN;secN++;
+  $('gt').innerHTML=`${esc(G.t||'손주 증여 플랜')} <b>${Y}년</b>`;
+  $('gp').textContent=G.p||`나이에 맞춰 나눠 증여하고, ${G.u||'취업 후 손주가 사용'}하는 플랜입니다. 연 ${G.r||5}% 수익을 가정했습니다.`;
+  let put=0,fv=0;const rows=G.a.map(x=>{const v=Math.round(x[1]*Math.pow(1+R,Y-x[0]));put+=x[1];fv+=v;
+    return `<div class="r"><i>${x[0]}세</i><p>${f(x[1])}만 증여<small>${esc(x[2]||'계좌 (위탁 + 비과세)')}</small></p><b class="num">${f(v)}<small>만 (${Y}세)</small></b></div>`}).join('');
+  $('gtl').innerHTML=rows+`<div class="r u"><i>${Y}세</i><p>${esc(G.u||'취업 후 손주 사용')}</p><b></b></div>`;
+  const eok=n=>n>=10000?Math.floor(n/10000)+'억'+(n%10000?' '+f(n%10000):'')+'만':f(n)+'만';
+  $('gres').innerHTML=`<small>${Y}년 뒤 예상 금액 · 연 ${G.r||5}% 가정</small><div class="big num">${eok(fv)}</div><p class="cmp">증여한 돈 <b>${eok(put)}</b> → <b>${(fv/put).toFixed(2)}배</b></p>`;
+  $('gn').textContent=G.n||'증여재산공제(10년 합산): 미성년 2,000만 · 성년 5,000만. 공제 한도 안이면 증여세가 없지만, 부모님이 같은 기간에 증여한 금액과 합산됩니다. 수익률은 가정이며 원금 손실이 생길 수 있습니다.';
+}
+$('lastNo').textContent='0'+secN;
 $('ck').innerHTML=D.k.length?D.k.map((r,i)=>`<div class="r"><p>${esc(r[0])}<small>${esc(r[1]||'')}</small></p><input id="k${i}" inputmode="numeric" placeholder="만원">${r[2]?`<label class="tick"><input type="checkbox" id="kw${i}"> 아직 받기 전입니다</label>`:''}</div>`).join(''):'<p class="p">이번에는 따로 확인할 숫자가 없습니다.</p>';
 
 $('sq').innerHTML=C.sq.map(s=>`<div class="bx"><div class="t">${s.t}<span class="tag">${esc(s.tag||'')}</span></div>
@@ -264,7 +303,8 @@ function collect(){
     o['재무목표 '+i]=t?`${t} / ${$('ga'+i).value?f(num($('ga'+i))):'-'}만 / ${$('gy'+i).value?$('gy'+i).value+'년':'-'}`:'-'});
   D.k.forEach((r,i)=>{const w=$('kw'+i);o[r[0]]=w&&w.checked?'받기 전 (추후 전달)':($('k'+i).value?$('k'+i).value+'만':'-')});
   (D.r||[]).forEach((r,i)=>o['위험 · '+r[0]]=$('rq'+i)&&$('rq'+i).checked?'점검 원함':'-');
-  if(D.rd)o['디렉터 연결 ('+D.rd.split('|')[0]+')']=$('rdq')&&$('rdq').checked?'원함':'-';
+  if(D.rd)o[D.rd.split('|')[0]+' 디렉터 코칭']=$('rdq')&&$('rdq').checked?'동의':'-';
+  if(D.g&&D.g.a)o['손주 증여 플랜 상담']=$('gq').checked?'원함':'-';
   C.cash.forEach((c,i)=>o[`현금 · ${c[0]} (지난 ${f(c[1])})`]=$('c'+i).value||'-');
   o['현금 합계 (지금, 빈 칸은 지난 금액)']=$('cT').textContent;
   return o;
