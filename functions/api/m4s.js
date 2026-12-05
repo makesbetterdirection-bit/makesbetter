@@ -2,9 +2,8 @@
 // GET  /api/m4s?c=코드            → 그 고객 확인서 데이터(JSON)
 // POST /api/m4s {key,code,data}   → 만들기·고치기 (관리자 키 필요)
 // 고객 숫자는 D1 에만 있고 저장소(GitHub)에는 올리지 않는다.
-const ADMIN_HASHES = new Set([
-  "4fac70b63fc7034f6813f1bfbc68d93c8bac5a1b18523993f471a4f37cc24bc9",
-  "8c6896899fc5381262df6459e23f54862d3bc9ff5ec849bb626f2357412f6331"
+const ADMIN_HASHES = new Set([ // 초대 이벤트와 같은 관리자 키
+  "4fac70b63fc7034f6813f1bfbc68d93c8bac5a1b18523993f471a4f37cc24bc9"
 ]);
 async function sha(s) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(s)));
