@@ -42,7 +42,7 @@ textarea{width:100%;min-height:150px;margin-top:6px;background:#0E0F11;border:1.
 <main class="wrap">
   <div class="k">2만원 베러퀴즈 · 관리자</div>
   <h1>순위 확인</h1>
-  <div class="row"><input id="key" type="password" placeholder="관리자 키" autocomplete="off"><button id="go">불러오기</button></div>
+  <div class="row"><input id="key" type="password" placeholder="순위 확인 키" autocomplete="off"><button id="go">불러오기</button></div>
   <div class="row" style="margin-top:8px"><select id="form"></select></div>
   <p class="msg" id="msg"></p>
   <div id="out" hidden>
@@ -74,9 +74,9 @@ async function load(){
   try{sessionStorage.setItem('mbq-key',key)}catch(e){}
   const seen=new Set(),rows=[];
   j.entries.filter(e=>e.form===f).forEach(e=>{
-    const d=e.data,ph=String(d.phone||'').replace(/[^0-9]/g,'');
+    const d=e.data,ph=String(d.phone||'').replace(/[^0-9]/g,''),uid=d.pid||ph;
     let s=0;const marks=K.map((a,n)=>{const ok=Number(d['q'+(n+1)])===a;if(ok)s++;return ok});
-    rows.push({name:String(d.name||''),ph,at:e.at,score:s,marks,dup:seen.has(ph)});seen.add(ph);
+    rows.push({name:String(d.name||''),ph,at:e.at,score:s,marks,dup:seen.has(uid)});seen.add(uid);
   });
   const valid=rows.filter(r=>!r.dup).sort((a,b)=>b.score-a.score||a.at-b.at);
   $('out').hidden=false;$('msg').textContent='참가 '+valid.length+'명 · 마지막 갱신 '+fmt(Date.now());
