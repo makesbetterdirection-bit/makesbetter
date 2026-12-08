@@ -240,8 +240,8 @@ footer .fine{margin-top:64px;display:grid;row-gap:8px;color:var(--dark-sub);font
 .chips button.on{background:var(--ink);color:#fff}
 
 /* 월배당 계산기 */
-.dc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:24px;padding:5px;background:#E6E6E6;border-radius:16px}
-.dc-tabs button{border:0;background:none;border-radius:12px;padding:10px 6px;font-size:15px;font-weight:600;letter-spacing:-.02em;color:#777;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s;font-family:inherit}
+.dc-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:24px;padding:5px;background:#E6E6E6;border-radius:16px}
+.dc-tabs button{border:0;background:none;border-radius:12px;padding:10px 2px;font-size:15px;font-weight:600;letter-spacing:-.02em;color:#777;white-space:nowrap;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s;font-family:inherit}
 .dc-tabs button small{display:block;font-size:12px;font-weight:500;margin-top:2px;color:inherit;opacity:.8}
 .dc-tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .dc-tabs button[aria-selected="true"] small{color:#FF5A1F;opacity:1}
@@ -255,7 +255,20 @@ footer .fine{margin-top:64px;display:grid;row-gap:8px;color:var(--dark-sub);font
 .dc-row:last-child{border:0}
 .dc-row .nm{font-size:15px;font-weight:600;letter-spacing:-.02em}
 .dc-row .nm small{font-size:12px;font-weight:500;color:var(--sub);margin-left:6px}
-.dc-row .v{font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.dc-row .v{font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.dc-row .v small{display:block;font-size:12px;font-weight:500;color:var(--sub)}
+.dc-kv i{white-space:nowrap}
+@media(max-width:380px){.dc-tabs button{font-size:13.5px;letter-spacing:-.04em}.dc-tabs button small{font-size:11.5px}.dc-kv{grid-template-columns:auto auto auto;justify-content:space-between}.dc-kv i{font-size:11px}}
+.dc-mix .mh{display:flex;justify-content:space-between;align-items:baseline}
+.dc-mix .sf{font-size:14px;font-weight:600;color:#FF5A1F}.dc-mix .sf b{font-size:24px;font-weight:700;letter-spacing:-.03em;margin-left:4px;font-variant-numeric:tabular-nums}
+.dc-bar{display:flex;height:22px;border-radius:8px;overflow:hidden;gap:2px;margin-top:14px}
+.dc-bar i{display:block;height:100%;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.dc-brk{position:relative;margin-top:6px;height:10px;border:2px solid #FF5A1F;border-top:0;border-radius:0 0 8px 8px;margin-left:auto;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.dc-brk span{position:absolute;right:0;top:14px;white-space:nowrap;font-size:12px;font-weight:600;color:#FF5A1F}
+.dc-leg{display:grid;grid-template-columns:1fr;gap:9px;margin-top:30px;padding-top:12px;border-top:1px solid var(--rule)}
+.dc-leg div{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--sub)}
+.dc-leg div span{display:flex;align-items:center;gap:6px}.dc-leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.dc-leg b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.dc-leg .s b,.dc-leg .s span{color:#FF5A1F;font-weight:700}
 .dc-row .bar{grid-column:1/3;height:4px;background:#EDEDED;border-radius:2px;overflow:hidden;margin-top:6px}
 .dc-row .bar i{display:block;height:100%;background:var(--ink);border-radius:2px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
 .dc-row.mm .bar i{background:#FF5A1F}
@@ -1092,8 +1105,9 @@ html.nohero #signal a.btn::after{background:linear-gradient(100deg,transparent 3
     <p class="lede">투자 금액을 넣으면 최근 6개월 실제 분배금을 기준으로 한 달 예상 분배금을 계산해 드려요.</p>
 
     <div class="dc-tabs" role="tablist" id="dcTabs">
-      <button type="button" role="tab" aria-selected="true" data-t="std">일반<small>머니마켓 20%</small></button>
-      <button type="button" role="tab" aria-selected="false" data-t="safe">베이직&amp;시니어<small>머니마켓 40%</small></button>
+      <button type="button" role="tab" aria-selected="true" data-t="std">일반<small>현금 20%</small></button>
+      <button type="button" role="tab" aria-selected="false" data-t="safe">베이직&amp;시니어<small>현금 40%</small></button>
+      <button type="button" role="tab" aria-selected="false" data-t="cons">보수&amp;안정<small>현금 60%</small></button>
     </div>
 
     <div class="card amt-card nudge" id="dcCard">
@@ -1101,6 +1115,13 @@ html.nohero #signal a.btn::after{background:linear-gradient(100deg,transparent 3
       <div class="amt-in"><input id="dcAmt" inputmode="numeric" autocomplete="off" value="" placeholder="금액 입력"><i class="caret" aria-hidden="true"></i><span>원</span></div>
       <p class="amt-hint"><span class="hand" aria-hidden="true">👆</span>투자할 금액을 넣어 보세요</p>
       <div class="chips" id="dcChips"><button type="button" data-v="10000000">1천만</button><button type="button" data-v="30000000">3천만</button><button type="button" data-v="100000000">1억</button><button type="button" data-v="300000000">3억</button></div>
+    </div>
+
+    <div class="card dc-mix">
+      <div class="mh"><span class="mono lab">자산 비중</span><span class="sf">안전자산 <b id="dcSf">25%</b></span></div>
+      <div class="dc-bar" id="dcBar"><i style="background:#2B2B2B"></i><i style="background:#A6A6A6"></i><i style="background:#CBB9A6"></i><i style="background:#FF5A1F"></i></div>
+      <div class="dc-brk" id="dcBrk"><span>안전자산 · 흔들려도 버티는 자리</span></div>
+      <div class="dc-leg" id="dcLeg"></div>
     </div>
 
     <div class="card dc-res" id="dcRes">
@@ -2364,21 +2385,25 @@ new IntersectionObserver(function(es){es.forEach(function(e){c.classList.toggle(
 <script>/* 월배당 계산기 (#dcalc) */
 (function(){
   var $=function(q){return document.querySelector(q)},V=$('#dcalc');if(!V||typeof PX==='undefined'||typeof V2W==='undefined')return;
-  var NM={'488770':'머니마켓','332610':'미국단기회사채','494300':'나스닥100커버드콜','441640':'미국배당커버드콜','0022T0':'국제금커버드콜','480030':'미국500커버드콜','473330':'미국30년국채커버드콜','498400':'200위클리커버드콜','0036R0':'휴머노이드로봇','485690':'AI밸류체인','497570':'필라AI반도체'};
-  var Y6={"480030":1226,"494300":939,"498400":1790,"497570":44,"485690":30,"0036R0":39,"473330":565,"0022T0":253,"332610":2274,"441640":588,"488770":0},Y6P='2026년 6~11월';
+  var NM={'488770':'현금','332610':'미국단기회사채','494300':'나스닥100커버드콜','441640':'미국배당커버드콜','0022T0':'국제금커버드콜','480030':'미국500커버드콜','473330':'미국30년국채커버드콜','498400':'200위클리커버드콜','0036R0':'휴머노이드로봇','485690':'AI밸류체인','497570':'필라AI반도체'};
+  var Y6={"480030":1226,"494300":939,"498400":1790,"497570":44,"485690":30,"0036R0":39,"473330":565,"0022T0":253,"332610":2274,"441640":588,"488770":1855},Y6P='2026년 6~11월';
   function yl(c){var p=PX[c]&&PX[c].close;return p?Y6[c]*2/p*100:0}
   var MM='488770',tab='std',amount=0,f=function(n){return Math.round(n).toLocaleString('ko-KR')};
-  function weights(){var w={},k;for(k in V2W)w[k]=V2W[k];if(tab==='safe'){var rest=100-V2W[MM],sc=(100-40)/rest;for(k in w)w[k]=k===MM?40:w[k]*sc}return w}
+  function weights(){var w={},k;for(k in V2W)w[k]=V2W[k];var m=tab==='safe'?40:tab==='cons'?60:0;if(m){var sc=(100-m)/(100-V2W[MM]);for(k in w)w[k]=k===MM?m:w[k]*sc}return w}
   var asof=(typeof ASOF!=='undefined'?ASOF:'').replace('2026.','').replace(' 장마감','');$('#dcAsof').textContent=asof;
-  $('#dcFn').textContent='최근 6개월('+Y6P+' 분배락) 실제 분배금을 1년으로 환산해 최근 종가로 나눈 분배율을 비중대로 합산했어요. 머니마켓은 분배금 없이 가격으로 쌓이는 상품이라 0원으로 계산했습니다. 세전 기준이며, 분배금은 매달 달라질 수 있어 앞으로의 지급을 보장하지 않습니다. 일반계좌 세후는 배당소득세 15.4%를 뺀 값입니다.';
+  $('#dcFn').textContent='최근 6개월('+Y6P+' 분배락) 실제 분배금을 1년으로 환산해 최근 종가로 나눈 분배율을 비중대로 합산했어요. 현금(머니마켓)은 분배금 대신 이자가 가격에 쌓이는 상품이라 최근 6개월 가격 상승분을 같은 방식으로 1년 환산해 반영했어요. 세전 기준이며, 분배금은 매달 달라질 수 있어 앞으로의 지급을 보장하지 않습니다. 일반계좌 세후는 배당소득세 15.4%를 뺀 값입니다.';
+  var G=[['인컴 · 커버드콜 4종',['480030','494300','498400','441640'],'#2B2B2B',0],['성장 · AI·로봇 3종',['497570','485690','0036R0'],'#A6A6A6',0],['분산 · 30년국채·금',['473330','0022T0'],'#CBB9A6',0],['안전 · 현금·단기회사채',['488770','332610'],'#FF5A1F',1]];
+  function mix(w){var v=G.map(function(g){return g[1].reduce(function(a,c){return a+(w[c]||0)},0)}),bs=document.querySelectorAll('#dcBar i');v.forEach(function(x,i){bs[i].style.width=x+'%'});
+    var sf=v[3];$('#dcSf').textContent=(Math.round(sf*10)/10)+'%';$('#dcBrk').style.width='calc('+sf+'% - 2px)';
+    $('#dcLeg').innerHTML=G.map(function(g,i){return '<div class="'+(g[3]?'s':'')+'"><span><i style="background:'+g[2]+'"></i>'+g[0]+'</span><b>'+(Math.round(v[i]*10)/10)+'%</b></div>'}).join('')}
   var shown=0,anim=null;
   function count(to){cancelAnimationFrame(anim);var from=shown,t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);shown=from+(to-from)*e;$('#dcMon').textContent=f(shown);if(p<1)anim=requestAnimationFrame(st)})(t0)}
   function render(){
-    var w=weights(),yr=0,rows=[];
+    var w=weights(),yr=0,rows=[];mix(w);var mx=Math.max.apply(null,Object.keys(w).map(function(c){return w[c]}));
     Object.keys(w).sort(function(a,b){return w[b]-w[a]}).forEach(function(c){var y=yl(c),a=amount*w[c]/100*y/100;yr+=a;rows.push([c,w[c],a])});
     var wy=Object.keys(w).reduce(function(s,c){return s+w[c]*yl(c)/100},0);
     count(yr/12);$('#dcYear').textContent=f(yr)+'원';$('#dcYld').textContent=wy.toFixed(1)+'%';$('#dcNet').textContent=f(yr/12*0.846)+'원';
-    $('#dcRows').innerHTML=rows.map(function(r){var wt=Math.round(r[1]*10)/10;return '<div class="dc-row'+(r[0]===MM?' mm':'')+'"><span class="nm">'+NM[r[0]]+'<small>'+wt+'%</small></span><span class="v">'+f(r[2]/12)+'원</span><span class="bar"><i style="width:'+(r[1]/40*100).toFixed(1)+'%"></i></span></div>'}).join('');
+    $('#dcRows').innerHTML=rows.map(function(r){var wt=Math.round(r[1]*10)/10;return '<div class="dc-row'+(r[0]===MM?' mm':'')+'"><span class="nm">'+NM[r[0]]+'<small>'+wt+'%</small></span><span class="v">'+f(r[2]/12)+'원<small>연 '+yl(r[0]).toFixed(1)+'%</small></span><span class="bar"><i style="width:'+(r[1]/mx*100).toFixed(1)+'%"></i></span></div>'}).join('');
     V.classList.toggle('noamt',!amount);$('#dcCard').classList.toggle('nudge',!amount);
   }
   var inp=$('#dcAmt');
