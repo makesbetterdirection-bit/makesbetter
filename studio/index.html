@@ -238,6 +238,30 @@ footer .fine{margin-top:64px;display:grid;row-gap:8px;color:var(--dark-sub);font
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
 .chips button{height:40px;border-radius:20px;border:0;background:#F2F2F2;font-size:14px;font-weight:500;cursor:pointer;letter-spacing:-.02em}
 .chips button.on{background:var(--ink);color:#fff}
+
+/* 월배당 계산기 */
+.dc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:24px;padding:5px;background:#E6E6E6;border-radius:16px}
+.dc-tabs button{border:0;background:none;border-radius:12px;padding:10px 6px;font-size:15px;font-weight:600;letter-spacing:-.02em;color:#777;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s;font-family:inherit}
+.dc-tabs button small{display:block;font-size:12px;font-weight:500;margin-top:2px;color:inherit;opacity:.8}
+.dc-tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.dc-tabs button[aria-selected="true"] small{color:#FF5A1F;opacity:1}
+.dc-res .dc-big{display:flex;align-items:baseline;gap:4px;margin-top:6px}
+.dc-res .dc-big b{font-family:var(--display);font-size:44px;line-height:52px;letter-spacing:-.045em;font-weight:500;font-variant-numeric:tabular-nums;color:#FF5A1F}
+.dc-res .dc-big span{font-size:18px;color:var(--sub)}
+.dc-kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.dc-kv i{display:block;font-style:normal;font-size:12px;color:var(--sub)}
+.dc-kv b{display:block;white-space:nowrap;font-size:clamp(13px,3.8vw,15px);font-weight:600;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.dc-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.dc-row:last-child{border:0}
+.dc-row .nm{font-size:15px;font-weight:600;letter-spacing:-.02em}
+.dc-row .nm small{font-size:12px;font-weight:500;color:var(--sub);margin-left:6px}
+.dc-row .v{font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.dc-row .bar{grid-column:1/3;height:4px;background:#EDEDED;border-radius:2px;overflow:hidden;margin-top:6px}
+.dc-row .bar i{display:block;height:100%;background:var(--ink);border-radius:2px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.dc-row.mm .bar i{background:#FF5A1F}
+.dc-fn{margin-top:14px;font-size:12px;line-height:19px;color:var(--sub)}
+#dcalc.noamt .dc-res,#dcalc.noamt .dc-list .v{opacity:.35;filter:grayscale(1)}
+
 /* 금액 입력 유도 */
 .amt-in{position:relative}
 .amt-in input::placeholder{color:#C4C4C4;font-size:28px;letter-spacing:-.03em}
@@ -877,7 +901,7 @@ html.nohero #signal a.btn::after{background:linear-gradient(100deg,transparent 3
 </header>
 <div class="drawer" id="drawer" hidden>
   <div class="wrap top"><span class="mark">MAKESBETTER</span><button class="x" id="closeBtn" aria-label="메뉴 닫기">×</button></div>
-  <nav class="wrap" aria-label="메뉴"><a href="#month">이번 달 받을 돈</a><a href="#signal">재투자 방향</a><a href="#picks">베러 추천 ETF</a><a href="#record">추천 기록</a><a href="#programs">프로그램</a><a href="#learn">금융 상식</a><a href="#contact">상담</a></nav>
+  <nav class="wrap" aria-label="메뉴"><a href="#month">이번 달 받을 돈</a><a href="#signal">재투자 방향</a><a href="#picks">베러 추천 ETF</a><a href="#dcalc">월배당 계산기</a><a href="#record">추천 기록</a><a href="#programs">프로그램</a><a href="#learn">금융 상식</a><a href="#contact">상담</a></nav>
   <div class="wrap foot mono"><span>Seoul</span><span>Life, better</span></div>
 </div>
 
@@ -969,6 +993,7 @@ html.nohero #signal a.btn::after{background:linear-gradient(100deg,transparent 3
       <span class="eyebrow mono">Programs</span>
       <h2 class="h2 rv">필요한 것부터<br>시작하세요</h2>
       <div class="sec-body prog">
+        <a class="rv" href="#dcalc"><span class="n">00</span><div><span class="mono">Better.7.2</span><h3>월배당 계산기</h3><p>투자 금액을 넣으면 베러 7.2 포트폴리오의 매달 예상 분배금을 계산합니다.</p></div><span class="arw">→</span></a>
         <a class="rv" href="https://mbkr.my/etf" target="_blank" rel="noopener"><span class="n">01</span><div><span class="mono">Better.7</span><h3>월배당 ETF</h3><p>11개 ETF로 한 달에 두 번 배당을 받습니다.</p></div><span class="arw">↗</span></a>
         <a class="rv" href="https://mbkr.my/seminar" target="_blank" rel="noopener"><span class="n">02</span><div><span class="mono">DC, IRP</span><h3>퇴직연금 세미나</h3><p>회사 동료·친구 모임 등 5인 이상 신청 시 퇴직연금 세미나 무료 지원</p></div><span class="arw">↗</span></a>
         <a class="rv" href="https://mbkr.my/cashflow" target="_blank" rel="noopener"><span class="n">03</span><div><span class="mono">머니4스퀘어</span><h3>재정메타인지 베이직</h3><p>소득·고정지출·변동지출·저축 네 칸으로 지금의 현금흐름을 진단합니다.</p></div><span class="arw">↗</span></a>
@@ -1059,6 +1084,42 @@ html.nohero #signal a.btn::after{background:linear-gradient(100deg,transparent 3
   </div>
 </div>
 
+<div class="view" id="dcalc" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dcTitle" aria-hidden="true">
+  <div class="vh"><div class="wrap"><a class="back" href="#programs" aria-label="홈으로 돌아가기">←</a><span class="vh-t">월배당 계산기</span><span class="mono vh-d" id="dcAsof"></span></div></div>
+  <div class="wrap vbody">
+    <span class="eyebrow">Better.7.2 포트폴리오</span>
+    <h1 class="h2" id="dcTitle">베러 7.2로 담으면<br>매달 얼마 받을까?</h1>
+    <p class="lede">투자 금액을 넣으면 최근 6개월 실제 분배금을 기준으로 한 달 예상 분배금을 계산해 드려요.</p>
+
+    <div class="dc-tabs" role="tablist" id="dcTabs">
+      <button type="button" role="tab" aria-selected="true" data-t="std">일반<small>머니마켓 20%</small></button>
+      <button type="button" role="tab" aria-selected="false" data-t="safe">베이직&amp;시니어<small>머니마켓 40%</small></button>
+    </div>
+
+    <div class="card amt-card nudge" id="dcCard">
+      <label class="mono lab" for="dcAmt">투자 금액</label>
+      <div class="amt-in"><input id="dcAmt" inputmode="numeric" autocomplete="off" value="" placeholder="금액 입력"><i class="caret" aria-hidden="true"></i><span>원</span></div>
+      <p class="amt-hint"><span class="hand" aria-hidden="true">👆</span>투자할 금액을 넣어 보세요</p>
+      <div class="chips" id="dcChips"><button type="button" data-v="10000000">1천만</button><button type="button" data-v="30000000">3천만</button><button type="button" data-v="100000000">1억</button><button type="button" data-v="300000000">3억</button></div>
+    </div>
+
+    <div class="card dc-res" id="dcRes">
+      <span class="mono lab">매달 예상 분배금 · 세전</span>
+      <div class="dc-big"><b id="dcMon">0</b><span>원</span></div>
+      <div class="dc-kv">
+        <div><i>1년 예상</i><b id="dcYear">0원</b></div>
+        <div><i>연 분배율</i><b id="dcYld">0%</b></div>
+        <div><i>일반계좌 세후 · 월</i><b id="dcNet">0원</b></div>
+      </div>
+    </div>
+
+    <div class="card dc-list">
+      <span class="mono lab">종목별 비중 · 월 예상</span>
+      <div id="dcRows"></div>
+    </div>
+    <p class="dc-fn" id="dcFn"></p>
+  </div>
+</div>
 <div class="view" id="verify" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="vfTitle" aria-hidden="true">
   <div class="vh"><div class="wrap"><a class="back" href="#record" aria-label="홈으로 돌아가기">←</a><span class="vh-t">성과 기록</span><span class="mono vh-d" id="vfAsof"></span></div></div>
   <div class="wrap vbody">
@@ -2300,5 +2361,37 @@ if(s==='2'){var g=document.createElement('span');g.className='g';a.forEach(funct
 </script><script>/* 인스타 카드 네온: 보일 때 켜고, 벗어나면 끈다(다시 보이면 점등부터) */
 (function(){var c=document.getElementById('insta');if(!c)return;if(!('IntersectionObserver' in window)){c.classList.add('lit');return}
 new IntersectionObserver(function(es){es.forEach(function(e){c.classList.toggle('lit',e.isIntersecting)})},{threshold:.4}).observe(c)})();</script>
+<script>/* 월배당 계산기 (#dcalc) */
+(function(){
+  var $=function(q){return document.querySelector(q)},V=$('#dcalc');if(!V||typeof PX==='undefined'||typeof V2W==='undefined')return;
+  var NM={'488770':'머니마켓','332610':'미국단기회사채','494300':'나스닥100커버드콜','441640':'미국배당커버드콜','0022T0':'국제금커버드콜','480030':'미국500커버드콜','473330':'미국30년국채커버드콜','498400':'200위클리커버드콜','0036R0':'휴머노이드로봇','485690':'AI밸류체인','497570':'필라AI반도체'};
+  var Y6={"480030":1226,"494300":939,"498400":1790,"497570":44,"485690":30,"0036R0":39,"473330":565,"0022T0":253,"332610":2274,"441640":588,"488770":0},Y6P='2026년 6~11월';
+  function yl(c){var p=PX[c]&&PX[c].close;return p?Y6[c]*2/p*100:0}
+  var MM='488770',tab='std',amount=0,f=function(n){return Math.round(n).toLocaleString('ko-KR')};
+  function weights(){var w={},k;for(k in V2W)w[k]=V2W[k];if(tab==='safe'){var rest=100-V2W[MM],sc=(100-40)/rest;for(k in w)w[k]=k===MM?40:w[k]*sc}return w}
+  var asof=(typeof ASOF!=='undefined'?ASOF:'').replace('2026.','').replace(' 장마감','');$('#dcAsof').textContent=asof;
+  $('#dcFn').textContent='최근 6개월('+Y6P+' 분배락) 실제 분배금을 1년으로 환산해 최근 종가로 나눈 분배율을 비중대로 합산했어요. 머니마켓은 분배금 없이 가격으로 쌓이는 상품이라 0원으로 계산했습니다. 세전 기준이며, 분배금은 매달 달라질 수 있어 앞으로의 지급을 보장하지 않습니다. 일반계좌 세후는 배당소득세 15.4%를 뺀 값입니다.';
+  var shown=0,anim=null;
+  function count(to){cancelAnimationFrame(anim);var from=shown,t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);shown=from+(to-from)*e;$('#dcMon').textContent=f(shown);if(p<1)anim=requestAnimationFrame(st)})(t0)}
+  function render(){
+    var w=weights(),yr=0,rows=[];
+    Object.keys(w).sort(function(a,b){return w[b]-w[a]}).forEach(function(c){var y=yl(c),a=amount*w[c]/100*y/100;yr+=a;rows.push([c,w[c],a])});
+    var wy=Object.keys(w).reduce(function(s,c){return s+w[c]*yl(c)/100},0);
+    count(yr/12);$('#dcYear').textContent=f(yr)+'원';$('#dcYld').textContent=wy.toFixed(1)+'%';$('#dcNet').textContent=f(yr/12*0.846)+'원';
+    $('#dcRows').innerHTML=rows.map(function(r){var wt=Math.round(r[1]*10)/10;return '<div class="dc-row'+(r[0]===MM?' mm':'')+'"><span class="nm">'+NM[r[0]]+'<small>'+wt+'%</small></span><span class="v">'+f(r[2]/12)+'원</span><span class="bar"><i style="width:'+(r[1]/40*100).toFixed(1)+'%"></i></span></div>'}).join('');
+    V.classList.toggle('noamt',!amount);$('#dcCard').classList.toggle('nudge',!amount);
+  }
+  var inp=$('#dcAmt');
+  function setAmt(v,src){amount=Math.max(0,Math.min(1e11,v||0));if(src!=='input')inp.value=amount?f(amount):'';[].forEach.call(document.querySelectorAll('#dcChips button'),function(b){b.classList.toggle('on',+b.dataset.v===amount)});render()}
+  inp.addEventListener('input',function(){var d=inp.value.replace(/[^0-9]/g,'');var v=Math.min(+d||0,1e11);inp.value=d?f(v):'';setAmt(v,'input')});
+  $('#dcChips').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setAmt(+b.dataset.v)});
+  $('#dcTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tab=b.dataset.t;[].forEach.call(document.querySelectorAll('#dcTabs button'),function(x){x.setAttribute('aria-selected',String(x===b))});render()});
+  render();
+  function route(){var on=location.hash==='#dcalc';
+    if(on&&!V.classList.contains('open')){render();V.scrollTop=0;V.classList.add('open');V.setAttribute('aria-hidden','false');document.body.classList.add('lock')}
+    else if(!on&&V.classList.contains('open')){V.classList.remove('open');V.setAttribute('aria-hidden','true');if(!document.querySelector('.view.open'))document.body.classList.remove('lock')}}
+  window.addEventListener('hashchange',route);route();setTimeout(render,1500);setTimeout(render,4000);
+})();
+</script>
 </body>
 </html>
