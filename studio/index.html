@@ -274,6 +274,17 @@ footer .fine{margin-top:64px;display:grid;row-gap:8px;color:var(--dark-sub);font
 .dc-row.mm .bar i{background:#FF5A1F}
 .dc-fn{margin-top:14px;font-size:12px;line-height:19px;color:var(--sub)}
 #dcalc.noamt .dc-res,#dcalc.noamt .dc-list .v{opacity:.35;filter:grayscale(1)}
+.dc-vbig{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:6px}
+.dc-vbig b{font-family:var(--display);font-size:40px;line-height:48px;letter-spacing:-.04em;font-weight:500;font-variant-numeric:tabular-nums}
+.dc-vbig span{font-size:14px;font-weight:600;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dc-vr{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:12px}
+.dc-vr div{display:grid;grid-template-columns:86px 1fr 52px;align-items:center;gap:10px;font-size:13px;color:var(--sub)}
+.dc-vr div b{text-align:right;font-size:14px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+.dc-vr .tr{position:relative;height:10px}
+.dc-vr .tr::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#C9C9C9}
+.dc-vr .tr i{position:absolute;top:2px;height:6px;border-radius:3px;background:#D4D4D4;transition:background .3s}
+.dc-vr div.on{color:var(--ink);font-weight:600}.dc-vr div.on b{color:#FF5A1F}.dc-vr div.on .tr i{background:#FF5A1F}
+.dc-vn{margin-top:14px;font-size:12.5px;line-height:20px;color:var(--sub)}
 
 /* 금액 입력 유도 */
 .amt-in{position:relative}
@@ -1137,6 +1148,12 @@ html.nohero #signal a.btn::after{background:linear-gradient(100deg,transparent 3
     <div class="card dc-list">
       <span class="mono lab">종목별 비중 · 월 예상</span>
       <div id="dcRows"></div>
+    </div>
+    <div class="card dc-volc">
+      <span class="mono lab">연 변동성 · 최근 1년</span>
+      <div class="dc-vbig"><b id="dcVol">±15.4%</b><span id="dcVamt"></span></div>
+      <div class="dc-vr" id="dcVr"></div>
+      <p class="dc-vn" id="dcVn"></p>
     </div>
     <p class="dc-fn" id="dcFn"></p>
   </div>
@@ -2391,18 +2408,24 @@ new IntersectionObserver(function(es){es.forEach(function(e){c.classList.toggle(
   var MM='488770',tab='std',amount=0,f=function(n){return Math.round(n).toLocaleString('ko-KR')};
   function weights(){var w={},k;for(k in V2W)w[k]=V2W[k];var m=tab==='safe'?40:tab==='cons'?60:0;if(m){var sc=(100-m)/(100-V2W[MM]);for(k in w)w[k]=k===MM?m:w[k]*sc}return w}
   var asof=(typeof ASOF!=='undefined'?ASOF:'').replace('2026.','').replace(' 장마감','');$('#dcAsof').textContent=asof;
-  $('#dcFn').textContent='최근 1년('+Y12P+' 분배락) 실제 받은 분배금 합계를 같은 기간 평균 가격으로 나눈 분배율을 비중대로 합산했어요. 현금(머니마켓)은 이자가 대부분 가격에 쌓이는 상품이라 최근 1년 가격 상승분과 분배금을 합친 수익률로 반영했어요. 세전 기준이며, 분배금은 매달 달라질 수 있어 앞으로의 지급을 보장하지 않습니다. 일반계좌 세후는 배당소득세 15.4%를 뺀 값입니다.';
+  $('#dcFn').textContent='최근 1년('+Y12P+' 분배락) 실제 받은 분배금 합계를 같은 기간 평균 가격으로 나눈 분배율을 비중대로 합산했어요. 연 변동성은 같은 기간 하루 수익률(분배금 포함)의 표준편차를 1년으로 환산한 값이에요. 현금(머니마켓)은 이자가 대부분 가격에 쌓이는 상품이라 최근 1년 가격 상승분과 분배금을 합친 수익률로 반영했어요. 세전 기준이며, 분배금은 매달 달라질 수 있어 앞으로의 지급을 보장하지 않습니다. 일반계좌 세후는 배당소득세 15.4%를 뺀 값입니다.';
   var G=[['인컴 · 커버드콜 4종',['480030','494300','498400','441640'],'#2B2B2B',0],['성장 · AI·로봇 3종',['497570','485690','0036R0'],'#A6A6A6',0],['분산 · 30년국채·금',['473330','0022T0'],'#CBB9A6',0],['안전 · 현금·단기회사채',['488770','332610'],'#FF5A1F',1]];
   function mix(w){var v=G.map(function(g){return g[1].reduce(function(a,c){return a+(w[c]||0)},0)}),bs=document.querySelectorAll('#dcBar i');v.forEach(function(x,i){bs[i].style.width=x+'%'});
     var sf=v[3];$('#dcSf').textContent=(Math.round(sf*10)/10)+'%';$('#dcBrk').style.width='calc('+sf+'% - 2px)';
     $('#dcLeg').innerHTML=G.map(function(g,i){return '<div class="'+(g[3]?'s':'')+'"><span><i style="background:'+g[2]+'"></i>'+g[0]+'</span><b>'+(Math.round(v[i]*10)/10)+'%</b></div>'}).join('')}
+  var VOL={std:[15.4,-22.3,'일반'],safe:[11.5,-16.9,'베이직&시니어'],cons:[7.7,-11.1,'보수&안정']};
+  function vol(){var v=VOL[tab],base=amount||1e8,m=base*v[0]/100;
+    $('#dcVol').textContent='±'+v[0]+'%';
+    $('#dcVamt').textContent=(amount?'':'1억 기준 ')+'±'+(m>=1e8?(Math.round(m/1e6)/100)+'억':Math.round(m/1e4).toLocaleString('ko-KR')+'만')+'원';
+    $('#dcVr').innerHTML=['std','safe','cons'].map(function(k){var x=VOL[k][0]/15.4*46;return '<div class="'+(k===tab?'on':'')+'"><span>'+VOL[k][2]+'</span><span class="tr"><i style="left:'+(50-x)+'%;width:'+(2*x)+'%"></i></span><b>±'+VOL[k][0]+'%</b></div>'}).join('');
+    $('#dcVn').textContent='1년 동안 평가금액이 평균에서 이 범위 안팎으로 오르내렸다는 뜻이에요. 최대 손실을 뜻하지는 않아요. 같은 기간 고점 대비 가장 크게 내려간 폭은 '+v[1]+'%였어요.'}
   var shown=0,anim=null;
   function count(to){cancelAnimationFrame(anim);var from=shown,t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);shown=from+(to-from)*e;$('#dcMon').textContent=f(shown);if(p<1)anim=requestAnimationFrame(st)})(t0)}
   function render(){
     var w=weights(),yr=0,rows=[];mix(w);var mx=Math.max.apply(null,Object.keys(w).map(function(c){return w[c]}));
     Object.keys(w).sort(function(a,b){return w[b]-w[a]}).forEach(function(c){var y=yl(c),a=amount*w[c]/100*y/100;yr+=a;rows.push([c,w[c],a])});
     var wy=Object.keys(w).reduce(function(s,c){return s+w[c]*yl(c)/100},0);
-    count(yr/12);$('#dcYear').textContent=f(yr)+'원';$('#dcYld').textContent=wy.toFixed(1)+'%';$('#dcNet').textContent=f(yr/12*0.846)+'원';
+    vol();count(yr/12);$('#dcYear').textContent=f(yr)+'원';$('#dcYld').textContent=wy.toFixed(1)+'%';$('#dcNet').textContent=f(yr/12*0.846)+'원';
     $('#dcRows').innerHTML=rows.map(function(r){var wt=Math.round(r[1]*10)/10;return '<div class="dc-row'+(r[0]===MM?' mm':'')+'"><span class="nm">'+NM[r[0]]+'<small>'+wt+'%</small></span><span class="v">'+f(r[2]/12)+'원<small>연 '+yl(r[0]).toFixed(1)+'%</small></span><span class="bar"><i style="width:'+(r[1]/mx*100).toFixed(1)+'%"></i></span></div>'}).join('');
     V.classList.toggle('noamt',!amount);$('#dcCard').classList.toggle('nudge',!amount);
   }
