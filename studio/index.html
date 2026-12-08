@@ -1102,7 +1102,7 @@ html.nohero #signal a.btn::after{background:linear-gradient(100deg,transparent 3
   <div class="wrap vbody">
     <span class="eyebrow">Better.7.2 포트폴리오</span>
     <h1 class="h2" id="dcTitle">베러 7.2로 담으면<br>매달 얼마 받을까?</h1>
-    <p class="lede">투자 금액을 넣으면 최근 6개월 실제 분배금을 기준으로 한 달 예상 분배금을 계산해 드려요.</p>
+    <p class="lede">투자 금액을 넣으면 최근 1년 실제 분배금을 기준으로 한 달 예상 분배금을 계산해 드려요.</p>
 
     <div class="dc-tabs" role="tablist" id="dcTabs">
       <button type="button" role="tab" aria-selected="true" data-t="std">일반<small>현금 20%</small></button>
@@ -2386,12 +2386,12 @@ new IntersectionObserver(function(es){es.forEach(function(e){c.classList.toggle(
 (function(){
   var $=function(q){return document.querySelector(q)},V=$('#dcalc');if(!V||typeof PX==='undefined'||typeof V2W==='undefined')return;
   var NM={'488770':'현금','332610':'미국단기회사채','494300':'나스닥100커버드콜','441640':'미국배당커버드콜','0022T0':'국제금커버드콜','480030':'미국500커버드콜','473330':'미국30년국채커버드콜','498400':'200위클리커버드콜','0036R0':'휴머노이드로봇','485690':'AI밸류체인','497570':'필라AI반도체'};
-  var Y6={"480030":1226,"494300":939,"498400":1790,"497570":44,"485690":30,"0036R0":39,"473330":565,"0022T0":253,"332610":2274,"441640":588,"488770":1855},Y6P='2026년 6~11월';
-  function yl(c){var p=PX[c]&&PX[c].close;return p?Y6[c]*2/p*100:0}
+  var Y12={"480030":19.72,"494300":20.33,"498400":17.44,"497570":0.41,"485690":0.37,"0036R0":0.32,"473330":12.42,"0022T0":4.05,"332610":3.55,"441640":9.27,"488770":3.44},Y12P='2025년 12월~2026년 11월';
+  function yl(c){return Y12[c]||0}
   var MM='488770',tab='std',amount=0,f=function(n){return Math.round(n).toLocaleString('ko-KR')};
   function weights(){var w={},k;for(k in V2W)w[k]=V2W[k];var m=tab==='safe'?40:tab==='cons'?60:0;if(m){var sc=(100-m)/(100-V2W[MM]);for(k in w)w[k]=k===MM?m:w[k]*sc}return w}
   var asof=(typeof ASOF!=='undefined'?ASOF:'').replace('2026.','').replace(' 장마감','');$('#dcAsof').textContent=asof;
-  $('#dcFn').textContent='최근 6개월('+Y6P+' 분배락) 실제 분배금을 1년으로 환산해 최근 종가로 나눈 분배율을 비중대로 합산했어요. 현금(머니마켓)은 분배금 대신 이자가 가격에 쌓이는 상품이라 최근 6개월 가격 상승분을 같은 방식으로 1년 환산해 반영했어요. 세전 기준이며, 분배금은 매달 달라질 수 있어 앞으로의 지급을 보장하지 않습니다. 일반계좌 세후는 배당소득세 15.4%를 뺀 값입니다.';
+  $('#dcFn').textContent='최근 1년('+Y12P+' 분배락) 실제 받은 분배금 합계를 같은 기간 평균 가격으로 나눈 분배율을 비중대로 합산했어요. 현금(머니마켓)은 이자가 대부분 가격에 쌓이는 상품이라 최근 1년 가격 상승분과 분배금을 합친 수익률로 반영했어요. 세전 기준이며, 분배금은 매달 달라질 수 있어 앞으로의 지급을 보장하지 않습니다. 일반계좌 세후는 배당소득세 15.4%를 뺀 값입니다.';
   var G=[['인컴 · 커버드콜 4종',['480030','494300','498400','441640'],'#2B2B2B',0],['성장 · AI·로봇 3종',['497570','485690','0036R0'],'#A6A6A6',0],['분산 · 30년국채·금',['473330','0022T0'],'#CBB9A6',0],['안전 · 현금·단기회사채',['488770','332610'],'#FF5A1F',1]];
   function mix(w){var v=G.map(function(g){return g[1].reduce(function(a,c){return a+(w[c]||0)},0)}),bs=document.querySelectorAll('#dcBar i');v.forEach(function(x,i){bs[i].style.width=x+'%'});
     var sf=v[3];$('#dcSf').textContent=(Math.round(sf*10)/10)+'%';$('#dcBrk').style.width='calc('+sf+'% - 2px)';
