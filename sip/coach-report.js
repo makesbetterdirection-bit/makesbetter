@@ -158,7 +158,7 @@
     if (d.mgoal) rows += row("월배당 목표", vals([d.mgoal]));
     if (d.hasAccountsQ) rows += row("점검받을 계좌", vals(d.accounts, "없음"));
     rows += row("코칭 때 받고 싶은 정보", vals(d.need, "코칭 때 직접 묻기"));
-    if (hd) rows += row("코칭 희망 날짜", vals(arr(d.hdDates)));
+    if (hd && arr(d.hdDates).length) rows += row("코칭 희망 날짜", vals(arr(d.hdDates)));
     var route = d.coupon ? "쿠폰 " + d.coupon : (d.route || "-");
     return '<div style="width:794px;min-height:1123px;box-sizing:border-box;padding:56px 64px 36px;display:flex;flex-direction:column;background:' + R.bg + ";color:" + R.ink + ";font-family:" + SANS + ';word-break:keep-all">' +
       '<div style="display:flex;justify-content:space-between;align-items:center">' +
