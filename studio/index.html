@@ -284,6 +284,7 @@ footer .fine{margin-top:64px;display:grid;row-gap:8px;color:var(--dark-sub);font
 .dc-vr .tr::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#C9C9C9}
 .dc-vr .tr i{position:absolute;top:2px;height:6px;border-radius:3px;background:#D4D4D4;transition:background .3s}
 .dc-vr div.on{color:var(--ink);font-weight:600}.dc-vr div.on b{color:#FF5A1F}.dc-vr div.on .tr i{background:#FF5A1F}
+.dc-mdd{grid-template-columns:1fr 1fr!important}.dc-mdd b{font-size:17px!important}.dc-mdd b.o{color:#FF5A1F}
 .dc-vn{margin-top:14px;font-size:12.5px;line-height:20px;color:var(--sub)}
 
 /* 금액 입력 유도 */
@@ -1153,6 +1154,7 @@ html.nohero #signal a.btn::after{background:linear-gradient(100deg,transparent 3
       <span class="mono lab">연 변동성 · 최근 1년</span>
       <div class="dc-vbig"><b id="dcVol">±15.4%</b><span id="dcVamt"></span></div>
       <div class="dc-vr" id="dcVr"></div>
+      <div class="dc-kv dc-mdd" id="dcMdd"></div>
       <p class="dc-vn" id="dcVn"></p>
     </div>
     <p class="dc-fn" id="dcFn"></p>
@@ -2413,12 +2415,13 @@ new IntersectionObserver(function(es){es.forEach(function(e){c.classList.toggle(
   function mix(w){var v=G.map(function(g){return g[1].reduce(function(a,c){return a+(w[c]||0)},0)}),bs=document.querySelectorAll('#dcBar i');v.forEach(function(x,i){bs[i].style.width=x+'%'});
     var sf=v[3];$('#dcSf').textContent=(Math.round(sf*10)/10)+'%';$('#dcBrk').style.width='calc('+sf+'% - 2px)';
     $('#dcLeg').innerHTML=G.map(function(g,i){return '<div class="'+(g[3]?'s':'')+'"><span><i style="background:'+g[2]+'"></i>'+g[0]+'</span><b>'+(Math.round(v[i]*10)/10)+'%</b></div>'}).join('')}
-  var VOL={std:[15.4,-22.3,'일반'],safe:[11.5,-16.9,'베이직&시니어'],cons:[7.7,-11.1,'보수&안정']};
+  var VOL={std:[15.4,-22.3,'일반',-26.0],safe:[11.5,-16.9,'베이직&시니어',-19.7],cons:[7.7,-11.1,'보수&안정',-13.1]};
   function vol(){var v=VOL[tab],base=amount||1e8,m=base*v[0]/100;
     $('#dcVol').textContent='±'+v[0]+'%';
     $('#dcVamt').textContent=(amount?'':'1억 기준 ')+'±'+(m>=1e8?(Math.round(m/1e6)/100)+'억':Math.round(m/1e4).toLocaleString('ko-KR')+'만')+'원';
     $('#dcVr').innerHTML=['std','safe','cons'].map(function(k){var x=VOL[k][0]/15.4*46;return '<div class="'+(k===tab?'on':'')+'"><span>'+VOL[k][2]+'</span><span class="tr"><i style="left:'+(50-x)+'%;width:'+(2*x)+'%"></i></span><b>±'+VOL[k][0]+'%</b></div>'}).join('');
-    $('#dcVn').textContent='1년 동안 평가금액이 평균에서 이 범위 안팎으로 오르내렸다는 뜻이에요. 최대 손실을 뜻하지는 않아요. 같은 기간 고점 대비 가장 크게 내려간 폭은 '+v[1]+'%였어요.'}
+    $('#dcMdd').innerHTML='<div><i>최대 하락 · 가격 기준</i><b>'+v[3].toFixed(1)+'%</b></div><div><i>최대 하락 · 분배금 반영</i><b class="o">'+v[1].toFixed(1)+'%</b></div>';
+    $('#dcVn').textContent='1년 동안 평가금액이 평균에서 이 범위 안팎으로 오르내렸다는 뜻이에요. 최대 손실을 뜻하지는 않아요. 최대 하락은 같은 기간 고점 대비 가장 크게 내려간 폭이에요. 받은 분배금을 더하면 하락폭이 그만큼 줄어들어요.'}
   var shown=0,anim=null;
   function count(to){cancelAnimationFrame(anim);var from=shown,t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);shown=from+(to-from)*e;$('#dcMon').textContent=f(shown);if(p<1)anim=requestAnimationFrame(st)})(t0)}
   function render(){
