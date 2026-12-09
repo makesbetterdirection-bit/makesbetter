@@ -5,79 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MORE &amp; MORE 롤플레이">
-<meta property="og:description" content="오늘의 주제 확인하고 평가하기">
+<meta property="og:description" content="이번 주 롤플레이 주제와 누적 기록">
 <meta property="og:image" content="https://calc.makesbetter.co.kr/roleplay/og.png?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://calc.makesbetter.co.kr/roleplay/">
 <title>MORE &amp; MORE 롤플레이 | MAKESBETTER</title>
-<meta name="claude:search" content="원앤식스 지사 롤플레이 기본 진행 안내. 주제 오픈, 시연, 평가 시간의 세 단계와 익명 평가 폼 버튼만 있는 간단한 모바일 페이지.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
-/* VOICE: 짧고 단순한 안내 한 장
-   IDEA: 미팅 때 보는 진행 카드
-   PICTURE: 큰 주제와 큰 평가 버튼
-   COLOUR/TYPE: 크림 #EDEAE3 + 틸 #1B7B7A / Pretendard
-   LAYOUT: 한 열, 최대 560px */
-:root{color-scheme:light dark;--bg:light-dark(#EDEAE3,#101716);--card:light-dark(#fffdf9,#18211f);--ink:light-dark(#16201f,#e9eeec);--sub:light-dark(#5b6664,#9fb0ad);--teal:light-dark(#1B7B7A,#4fb7b4);--line:light-dark(#d8d3c9,#2a3634)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#EDEAE3,#101716);--card:light-dark(#fffdf9,#18211f);--ink:light-dark(#16201f,#e9eeec);--sub:light-dark(#5b6664,#9fb0ad);--teal:light-dark(#1B7B7A,#4fb7b4);--line:light-dark(#d8d3c9,#2a3634);--tint:light-dark(#e3efee,#1d2e2c)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
 .wrap{max-width:560px;margin:0 auto;padding:28px 18px 48px}
 .sub{color:var(--sub);font-size:15px;margin:0}
-h1{font-size:clamp(26px,7vw,32px);line-height:1.3;margin:8px 0 22px;text-wrap:balance}
-ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;font-size:18px}
-li b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:16px}
-.go{display:flex;align-items:center;justify-content:center;margin-top:22px;min-height:64px;border-radius:18px;background:var(--teal);color:#fff;font-size:20px;font-weight:800;text-decoration:none}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
+.n{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800;margin-bottom:8px}
+.n.o{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.step h2{font-size:20px;margin:0 0 6px}.step p{margin:0;font-size:16px}
+.topic{font-size:clamp(23px,6.3vw,29px);font-weight:800;line-height:1.35;margin:4px 0 10px}
+.goal{border-left:4px solid var(--teal);padding-left:12px;font-size:16px}
+.nx{display:grid;gap:10px;margin-top:12px}
+.nx div{border-radius:12px;background:var(--tint);padding:12px 14px;font-size:15.5px}
+.nx b{display:block;color:var(--teal);font-size:14px;margin-bottom:2px}
+.nx ol{padding-left:20px;margin:4px 0 0}.nx li{margin-bottom:4px}
+.go{display:flex;align-items:center;justify-content:center;margin-top:14px;min-height:60px;border-radius:16px;background:var(--teal);color:#fff;font-size:19px;font-weight:800;text-decoration:none}
+.go.o{background:transparent;color:var(--teal);border:1.5px solid var(--teal);min-height:48px;font-size:16px}
+.res{display:grid;gap:8px;margin-top:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-radius:12px;background:var(--tint);padding:10px 14px;font-size:16px}
+.pass{color:var(--teal);font-weight:800}.again{color:light-dark(#b8412c,#e0755f);font-weight:800}
+.arch a{display:block;text-decoration:none;color:inherit;border-radius:12px;background:var(--tint);padding:12px 14px;margin-top:8px}
+.arch b{display:block;font-size:16px}.arch span{font-size:14px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}th{font-size:13px;color:var(--sub);font-weight:600}
+th:first-child,td:first-child{text-align:left}
 .foot{text-align:center;margin-top:24px;font-weight:800;color:var(--teal)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<p class="sub">원앤식스 롤플레이</p>
-<style>
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
-.step .n{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800;margin-bottom:8px}
-.step h2{font-size:20px;margin:0 0 6px}
-.step p{margin:0;font-size:16px}
-.topic{font-size:clamp(24px,6.5vw,30px);font-weight:800;line-height:1.35;margin:4px 0 10px}
-.goal{border-left:4px solid var(--teal);padding-left:12px;font-size:16px}
-</style>
-<div class="step">
-<span class="n">1 · 주제 오픈</span>
-<div class="topic">지인·기계약자를 플랫폼(카카오톡 채널)에 유입시키기</div>
-<p class="goal">지인이나 기계약자에게 MAKESBETTER 카카오톡 채널을 소개하고, 채널 추가까지 이끌어 내는 장면을 보여 주세요.</p>
-</div>
-<div class="step">
-<span class="n">2 · 시연</span>
-<h2>한 명씩 시연하고, 나머지는 듣습니다.</h2>
-<p>시연이 모두 끝날 때까지 평가는 하지 않습니다.</p>
-</div>
-<div class="step">
-<span class="n">3 · 평가 시간</span>
-<h2>"이 시연이 주제에 적절했나?"</h2>
-<p>시연자마다 한 번씩, 좋다 또는 나쁘다와 이유를 익명으로 남깁니다.</p>
-<a class="go" href="https://forms.gle/4hWCDuRysyVzTShH6">평가하기</a>
-</div>
-<div class="step" style="border-style:dashed">
-<span class="n" style="background:transparent;color:var(--teal);border:1.5px solid var(--teal)">다음 주 예고 · 12/17(목)</span>
-<div class="topic" style="font-size:clamp(20px,5.5vw,24px)">채널에 들어온 고객에게 월배당 리포트로 다음 만남 약속 잡기</div>
-<style>
-.nx{display:grid;gap:10px;margin-top:10px}
-.nx div{border-radius:12px;background:light-dark(#e3efee,#1d2e2c);padding:12px 14px;font-size:15.5px}
-.nx b{display:block;color:var(--teal);font-size:14px;margin-bottom:2px}
-.nx ol{list-style:decimal;padding-left:20px;margin:4px 0 0;display:block}
-.nx ol li{display:list-item;background:none;border:0;padding:0;margin:0 0 4px;font-size:15.5px}
-</style>
-<div class="nx">
-<div><b>상황</b>오늘처럼 카카오톡 채널을 추가한 지인 또는 기계약자에게, 이번 달 월배당 리포트가 발송된 뒤 연락하는 장면입니다. 전화 또는 카톡 대화 중 하나를 골라 시연합니다.</div>
-<div><b>목표</b>리포트를 계기로 자연스럽게 대화를 열고, 고객이 직접 날짜를 고르는 다음 만남 약속까지 받아 내기</div>
-<div><b>시연 흐름</b><ol><li><b style="display:inline;color:inherit">안부와 확인</b> · 리포트를 받아 보셨는지 묻기</li><li><b style="display:inline;color:inherit">리포트 한 가지 짚기</b> · 고객에게 의미 있는 내용 하나만 쉽게 설명하기</li><li><b style="display:inline;color:inherit">궁금증 연결</b> · "고객님 계좌에는 어떻게 적용될까요?"처럼 고객 상황으로 연결하기</li><li><b style="display:inline;color:inherit">약속 잡기</b> · 두 가지 날짜를 제시하고 고객이 고르게 하기</li></ol></div>
-<div><b>준비물</b>이번 달 월배당 리포트를 미리 읽고, 고객에게 짚어 줄 내용 한 가지를 정해 오세요. 숫자를 말할 때는 리포트에 나온 그대로만 씁니다.</div>
-<div><b>평가 기준</b>"이 시연이 다음 만남 약속으로 자연스럽게 이어졌나?" 하나만 보고 좋다 또는 나쁘다를 고릅니다.</div>
-</div>
-</div>
+<p class="sub">원앤식스 · 매주 목요일</p>
+<h1 style="font-size:32px;margin:6px 0 4px">MORE &amp; MORE 롤플레이</h1>
+<div class="step" id="cur"><span class="n">이번 주 · <span id="cl">12/10(목)</span></span><div class="topic" id="ct">지인·기계약자를 플랫폼(카카오톡 채널)에 유입시키기</div><p id="cs">지인이나 기계약자에게 MAKESBETTER 카카오톡 채널을 소개하고, 채널 추가까지 이끌어 내는 장면을 보여 주세요.</p><a class="go" id="cg" href="https://calc.makesbetter.co.kr/roleplay/1210/">이번 주 롤플레이 열기</a></div>
+<div class="step" id="nxt" style="border-style:dashed;display:none"><span class="n o">다음 주 예고 · <span id="nl"></span></span><div class="topic" id="nt" style="font-size:clamp(20px,5.5vw,24px)"></div><a class="go o" id="ng" href="#">자세히 보기</a></div>
+<div class="step arch"><span class="n">누적 기록</span><a href="https://calc.makesbetter.co.kr/roleplay/1217/"><b>12/17(목) · 연말 세액공제 마감 전 안부로 카카오톡 채널 초대하기</b><span>평가 정리 전</span></a><a href="https://calc.makesbetter.co.kr/roleplay/1210/"><b>12/10(목) · 지인·기계약자를 플랫폼(카카오톡 채널)에 유입시키기</b><span>평가 정리 전</span></a></div>
+<div class="step"><span class="n">사람별 누적</span><table><thead><tr><th>이름</th><th>시연</th><th>PASS</th><th>좋다</th><th>나쁘다</th></tr></thead><tbody><tr><td>오수현</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>변보라</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>홍민아</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>강소리</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>김상윤</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<script>
+{const W=[{"id": "1210", "date": "2026-12-10", "label": "12/10(목)", "topic": "지인·기계약자를 플랫폼(카카오톡 채널)에 유입시키기", "scene": "지인이나 기계약자에게 MAKESBETTER 카카오톡 채널을 소개하고, 채널 추가까지 이끌어 내는 장면을 보여 주세요."}, {"id": "1217", "date": "2026-12-17", "label": "12/17(목)", "topic": "연말 세액공제 마감 전 안부로 카카오톡 채널 초대하기", "scene": "연말이라는 시기를 계기로 지인이나 기계약자에게 먼저 연락해, 세액공제를 챙겨 주는 대화로 시작해 MAKESBETTER 카카오톡 채널 추가까지 이끌어 내는 장면을 보여 주세요."}];const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let i=0;W.forEach((w,k)=>{if(w.date<=t)i=k});const c=W[i],n=W[i+1],S='https://calc.makesbetter.co.kr/roleplay/';
+document.getElementById('cl').textContent=c.label;document.getElementById('ct').textContent=c.topic;document.getElementById('cs').textContent=c.scene;document.getElementById('cg').href=S+c.id+'/';
+if(n){document.getElementById('nxt').style.display='block';document.getElementById('nl').textContent=n.label;document.getElementById('nt').textContent=n.topic;document.getElementById('ng').href=S+n.id+'/';}}
+</script>
 <p class="foot">MORE &amp; MORE</p>
 </div>
 </body>
