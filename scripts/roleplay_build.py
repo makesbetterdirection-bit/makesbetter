@@ -122,7 +122,7 @@ def hub(weeks, people):
     for w in reversed(weeks):
         ppl, g, pc = stats(w)
         s = f'시연 {len(ppl)}명 · PASS {pc}명 · 좋다 {g}표' if ppl else '평가 정리 전'
-        items += f'<a href="{SITE}/{w["id"]}/"><b>{E(w["label"])} · {E(w["topic"])}</b><span>{s}</span></a>'
+        items += f'<a data-d="{w["date"]}" href="{SITE}/{w["id"]}/"><b>{E(w["label"])} · {E(w["topic"])}</b><span>{s}</span></a>'
     out += f'<div class="step arch"><span class="n">누적 기록</span>{items}</div>\n'
     agg = {p: {'w': 0, 'g': 0, 'b': 0, 'p': 0} for p in people}
     for w in weeks:
@@ -135,6 +135,7 @@ def hub(weeks, people):
 {const W=%s;const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let i=0;W.forEach((w,k)=>{if(w.date<=t)i=k});const c=W[i],n=W[i+1],S='%s/';
 document.getElementById('cl').textContent=c.label;document.getElementById('ct').textContent=c.topic;document.getElementById('cs').textContent=c.scene;document.getElementById('cg').href=S+c.id+'/';
+document.querySelectorAll('.arch a[data-d]').forEach(a=>{if(a.dataset.d>t)a.style.display='none'});
 if(n){document.getElementById('nxt').style.display='block';document.getElementById('nl').textContent=n.label;document.getElementById('nt').textContent=n.topic;document.getElementById('ng').href=S+n.id+'/';}}
 </script>
 """ % (data, SITE)
