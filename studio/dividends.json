@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 12:13",
+ "updated": "2026-12-11 09:14",
  "hol": [
   "2026-10-05",
   "2026-10-09",
@@ -475,10 +475,10 @@
    "buy": "2026-12-11",
    "rec": "2026-12-15",
    "pay": "2026-12-17",
-   "amt": null,
-   "rate": null,
+   "amt": 90,
+   "rate": 0.8,
    "est": true,
-   "src": ""
+   "src": "https://www.samsungfund.com/etf/lounge/notice-view.do?no=81333"
   },
   {
    "code": "480030",
@@ -499,10 +499,10 @@
    "buy": "2026-12-11",
    "rec": "2026-12-15",
    "pay": "2026-12-17",
-   "amt": null,
-   "rate": null,
+   "amt": 73,
+   "rate": 1.01,
    "est": true,
-   "src": ""
+   "src": "https://www.samsungfund.com/etf/lounge/notice-view.do?no=81333"
   },
   {
    "code": "498400",
@@ -511,10 +511,10 @@
    "buy": "2026-12-11",
    "rec": "2026-12-15",
    "pay": "2026-12-17",
-   "amt": null,
-   "rate": null,
+   "amt": 312,
+   "rate": 2.06,
    "est": true,
-   "src": ""
+   "src": "https://www.samsungfund.com/etf/lounge/notice-view.do?no=81333"
   },
   {
    "code": "0022T0",
