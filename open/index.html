@@ -91,6 +91,15 @@ a{color:inherit;text-decoration:none}
 /* 과정 4단계 */
 /* 과정 4단계: 스크롤하면 숫자가 차오르고, 선이 그어지고, 도구가 밀려 들어옴 */
 .flow{padding-top:96px}
+.decl{min-height:92svh;display:flex;flex-direction:column;justify-content:center;padding-top:90px;padding-bottom:70px;background:#0A0A0B}
+.decl h2{margin-top:26px;font-size:min(42px,10.6vw);line-height:1.24;font-weight:400;letter-spacing:-.055em}.decl h2 b{font-weight:800}
+.decl ul{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid var(--ln)}
+.decl li{display:flex;flex-direction:column;gap:4px;padding:17px 0;border-bottom:1px solid var(--ln)}
+.decl li b{font-size:18px;font-weight:800;letter-spacing:-.04em;color:var(--wh)}.decl li span{font-size:15px;color:var(--g2);letter-spacing:-.03em}
+.decl .next{margin-top:38px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--wh)}.decl .next i{font-style:normal;color:var(--red);animation:dnB 1.6s ease-in-out infinite}
+@keyframes dnB{0%,100%{transform:none}50%{transform:translateY(5px)}}
+.decl+.flow{padding-top:40px}
+
 .fl-h h2{margin-top:22px;font-size:min(35px,9vw);line-height:1.28;font-weight:400;letter-spacing:-.05em}.fl-h h2 b{font-weight:800}
 .fl-h{padding-bottom:20px}
 .toc{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--ln)}
@@ -271,9 +280,6 @@ body.open .sticky{display:none}
       <div><small>은행 · 증권사</small><p>상품은 권하지만, 내 돈 전체를 봐 주지는 않습니다.</p></div>
       <div class="us"><small class="ko">메이크스베러 플랫폼</small><p>직접 굴린 <b>실제 통장</b>을 매달<br>공개하고, 내 계좌까지<br><b>직접 피드백해 드립니다.</b></p></div>
     </div>
-    <div class="frame rvl"><i class="l"></i><i class="r"></i>
-      <p class="p def">메이크스베러 플랫폼은 고객의 재정 상태를 진단하고, 금융 지식을 높이며, 개인의 목표에 맞는 자산관리 방향을 설계하고 실행을 돕는 <b>금융 코칭 플랫폼</b>입니다.</p>
-    </div>
   </section>
 
   <section class="inv pad">
@@ -287,10 +293,17 @@ body.open .sticky{display:none}
     </div>
   </section>
 
+  <section class="decl pad" id="decl">
+    <p class="no ko rvl">메이크스베러 플랫폼은</p>
+    <h2 class="rvl">당신의 돈 관리를<br>곁에서 돕고,<br><b><span class="mk">끝까지 함께합니다</span><span class="dot">.</span></b></h2>
+    <ul class="rvl"><li><b>지원합니다</b><span>혼자서는 구하기 어려운 자료와 도구를</span></li><li><b>도와드립니다</b><span>내 계좌를 보고, 무엇을 할지 정하는 일을</span></li><li><b>함께합니다</b><span>한 번이 아니라, 매달 계속</span></li></ul>
+    <p class="next rvl">그래서, 이렇게 준비했습니다<i aria-hidden="true">↓</i></p>
+  </section>
+
   <section class="flow" id="flow">
     <div class="pad fl-h">
-      <p class="no ko rvl">등록하면 열리는 6가지</p>
-      <h2 class="rvl">등록한 사람만<br><b>보게 되는 것들<span class="dot">.</span></b></h2>
+      <p class="no ko rvl">함께하기 위해 준비한 6가지</p>
+      <h2 class="rvl">등록하면,<br><b>이 여섯 가지가 열립니다<span class="dot">.</span></b></h2>
       <ol class="toc rvl">
         <li><a href="#st0"><i>01</i><b>월배당 리포트</b><small>실제 통장, 매달 10일</small></a></li>
         <li><a href="#st1"><i>02</i><b>시장 환경 분석</b><small>24개 지표, 매일 갱신</small></a></li>
