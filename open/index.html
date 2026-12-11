@@ -482,8 +482,14 @@ body.open .sticky{display:none}
     var L=['아침에도','늦은 밤에도','시장이 흔들리는 날에도','언제든'],i=0;setInterval(function(){w.classList.add('out');setTimeout(function(){i=(i+1)%L.length;w.textContent=L[i];w.classList.remove('out')},360)},2200)})();
   function count(){var el=document.getElementById('amt'),v=+el.getAttribute('data-v'),t0=null;
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-    requestAnimationFrame(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(v*e).toLocaleString('ko-KR');if(p<1)requestAnimationFrame(f)})}
-  function unlock(quiet){if(opened)return;opened=true;document.body.classList.add('open');try{localStorage.setItem(KEY,'1')}catch(e){}
+    requestAnimationFrame(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-p,4);el.textContent=Math.round(v*e).toLocaleString('ko-KR');if(p<1)requestAnimationFrame(f)})}
+  /* 실수령액 숫자: 잠금이 풀린 상태에서 화면에 들어오면 0부터 한 번 올라간다 (12/11) */
+  var amtSeen=false,amtDone=false;
+  function tryCount(){if(amtDone||!amtSeen||!document.body.classList.contains('open'))return;amtDone=true;setTimeout(count,quietDelay())}
+  function quietDelay(){return 250}
+  (function(){var el=document.getElementById('amt');if(!el||!('IntersectionObserver' in window))return;
+    new IntersectionObserver(function(es){amtSeen=es[0].isIntersecting;tryCount()},{threshold:.6}).observe(el)})();
+  function unlock(quiet){if(opened)return;opened=true;document.body.classList.add('open');setTimeout(tryCount,60);try{localStorage.setItem(KEY,'1')}catch(e){}
     all('[data-st]',function(e){e.textContent='열기 →'});
     if(quiet)return;hit(TAG+'-done');
     document.getElementById('book').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(count,600)}
