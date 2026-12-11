@@ -8,7 +8,7 @@ export async function onRequest({ request, env, next }) {
   if (!m || !NAMES[m[1]]) return next();
   const res = await env.ASSETS.fetch(new Request(new URL("/d/", url), request));
   const c = CARD[m[1]];
-  const title = c ? c.title : "소중한 분께 초대장을 전해 주세요";
+  const title = c ? c.title : "소중한 분께 전달해 주세요";
   return new HTMLRewriter()
     .on('meta[property="og:title"]', { element(e) { e.setAttribute("content", title); } })
     .on('meta[property="og:description"]', { element(e) { e.setAttribute("content", c ? c.desc : NAMES[m[1]] + " 디렉터 드림"); } })
