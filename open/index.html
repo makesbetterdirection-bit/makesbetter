@@ -41,12 +41,14 @@ a{color:inherit;text-decoration:none}
 .fine{margin-top:12px;font-size:12.5px;color:var(--g2)}
 /* 첫 화면 */
 .hero{position:relative;height:100svh;min-height:640px;max-height:1040px;overflow:hidden;background:#0A0A0B}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 150px);object-fit:cover;object-position:center 30%}
 
 .hero-b{position:absolute;left:0;right:0;bottom:0;z-index:1;padding-top:22px;padding-bottom:calc(26px + env(safe-area-inset-bottom,0px));background:#0A0A0B}
 .hero-b:before{content:"";position:absolute;left:0;right:0;bottom:100%;height:70px;background:linear-gradient(180deg,rgba(10,10,11,0),#0A0A0B)}
 .hero h1{font-size:min(29px,7.5vw);line-height:1.34;font-weight:400;letter-spacing:-.045em}
 .hero h1 b{font-weight:800}
+.hero-k{margin-bottom:10px;font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--g2)}
+.hero-d{margin:12px 0 2px;font-size:15.5px;line-height:1.55;letter-spacing:-.03em;color:var(--g1)}.hero-d b{font-weight:700;color:var(--wh)}
 .hero .btn{margin-top:20px}
 .who{position:absolute;left:28px;top:calc(20px + env(safe-area-inset-top,0px));z-index:1;font-size:13px;color:var(--g1)}.who b{color:#fff;font-weight:700}
 .mgr{font-size:13.5px;color:rgba(255,255,255,.85)}.mgr b{color:#fff;font-weight:800}
@@ -62,7 +64,7 @@ a{color:inherit;text-decoration:none}
 /* 질문 */
 .ask li{list-style:none;padding:20px 0;border-top:1px solid var(--ln);font-size:17.5px;font-weight:500;letter-spacing:-.03em;display:flex;gap:16px;align-items:baseline}
 .ask li:last-child{border-bottom:1px solid var(--ln)}
-.ask li i{flex:none;font-family:var(--en);font-style:normal;font-size:13px;font-weight:700;color:var(--red)}
+.ask li i{flex:none;font-family:var(--en);font-style:normal;font-size:13px;font-weight:700;color:var(--g2)}
 .concl{margin-top:34px;padding:22px 22px;background:var(--wh);color:#0A0A0B;font-size:17px;line-height:1.65}
 .concl b{display:block;font-weight:800;font-size:19px;letter-spacing:-.04em}
 .ask{margin-top:34px}
@@ -73,9 +75,9 @@ a{color:inherit;text-decoration:none}
 .cmp div{padding:20px 0;border-top:1px solid var(--ln)}
 .cmp small{display:block;font-size:13px;font-weight:700;color:var(--g2)}
 .cmp p{margin-top:6px;font-size:16.5px;line-height:1.6;color:var(--g1)}
-.cmp div:not(.us) small:before{content:"✕";margin-right:8px;color:var(--red);font-weight:800}
+.cmp div:not(.us) small:before{content:"✕";margin-right:8px;color:var(--g2);font-weight:800}
 .cmp .us{margin-top:8px;padding:24px 22px;border:0;background:var(--wh)}
-.cmp .us small{font-family:var(--en);letter-spacing:.18em;font-size:11px;color:var(--red)}
+.cmp .us small{font-size:13px;letter-spacing:-.01em;color:#0A0A0B}
 .cmp .us p{font-size:19px;line-height:1.55;font-weight:500;color:#0A0A0B;text-decoration:none;letter-spacing:-.04em}.cmp .us b{font-weight:800}
 .only .frame{margin-top:56px}
 .frame{position:relative;margin-top:26px;padding:34px 22px 34px;border-top:1px solid rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.4)}
@@ -192,6 +194,7 @@ body.open .chip{display:none}
 .gd.a{left:12px;top:30px;background:#0A0A0B}.gd.b{right:12px;top:30px;background:var(--red)}.gd.c{left:12px;bottom:8px}.gd.d{right:12px;bottom:8px}
 .panel h2{font-family:var(--en);font-size:min(23px,6vw);font-weight:300;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
 .panel h2 b{font-weight:800}
+.panel h2.ko{font-family:inherit;font-weight:400;letter-spacing:-.045em}
 .panel .p{margin-top:8px;font-size:14.5px;line-height:1.6;color:#fff}
 .panel .btn{margin-top:6px;height:56px}
 .reg{margin-top:14px}
@@ -235,8 +238,10 @@ body.open .sticky{display:none}
     <span class="scr en">PLATFORM</span>
     <span class="who" hidden>담당 <b data-pl></b></span>
     <div class="hero-b pad">
+      <p class="hero-k">메이크스베러 플랫폼</p>
       <h1>돈의 흐름에도<br><b>디자인이 필요합니다<span class="dot">.</span></b></h1>
-      <a class="btn" href="#what">메이크스베러 플랫폼 보기</a>
+      <p class="hero-d">실제 통장을 매달 공개하고,<br>내 계좌까지 점검해 주는 <b>금융 코칭 플랫폼</b></p>
+      <a class="btn" href="#what">어떤 곳인지 보기</a>
     </div>
   </section>
 
@@ -258,7 +263,7 @@ body.open .sticky{display:none}
     <div class="cmp rvl">
       <div><small>유튜브 · 커뮤니티</small><p>정보는 넘치지만, 그 사람의 진짜 통장은 본 적이 없습니다.</p></div>
       <div><small>은행 · 증권사</small><p>상품은 권하지만, 내 돈 전체를 봐 주지는 않습니다.</p></div>
-      <div class="us"><small>MAKESBETTER PLATFORM</small><p>직접 굴린 <b>실제 통장</b>을 매달<br>공개하고, 내 계좌까지<br><b>직접 피드백해 드립니다.</b></p></div>
+      <div class="us"><small class="ko">메이크스베러 플랫폼</small><p>직접 굴린 <b>실제 통장</b>을 매달<br>공개하고, 내 계좌까지<br><b>직접 피드백해 드립니다.</b></p></div>
     </div>
     <div class="frame rvl"><i class="l"></i><i class="r"></i>
       <p class="p def">메이크스베러 플랫폼은 고객의 재정 상태를 진단하고, 금융 지식을 높이며, 개인의 목표에 맞는 자산관리 방향을 설계하고 실행을 돕는 <b>금융 코칭 플랫폼</b>입니다.</p>
@@ -365,19 +370,19 @@ body.open .sticky{display:none}
       <svg class="mark" viewBox="0 0 132 104" aria-hidden="true"><defs><clipPath id="cl"><circle cx="44" cy="62" r="42"/></clipPath></defs><circle cx="44" cy="62" r="42" fill="#fff"/><circle cx="88" cy="44" r="42" fill="#fff"/><circle cx="88" cy="44" r="42" fill="#C80000" clip-path="url(#cl)"/></svg>
       <i class="gl h2"></i><i class="gd c"></i><i class="gd d"></i>
       <div class="pre">
-        <h2>CASH FLOW <b>DESIGN STUDIO</b></h2>
+        <h2 class="ko">메이크스베러 <b>플랫폼 등록</b></h2>
         <p class="p">이름과 연락처를 남기고 채널을 추가하면 모두 열립니다.</p>
         <div class="reg">
           <div class="two"><div><label for="rgN">이름</label><input id="rgN" type="text" autocomplete="name" maxlength="20" placeholder="홍길동"></div><div><label for="rgP">연락처</label><input id="rgP" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"></div></div>
           <label class="agr"><input type="checkbox" id="rgA"><span>안내를 위한 이름·연락처 수집과 담당 디렉터 전달에 동의합니다. (해지 시까지 보관)</span></label>
           <p class="rerr" id="rgE" aria-live="polite"></p>
         </div>
-        <a class="btn" id="chBtn2" href="https://pf.kakao.com/_eETXxj/friend" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">베러 플랫폼 이용하기</a>
+        <a class="btn" id="chBtn2" href="https://pf.kakao.com/_eETXxj/friend" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">등록하고 전부 열기</a>
       </div>
       <div class="post">
         <h2>WELCOME <b>YOU ARE IN</b></h2>
         <p class="p">등록됐습니다. 이제 플랫폼이 열렸습니다.<br>다음 계좌 공개는 12월 10일, 채널로 먼저 알려 드립니다.</p>
-        <a class="btn" href="https://pf.kakao.com/_eETXxj" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">베러 플랫폼 열어 보기</a>
+        <a class="btn" href="https://pf.kakao.com/_eETXxj" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">메이크스베러 플랫폼 열기</a>
       </div>
       <div class="pf"><p class="mgr" hidden>담당 · <b data-pl></b></p><p class="sig">MAKESBETTER<small>DIRECTION</small></p></div>
     </div>
@@ -387,7 +392,7 @@ body.open .sticky{display:none}
   </section>
   <footer class="foot"><b>MAKESBETTER</b><span class="en">CASH FLOW DESIGN STUDIO</span></footer>
 </div>
-<div class="sticky" id="sticky"><div><a class="btn" id="chBtn3" href="#gate">베러 플랫폼 이용하기</a></div></div>
+<div class="sticky" id="sticky"><div><a class="btn" id="chBtn3" href="#gate">등록하고 전부 열기</a></div></div>
 <script>
 (function(){
   function all(s,f){[].forEach.call(document.querySelectorAll(s),f)}
