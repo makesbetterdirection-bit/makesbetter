@@ -299,10 +299,10 @@ body:not(.open) #coachBtn{display:none}body.open #chBtn2{display:none}
       <h2 class="rvl">코칭이 끝나도,<br><mark>매달 함께</mark> 관리해요.</h2>
       <p class="a-s rvl">흐름을 잡은 다음 단계는 일을 쉬어도 매달 들어오는 돈, 월배당이에요. 메이크스베러가 실제 계좌로 먼저 보여 드려요.</p>
       <div class="pf rvl">
-        <small>메이크스베러가 매달 공개하는 실제 계좌 · 2026년 10월<br>계좌 4개 합산 · 실수령액 기준</small>
-        <div class="pf-n"><b id="amt" data-v="3643944">3,643,944</b><span>원</span></div>
-        <div class="pf-m"><div><i style="height:100%"></i><span>7월</span></div><div><i style="height:88%"></i><span>8월</span></div><div><i style="height:89%"></i><span>9월</span></div><div class="on"><i style="height:89.5%"></i><span>10월</span></div></div>
-        <p>포트폴리오 수익률이 <b>−4.8%</b>였던 달에도, 입금은 9월보다 <b>15,344원</b> 늘었어요.</p>
+        <small>메이크스베러가 매달 공개하는 실제 계좌 · <span id="pfM">2026년 11월</span><br>계좌 4개 합산 · 실수령액 기준</small>
+        <div class="pf-n"><b id="amt" data-v="3275848">3,275,848</b><span>원</span></div>
+        <div class="pf-m" id="pfB"><div><i style="height:98.1%"></i><span>8월</span></div><div><i style="height:99.6%"></i><span>9월</span></div><div><i style="height:100%"></i><span>10월</span></div><div class="on"><i style="height:89.9%"></i><span>11월</span></div></div>
+        <p id="pfQ">포트폴리오 수익률이 <b>−6.6%</b>였던 달에도, 입금은 <b>35개월째</b> 빠짐없이 들어왔어요.</p>
       </div>
       <p class="dis rvl">실제 사례를 그대로 공개한 자료이며, 수익을 보장하거나 투자를 권유하는 내용이 아니에요. 분배금은 달마다 달라지고, 투자 원금은 손실이 날 수 있어요.</p>
       <p class="c-t2 rvl">코칭 이후, 이렇게 관리받아요</p>
@@ -504,6 +504,21 @@ body:not(.open) #coachBtn{display:none}body.open #chBtn2{display:none}
   var pg=document.getElementById('prog').firstChild;window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;pg.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/h))+')'},{passive:true});
     try{var x=new XMLHttpRequest();x.open('GET','https://abacus.jasoncameron.dev/get/mbkr.my/cashflow-basic');x.timeout=4000;x.onload=function(){try{var v=JSON.parse(x.responseText).value;if(v>=1347)document.getElementById('cnt2').textContent=v.toLocaleString('ko-KR')}catch(e){}};x.send()}catch(e){}
 })();
+</script>
+<script>
+/* 월배당 실수령액: 매달 발행되는 월배당 리포트(/report/)의 숫자를 그대로 가져온다(12/11). 못 읽으면 위에 적힌 값 그대로 */
+(function(){try{fetch('/report/',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(h){
+  var d=/var D=\{total:(\d+),prev:(\d+)/.exec(h),mo=/<title>(\d{1,2})월 월배당 리포트/.exec(h);if(!d||!mo)return;
+  var tot=+d[1],prev=+d[2],m=+mo[1],rt=new RegExp('color:var\\(--sd\\)">'+m+'월</b><span>([^<]+)</span>').exec(h);
+  var now=new Date(),y=now.getFullYear();if(m>now.getMonth()+1)y--;var run=(y-2024)*12+m,K=function(n){return n.toLocaleString('ko-KR')};
+  var pm=document.getElementById('pfM');if(pm)pm.textContent=y+'년 '+m+'월';
+  var a=document.getElementById('amt');if(a){a.setAttribute('data-v',tot);if(!/^0$/.test(a.textContent))a.textContent=K(tot)}
+  var bs=[],re=/<div class="bar" style="height:[\d.]+%"><i[^>]*><\/i><span[^>]*>(\d+)만<\/span>/g,x;while((x=re.exec(h)))bs.push(+x[1]*10000);
+  if(bs.length>=3){bs=bs.slice(-3);bs.push(tot);var mx=Math.max.apply(null,bs),b=document.getElementById('pfB');
+    if(b)b.innerHTML=bs.map(function(v,i){var mm=((m-4+i)%12+12)%12+1;return '<div'+(i===3?' class="on"':'')+'><i style="height:'+(v/mx*100).toFixed(1)+'%"></i><span>'+mm+'월</span></div>'}).join('')}
+  var q=document.getElementById('pfQ'),r=rt?rt[1]:'',df=tot-prev,pv=m===1?12:m-1;
+  if(q&&r)q.innerHTML=df>=0?'포트폴리오 수익률이 <b>'+r+'</b>였던 달에도, 입금은 '+pv+'월보다 <b>'+K(df)+'원</b> 늘었어요.':'포트폴리오 수익률이 <b>'+r+'</b>였던 달에도, 입금은 <b>'+run+'개월째</b> 빠짐없이 들어왔어요.';
+})['catch'](function(){})}catch(e){}})();
 </script>
 </body>
 </html>
