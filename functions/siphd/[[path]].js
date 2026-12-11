@@ -6,7 +6,7 @@ export async function onRequest({ request, env, next }) {
   const res = await env.ASSETS.fetch(new Request(new URL("/sip/", url), request));
   const title = "한국투자증권.이종호FC";
   const desc = "현대자동차 퇴직연금 DC & IRP 상담 신청";
-  const img = url.origin + "/d/og/lee-1203.jpg";
+  const img = url.origin + "/d/og/lee-1211.jpg";
   return new HTMLRewriter()
     .on('meta[property="og:title"]', { element(e) { e.setAttribute("content", title); } })
     .on('meta[property="og:description"]', { element(e) { e.setAttribute("content", desc); } })
