@@ -91,14 +91,22 @@ a{color:inherit;text-decoration:none}
 /* 과정 4단계 */
 /* 과정 4단계: 스크롤하면 숫자가 차오르고, 선이 그어지고, 도구가 밀려 들어옴 */
 .flow{padding-top:96px}
-.decl{min-height:92svh;display:flex;flex-direction:column;justify-content:center;padding-top:90px;padding-bottom:70px;background:#0A0A0B}
-.decl h2{margin-top:26px;font-size:min(42px,10.6vw);line-height:1.24;font-weight:400;letter-spacing:-.055em}.decl h2 b{font-weight:800}
-.decl ul{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid var(--ln)}
-.decl li{display:flex;flex-direction:column;gap:4px;padding:17px 0;border-bottom:1px solid var(--ln)}
-.decl li b{font-size:18px;font-weight:800;letter-spacing:-.04em;color:var(--wh)}.decl li span{font-size:15px;color:var(--g2);letter-spacing:-.03em}
-.decl .next{margin-top:38px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--wh)}.decl .next i{font-style:normal;color:var(--red);animation:dnB 1.6s ease-in-out infinite}
-@keyframes dnB{0%,100%{transform:none}50%{transform:translateY(5px)}}
-.decl+.flow{padding-top:40px}
+/* 선언 화면(12/11): 한 달의 선 — 빨간 점 = 디렉터와 만나는 날, 흰 선 = 플랫폼이 함께하는 날 */
+.vow{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:80px;padding-bottom:90px;background:#0A0A0B}
+.vow h2{font-size:min(34px,8.7vw);line-height:1.36;font-weight:400;letter-spacing:-.055em}
+.vow h2 b{font-weight:800;opacity:.32;transition:opacity .9s ease 2.5s}.vow h2.in b{opacity:1}
+.tl{position:relative;margin-top:64px;height:74px}
+.tl .base,.tl .fill{position:absolute;left:0;top:9px;height:2px}
+.tl .base{right:0;background:rgba(255,255,255,.16)}
+.tl .fill{width:0;background:var(--wh);transition:width 1.6s cubic-bezier(.65,0,.35,1) 1.1s}.tl.in .fill{width:100%}
+.tl .d{position:absolute;top:3px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #0A0A0B;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.tl.in .d{transform:none}.tl .d1{left:14%;transition-delay:.2s}.tl .d2{left:52%;transition-delay:.5s}.tl .d3{left:88%;transition-delay:.8s}
+.tl .ends{position:absolute;left:0;right:0;top:30px;display:flex;justify-content:space-between;font-size:12px;color:var(--g2)}
+.vow .lg{display:flex;flex-direction:column;gap:10px;margin-top:6px;font-size:14.5px;color:var(--g1);letter-spacing:-.02em}
+.vow .lg span{display:flex;align-items:center;gap:10px}.vow .lg i{flex:none;display:block}
+.vow .lg .r{width:10px;height:10px;margin:0 6px;border-radius:50%;background:var(--red)}.vow .lg .w{width:22px;height:2px;background:var(--wh)}
+.vow .sub{margin-top:44px;font-size:17px;font-weight:700;letter-spacing:-.04em;color:var(--wh)}
+@media (prefers-reduced-motion:reduce){.vow h2 b,.tl .fill,.tl .d{transition:none}}
 
 .fl-h h2{margin-top:22px;font-size:min(35px,9vw);line-height:1.28;font-weight:400;letter-spacing:-.05em}.fl-h h2 b{font-weight:800}
 .fl-h{padding-bottom:20px}
@@ -256,8 +264,15 @@ body.open .sticky{display:none}
       <p class="hero-k">메이크스베러 플랫폼</p>
       <h1>돈의 흐름에도<br><b>디자인이 필요합니다<span class="dot">.</span></b></h1>
       <p class="hero-d">실제 통장을 매달 공개하고,<br>내 계좌까지 점검해 주는 <b>금융 코칭 플랫폼</b></p>
-      <a class="btn" href="#what">어떤 곳인지 보기</a>
+      <a class="btn" href="#vow">어떤 곳인지 보기</a>
     </div>
+  </section>
+
+  <section class="vow pad" id="vow">
+    <h2 class="rvl">담당 디렉터가<br>곁에 없는 시간에도,<br>메이크스베러 플랫폼이<br><b>당신의 자산과 함께합니다<span class="dot">.</span></b></h2>
+    <div class="tl rvl" aria-hidden="true"><i class="base"></i><i class="fill"></i><i class="d d1"></i><i class="d d2"></i><i class="d d3"></i><div class="ends"><span>1일</span><span>한 달</span><span>말일</span></div></div>
+    <div class="lg rvl"><span><i class="r"></i>디렉터와 만나는 날</span><span><i class="w"></i>플랫폼이 함께하는 날</span></div>
+    <p class="sub rvl">상담은 끝나도, 관리는 계속됩니다.</p>
   </section>
 
   <section class="sec pad">
@@ -293,16 +308,9 @@ body.open .sticky{display:none}
     </div>
   </section>
 
-  <section class="decl pad" id="decl">
-    <p class="no ko rvl">메이크스베러 플랫폼은</p>
-    <h2 class="rvl">당신의 돈 관리를<br>곁에서 돕고,<br><b><span class="mk">끝까지 함께합니다</span><span class="dot">.</span></b></h2>
-    <ul class="rvl"><li><b>지원합니다</b><span>혼자서는 구하기 어려운 자료와 도구를</span></li><li><b>도와드립니다</b><span>내 계좌를 보고, 무엇을 할지 정하는 일을</span></li><li><b>함께합니다</b><span>한 번이 아니라, 매달 계속</span></li></ul>
-    <p class="next rvl">그래서, 이렇게 준비했습니다<i aria-hidden="true">↓</i></p>
-  </section>
-
   <section class="flow" id="flow">
     <div class="pad fl-h">
-      <p class="no ko rvl">함께하기 위해 준비한 6가지</p>
+      <p class="no ko rvl">그래서, 이렇게 준비했습니다</p>
       <h2 class="rvl">등록하면,<br><b>이 여섯 가지가 열립니다<span class="dot">.</span></b></h2>
       <ol class="toc rvl">
         <li><a href="#st0"><i>01</i><b>월배당 리포트</b><small>실제 통장, 매달 10일</small></a></li>
