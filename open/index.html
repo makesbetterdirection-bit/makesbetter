@@ -69,6 +69,16 @@ a{color:inherit;text-decoration:none}
 .concl{margin-top:34px;padding:22px 22px;background:var(--wh);color:#0A0A0B;font-size:17px;line-height:1.65}
 .concl b{display:block;font-weight:800;font-size:19px;letter-spacing:-.04em}
 .ask{margin-top:34px}
+/* 고민 A~D: 하나씩 타자 치듯 적히고, 다 적히면 고개를 끄덕이듯 글자가 밝아진다 (12/11) */
+.ask.ty li{opacity:.0;transition:opacity .4s ease}.ask.ty li.go{opacity:1}
+.ask.ty li i{transition:color .4s ease,transform .45s cubic-bezier(.3,1.7,.5,1)}
+.ask.ty li.ok i{color:var(--wh);transform:scale(1.25)}
+.ask.ty .tx{color:var(--g1);transition:color .5s ease}.ask.ty li.ok .tx{color:var(--wh)}
+.ask.ty:not(.fin)+.concl{opacity:0!important;transform:translateY(18px)!important}
+.ask .rest{opacity:0}
+.ask .car{display:inline-block;width:2px;height:1.05em;margin:0 1px -3px 1px;background:var(--red);animation:carB .7s steps(1) infinite}
+@keyframes carB{50%{opacity:0}}
+
 /* 정의 */
 .only{margin-top:96px;padding-top:72px;padding-bottom:72px;background:#17171A}
 .only h2{margin-top:22px;font-size:min(35px,9vw);line-height:1.28;font-weight:400;letter-spacing:-.05em}.only h2 b{font-weight:800}
@@ -278,11 +288,11 @@ body.open .sticky{display:none}
   <section class="sec pad">
     <p class="no ko rvl">이런 고민, 있으신가요</p>
     <h2 class="rvl">열심히 버는데,<br>왜 돈은 <b>제자리일까요<span class="dot">.</span></b></h2>
-    <ul class="ask">
-      <li class="rvl"><i>A</i>정보는 넘치는데, 뭘 믿어야 할지 모르겠다</li>
-      <li class="rvl"><i>B</i>시장이 오르면 불안하고, 내리면 더 불안하다</li>
-      <li class="rvl"><i>C</i>내 계좌가 잘 굴러가는지 물어볼 사람이 없다</li>
-      <li class="rvl"><i>D</i>월급 말고, 매달 들어오는 돈을 만들고 싶다</li>
+    <ul class="ask" id="ask">
+      <li><i>A</i><span class="tx">정보는 넘치는데, 뭘 믿어야 할지 모르겠다</span></li>
+      <li><i>B</i><span class="tx">시장이 오르면 불안하고, 내리면 더 불안하다</span></li>
+      <li><i>C</i><span class="tx">내 계좌가 잘 굴러가는지 물어볼 사람이 없다</span></li>
+      <li><i>D</i><span class="tx">월급 말고, 매달 들어오는 돈을 만들고 싶다</span></li>
     </ul>
     <p class="concl rvl">노력이 부족해서가 아닙니다.<b>돈이 흐르는 길을 설계한 적이 없어서입니다.</b></p>
   </section>
@@ -452,6 +462,16 @@ body.open .sticky{display:none}
     if(r)q.innerHTML=df>=0?'포트폴리오 수익률이 '+r+'였던 달,<br>통장에 들어온 돈은 <span class="ans">'+pm+'월보다 '+df.toLocaleString('ko-KR')+'원 늘었습니다.</span>'
       :'포트폴리오 수익률이 '+r+'였던 달에도,<br>통장에는 <span class="ans">'+run+'개월째 빠짐없이 들어왔습니다.</span>';
   })['catch'](function(){})}catch(e){}})();
+  /* 고민 A~D 타자 효과: 목록이 화면에 들어오면 한 줄씩 차례로 */
+  (function(){var ul=document.getElementById('ask');if(!ul||!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+    var lis=[].slice.call(ul.querySelectorAll('li')),txt=lis.map(function(l){return l.querySelector('.tx').textContent});
+    ul.classList.add('ty');
+    function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+    function line(i){if(i>=lis.length){ul.classList.add('fin');return}var li=lis[i],tx=li.querySelector('.tx'),t=txt[i],k=0;li.classList.add('go');
+      (function step(){tx.innerHTML=esc(t.slice(0,k))+'<u class="car"></u><span class="rest">'+esc(t.slice(k))+'</span>';
+        if(k<t.length){k++;setTimeout(step,t[k-1]===','?260:42)}
+        else setTimeout(function(){tx.textContent=t;li.classList.add('ok');setTimeout(function(){line(i+1)},420)},260)})()}
+    new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();setTimeout(function(){line(0)},350)},{threshold:.35}).observe(ul)})();
   function count(){var el=document.getElementById('amt'),v=+el.getAttribute('data-v'),t0=null;
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     requestAnimationFrame(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(v*e).toLocaleString('ko-KR');if(p<1)requestAnimationFrame(f)})}
