@@ -57,6 +57,7 @@ a{color:inherit;text-decoration:none}
 .sec{padding-top:96px;padding-bottom:8px}
 .no{display:flex;align-items:center;gap:12px}
 .no:before{content:"";width:28px;height:2px;background:var(--red)}
+.no.ko{font-size:14px;font-weight:700;letter-spacing:-.01em;color:#fff}.inv .no.ko{color:#0A0A0B}
 .sec h2{margin-top:22px;font-size:min(35px,9vw);line-height:1.28;font-weight:400;letter-spacing:-.05em}
 .sec h2 b{font-weight:800}
 .sec .p{margin-top:22px;font-size:17px;line-height:1.8;color:var(--g1)}
@@ -92,6 +93,11 @@ a{color:inherit;text-decoration:none}
 .flow{padding-top:96px}
 .fl-h h2{margin-top:22px;font-size:min(35px,9vw);line-height:1.28;font-weight:400;letter-spacing:-.05em}.fl-h h2 b{font-weight:800}
 .fl-h{padding-bottom:20px}
+.toc{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--ln)}
+.toc a{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--ln);color:inherit;text-decoration:none}
+.toc i{flex:none;width:24px;font-family:var(--en);font-style:normal;font-size:13px;font-weight:700;color:var(--red)}
+.toc b{font-size:17px;font-weight:700;letter-spacing:-.04em;color:var(--wh)}
+.toc small{margin-left:auto;font-size:13px;color:var(--g2);white-space:nowrap}
 .fnav{position:sticky;top:0;z-index:5;display:flex;background:rgba(10,10,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
 .fnav a{flex:1;position:relative;padding:14px 0 13px;text-align:center;font-size:15px;font-weight:600;color:var(--g2);transition:color .3s}
 .fnav a small{display:block;font-family:var(--en);font-size:10.5px;font-weight:700;letter-spacing:.1em;margin-bottom:1px}
@@ -136,7 +142,7 @@ body.open .peek span{display:none}
 .tool b{display:block;font-size:17px;font-weight:700;letter-spacing:-.03em}
 .tool small{display:block;margin-top:2px;font-size:13.5px;color:var(--g1)}
 .tool em{flex:none;display:flex;align-items:center;gap:6px;font-style:normal;font-size:13px;font-weight:600;color:var(--g1);white-space:nowrap}
-.tool .lk{width:14px;height:14px}.tool em i{font-style:normal}
+.tool .lk{width:15px;height:15px}.tool em i{font-style:normal}body:not(.open) .tool em i[data-st]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 body.open .tool{border-left-color:var(--red)}body.open .tool em{color:var(--wh)}body.open .tool .lk{display:none}
 .tool.shake{animation:sh .45s}
 @keyframes sh{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
@@ -246,7 +252,7 @@ body.open .sticky{display:none}
   </section>
 
   <section class="sec pad">
-    <p class="no en rvl">THE QUESTION</p>
+    <p class="no ko rvl">이런 고민, 있으신가요</p>
     <h2 class="rvl">열심히 버는데,<br>왜 돈은 <b>제자리일까요<span class="dot">.</span></b></h2>
     <ul class="ask">
       <li class="rvl"><i>A</i>정보는 넘치는데, 뭘 믿어야 할지 모르겠다</li>
@@ -258,7 +264,7 @@ body.open .sticky{display:none}
   </section>
 
   <section class="only pad" id="what">
-    <p class="no en rvl">ONLY HERE</p>
+    <p class="no ko rvl">다른 곳과 다른 점</p>
     <h2 class="rvl">어디에서도<br><b>해 본 적 없는 경험<span class="dot">.</span></b></h2>
     <div class="cmp rvl">
       <div><small>유튜브 · 커뮤니티</small><p>정보는 넘치지만, 그 사람의 진짜 통장은 본 적이 없습니다.</p></div>
@@ -271,7 +277,7 @@ body.open .sticky{display:none}
   </section>
 
   <section class="inv pad">
-    <p class="no en rvl">REAL ACCOUNT</p>
+    <p class="no ko rvl">실제 통장 공개</p>
     <h2 class="rvl">말로 설명하는 대신,<br><b>결과를 보여 드립니다<span class="dot">.</span></b></h2>
     <p class="p rvl">20년 동안 상담하며 가장 많이 들은 말은 “그래서 진짜 되나요?”였습니다. 그래서 직접 돈을 넣고, 매달 통장에 찍힌 숫자를 그대로 공개합니다. 좋은 달도, 나쁜 달도.</p>
     <div class="acc rvl" id="book">
@@ -283,20 +289,28 @@ body.open .sticky{display:none}
 
   <section class="flow" id="flow">
     <div class="pad fl-h">
-      <p class="no en rvl">INSIDE THE PLATFORM</p>
+      <p class="no ko rvl">등록하면 열리는 6가지</p>
       <h2 class="rvl">등록한 사람만<br><b>보게 되는 것들<span class="dot">.</span></b></h2>
+      <ol class="toc rvl">
+        <li><a href="#st0"><i>01</i><b>월배당 리포트</b><small>실제 통장, 매달 10일</small></a></li>
+        <li><a href="#st1"><i>02</i><b>시장 환경 분석</b><small>24개 지표, 매일 갱신</small></a></li>
+        <li><a href="#st2"><i>03</i><b>내 포트폴리오 점검</b><small>담당 디렉터 1:1</small></a></li>
+        <li><a href="#st3"><i>04</i><b>현금흐름 진단</b><small>머니4스퀘어</small></a></li>
+        <li><a href="#st4"><i>05</i><b>전자책 · 금융 I.Q</b><small>베러북 2권</small></a></li>
+        <li><a href="#st5"><i>06</i><b>뉴스 · 세미나 · 상담</b><small>NEWS 4U</small></a></li>
+      </ol>
     </div>
     <div class="pad">
-      <article class="st" data-i="0">
+      <article class="st" id="st0" data-i="0">
         <span class="big">01</span><i class="bdot" aria-hidden="true"></i>
         <div class="tt"><span>월배당 리포트 · 매달 10일</span></div>
         <h3>방금 그 결과가,<br>매달 내 카톡으로 옵니다.</h3>
         <i class="bar"></i>
         <p>좋은 달도 나쁜 달도, 계좌 4개에 찍힌 숫자 그대로. 남의 통장을 매달 보다 보면, 내 돈 보는 눈이 달라집니다.</p>
-        <div class="peek"><img src="/open/mock-report.webp" alt="월배당 리포트 화면"><span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>등록하면 열립니다</span></div>
+        <div class="peek"><img src="/open/mock-report-2611.webp" alt="월배당 리포트 화면"><span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>등록하면 열립니다</span></div>
         <a class="tool" data-lock href="https://mbkr.my/report" target="_blank" rel="noopener"><span><b>월배당 리포트</b><small>이번 달 실제 계좌 전체 보기</small></span><em><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><i data-st>잠김</i></em></a>
       </article>
-      <article class="st" data-i="1">
+      <article class="st" id="st1" data-i="1">
         <span class="big">02</span><i class="bdot" aria-hidden="true"></i>
         <div class="tt"><span>시장 환경 분석 · 매일 갱신</span></div>
         <h3>시장이 흔들린 날,<br>답이 먼저 와 있습니다.</h3>
@@ -305,7 +319,7 @@ body.open .sticky{display:none}
         <div class="peek"><img src="/open/mock-studio.webp" alt="시장 환경 분석 화면"><span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>등록하면 열립니다</span></div>
         <a class="tool" data-lock href="https://mbkr.my/studio" target="_blank" rel="noopener"><span><b>MAKESBETTER Studio</b><small>24개 지표로 읽는 지금 시장</small></span><em><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><i data-st>잠김</i></em></a>
       </article>
-      <article class="st" data-i="2">
+      <article class="st" id="st2" data-i="2">
         <span class="big">03</span><i class="bdot" aria-hidden="true"></i>
         <div class="tt"><span>포트폴리오 점검 · 1:1</span></div>
         <h3>내 계좌를, 담당 디렉터가<br>항상 모니터링합니다.</h3>
@@ -313,7 +327,7 @@ body.open .sticky{display:none}
         <p>배당 화면을 캡처해서 보내면, 담당 디렉터가 점검하고 피드백해 드립니다. 정보만 주고 끝나는 곳과 가장 다른 점입니다.</p>
         <a class="tool" data-lock href="https://report.makesbetter.co.kr/check" target="_blank" rel="noopener"><span><b>내 포트폴리오 점검</b><small>캡처 한 장으로 1:1 분석</small></span><em><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><i data-st>잠김</i></em></a>
       </article>
-      <article class="st" data-i="3">
+      <article class="st" id="st3" data-i="3">
         <span class="big">04</span><i class="bdot" aria-hidden="true"></i>
         <div class="tt"><span>머니4스퀘어 · 현금흐름 진단</span></div>
         <h3>내 돈이 새는 곳이,<br>네 칸에 다 보입니다.</h3>
@@ -321,7 +335,7 @@ body.open .sticky{display:none}
         <p>소득·고정지출·변동지출·저축. 네 칸에 적는 순간, 왜 돈이 제자리였는지 숫자로 드러납니다.</p>
         <a class="tool" data-lock href="https://mbkr.my/cashflow" target="_blank" rel="noopener"><span><b>머니4스퀘어</b><small>5분 작성 · 디렉터가 결과 확인</small></span><em><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><i data-st>잠김</i></em></a>
       </article>
-      <article class="st" data-i="4">
+      <article class="st" id="st4" data-i="4">
         <span class="big">05</span><i class="bdot" aria-hidden="true"></i>
         <div class="tt"><span>베러북 · 금융 I.Q</span></div>
         <h3>읽을수록,<br>속지 않게 됩니다.</h3>
@@ -330,7 +344,7 @@ body.open .sticky{display:none}
         <a class="tool" data-lock href="https://calc.makesbetter.co.kr/books" target="_blank" rel="noopener"><span><b>베러북 전자책 2권</b><small>현금흐름 · 공포·탐욕 지수 읽는 법</small></span><em><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><i data-st>잠김</i></em></a>
         <a class="tool" data-lock href="https://mbkr.my/meta" target="_blank" rel="noopener"><span><b>금융 I.Q 테스트</b><small>3분 · 내 금융 감각과 결과 리포트</small></span><em><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><i data-st>잠김</i></em></a>
       </article>
-      <article class="st" data-i="5">
+      <article class="st" id="st5" data-i="5">
         <span class="big">06</span><i class="bdot" aria-hidden="true"></i>
         <div class="tt"><span>NEWS 4U · 세미나 · 1:1 상담</span></div>
         <h3>더 이상,<br>혼자 공부하지 않습니다.</h3>
@@ -345,13 +359,13 @@ body.open .sticky{display:none}
   <div class="band" aria-hidden="true"><img src="/open/walk.webp" alt=""><i></i></div>
 
   <section class="sec pad mem">
-    <p class="no en rvl">FOR BETTER MEMBERS</p>
+    <p class="no ko rvl">등록한 뒤 달라지는 것</p>
     <h2 class="rvl">한 번 들어오면,<br>돈을 보는 눈이<br><b><span class="mk">예전으로 돌아가지 않습니다</span><span class="dot">.</span></b></h2>
     <p class="p rvl">매달 통장을 보고, 시장을 읽고,<br>내 계좌를 점검받는 사람과<br>그렇지 않은 사람의 1년은 다릅니다.</p>
   </section>
 
   <section class="vo pad">
-    <p class="no en rvl">VOICES</p>
+    <p class="no ko rvl">고객 후기</p>
     <h2 class="rvl">먼저 시작한 분들의<br><b>달라진 이야기<span class="dot">.</span></b></h2>
     <div class="stat rvl"><div><b data-n="1032">1,032</b><span>고객 후기</span></div><div><b id="cnt2">1,347</b><span>현금흐름 진단</span></div></div>
     <div class="rail rvl">
