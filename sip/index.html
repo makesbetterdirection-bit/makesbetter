@@ -107,7 +107,7 @@ body.cf-hero::after{content:"";position:fixed;inset:0;background-image:var(--gra
 <script>
 (function(){
   var CONFIG={
-    directors:[{name:"이종호",role:"대표 디렉터",dc:1,email:"bd187@naver.com"},{name:"오수현",email:"u0112383@naver.com"},{name:"변보라",email:"wpqlrhc217@naver.com"},{name:"홍민아",email:"carrot8807@naver.com"},{name:"강소리",email:"kangpro1004@kakao.com"},{name:"김다희",email:"plandh@naver.com"},{name:"김상윤",email:"gnswnajr@naver.com"},{name:"김소연",email:"makesbetter.sy@gmail.com"},{name:"조숙원",email:"swjoe12@naver.com"},{name:"김현희",email:"salesmanager2017@naver.com"},{name:"이지훈",email:"hoony33666@naver.com"}],
+    directors:[{name:"이종호",role:"대표 디렉터",dc:1,email:"bd187@naver.com"},{name:"오수현",email:"u0112383@naver.com"},{name:"변보라",email:"wpqlrhc217@naver.com"},{name:"홍민아",email:"carrot8807@naver.com"},{name:"강소리",email:"kangpro1004@kakao.com"},{name:"김다희",email:"plandh@naver.com"},{name:"김상윤",email:"gnswnajr@naver.com"},{name:"김소연",email:"makesbetter.sy@gmail.com"},{name:"조숙원",email:"swjoe12@naver.com"},{name:"김현희",email:"salesmanager2017@naver.com"},{name:"이지훈",email:"hoony33666@naver.com"},{name:"황보순옥",email:"mdrt3526@gmail.com"}],
     monitorEmail:"makesbetter.direction@gmail.com",
     channelUrl:"https://pf.kakao.com/_eETXxj/friend",
     emailjsPublicKey:"37rMXVT1INDvECR8k", emailjsServiceId:"service_lehvmhu", emailjsTemplateId:"template_o2bn4wc" /* 공용 알림(기본) — 첨부 실패 시 */,
@@ -128,7 +128,7 @@ body.cf-hero::after{content:"";position:fixed;inset:0;background-image:var(--gra
   var root=document.getElementById("mb-sip-root");
   var S={q:0,director:"",dLock:false,sip:"",name:"",phone:"",referrer:"",worry:[],assetMethod:[],assetGoal:[],incomeType:"",accounts:[],needInfo:[],agree:false,hdType:"",hdAmount:"",hdJob:"",hdDates:[]};
   var HDF=false;
-  try{var short={lee:"이종호",oh:"오수현",byun:"변보라",hong:"홍민아",kang:"강소리",kimdh:"김다희",kimsy:"김상윤",sy:"김소연",jo:"조숙원",kimhh:"김현희",leejh:"이지훈"};
+  try{var short={lee:"이종호",oh:"오수현",byun:"변보라",hong:"홍민아",kang:"강소리",kimdh:"김다희",kimsy:"김상윤",sy:"김소연",jo:"조숙원",kimhh:"김현희",leejh:"이지훈",hwangbo:"황보순옥"};
     var m=/\/sip([a-z]+)\/?$/.exec(location.pathname),qs=new URLSearchParams(location.search),d=(qs.get("d")||"").trim();
     var HDP=/^\/siphd\/?$/.test(location.pathname);if(HDP) d="이종호"; else if(m&&short[m[1]]) d=short[m[1]]; else if(short[d]) d=short[d];
     if(d&&CONFIG.directors.some(function(x){return x.name===d})){S.director=d;S.dLock=true}

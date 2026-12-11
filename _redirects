@@ -24,6 +24,7 @@ http://report.makesbetter.co.kr/:month  /report/:month/  200!
 /d/jo  /d/  200
 /d/kimhh  /d/  200
 /d/leejh  /d/  200
+/d/hwangbo  /d/  200
 /cashflow1  /cashflow/  200
 /cashlee  /cashflow/  200
 /cashoh  /cashflow/  200
@@ -36,6 +37,7 @@ http://report.makesbetter.co.kr/:month  /report/:month/  200!
 /cashjo  /cashflow/  200
 /cashkimhh  /cashflow/  200
 /cashleejh  /cashflow/  200
+/cashhwangbo  /cashflow/  200
 /prolee  /cashflowpro/  200
 /prooh  /cashflowpro/  200
 /probyun  /cashflowpro/  200
@@ -47,6 +49,7 @@ http://report.makesbetter.co.kr/:month  /report/:month/  200!
 /projo  /cashflowpro/  200
 /prokimhh  /cashflowpro/  200
 /proleejh  /cashflowpro/  200
+/prohwangbo  /cashflowpro/  200
 /meta1  /meta/  200
 /metalee  /meta/  200
 /metasy  /meta/  200
@@ -59,6 +62,7 @@ http://report.makesbetter.co.kr/:month  /report/:month/  200!
 /metajo  /meta/  200
 /metakimhh  /meta/  200
 /metaleejh  /meta/  200
+/metahwangbo  /meta/  200
 /siplee  /sip/  200
 /sipoh  /sip/  200
 /sipbyun  /sip/  200
@@ -70,3 +74,4 @@ http://report.makesbetter.co.kr/:month  /report/:month/  200!
 /sipjo  /sip/  200
 /sipkimhh  /sip/  200
 /sipleejh  /sip/  200
+/siphwangbo  /sip/  200
