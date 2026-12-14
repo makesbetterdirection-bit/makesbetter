@@ -114,8 +114,9 @@ a{color:inherit;text-decoration:none}
 .orb .sat{position:absolute;inset:0;opacity:0;transition:opacity .6s ease 1.6s;animation:satR 9s linear infinite}.orb.in .sat{opacity:1}
 .orb .sat:before{content:"";position:absolute;inset:14.8px;border-radius:50%;background:conic-gradient(from 0deg,rgba(209,16,16,0) 0 62%,rgba(209,16,16,.85) 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2.5px))}
 .orb .sat i{position:absolute;left:50%;top:16px;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px #0A0A0B,0 0 22px 4px rgba(209,16,16,.55)}
+.sat em{position:absolute;left:50%;top:16px;width:0;height:0;animation:satRr 9s linear infinite}.sat em b{position:absolute;left:0;top:16px;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:-.02em;color:rgba(255,255,255,.82)}@keyframes satRr{to{transform:rotate(-360deg)}}
 @keyframes satR{to{transform:rotate(360deg)}}
-.vow .when{margin-top:40px;text-align:center;font-size:19px;color:var(--g1);letter-spacing:-.03em}
+.vow .when{margin-top:40px;text-align:center;font-size:18px;line-height:1.6;color:var(--g1);letter-spacing:-.03em}
 .vow .when span{display:inline-block;font-weight:800;color:var(--wh);transition:opacity .35s ease,transform .35s ease}.vow .when span.out{opacity:0;transform:translateY(-6px)}
 .vow .sub{margin-top:10px;text-align:center;font-size:17px;font-weight:700;letter-spacing:-.04em;color:var(--wh)}
 @media (prefers-reduced-motion:reduce){.vow h2 b,.orb .ring,.orb .me,.orb .sat{transition:none}.orb .sat,.orb .me:after{animation:none}}
@@ -284,10 +285,10 @@ body.open .sticky{display:none}
     <h2 class="rvl">담당 디렉터가<br>곁에 없는 시간에도,<br>메이크스베러 플랫폼이<br><b>당신의 자산과 함께합니다<span class="dot">.</span></b></h2>
     <div class="orb rvl" aria-hidden="true">
       <svg viewBox="0 0 240 240"><circle class="ring" cx="120" cy="120" r="104"/></svg>
-      <div class="sat"><i></i></div>
+      <div class="sat"><i></i><em><b>베러 플랫폼</b></em></div>
       <div class="me"><span>당신의<br>자산</span></div>
     </div>
-    <p class="when rvl"><span id="vowW">아침에도</span>, 곁에 있습니다.</p>
+    <p class="when rvl"><span id="vowW">당신이 잠든 사이에도,</span><br>당신의 자산을 혼자 두지 않습니다.</p>
   </section>
 
   <section class="sec pad">
@@ -477,9 +478,9 @@ body.open .sticky{display:none}
         if(k<t.length){k++;setTimeout(step,t[k-1]===','?260:42)}
         else setTimeout(function(){tx.textContent=t;li.classList.add('ok');setTimeout(function(){line(i+1)},420)},260)})()}
     new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();setTimeout(function(){line(0)},350)},{threshold:.35}).observe(ul)})();
-  /* 선언 화면: 「○○에도, 곁에 있습니다」 낱말이 바뀐다 */
+  /* 선언 화면: 「○○에도, 당신의 자산을 혼자 두지 않습니다」 앞부분이 바뀐다 (12/14 대표 확정) */
   (function(){var w=document.getElementById('vowW');if(!w||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
-    var L=['아침에도','늦은 밤에도','시장이 흔들리는 날에도','언제든'],i=0;setInterval(function(){w.classList.add('out');setTimeout(function(){i=(i+1)%L.length;w.textContent=L[i];w.classList.remove('out')},360)},2200)})();
+    var L=['당신이 잠든 사이에도,','미국 시장이 열리는 새벽에도,','시장이 흔들리는 순간에도,','한결같이,'],i=0;setInterval(function(){w.classList.add('out');setTimeout(function(){i=(i+1)%L.length;w.textContent=L[i];w.classList.remove('out')},360)},2200)})();
   function count(){var el=document.getElementById('amt'),v=+el.getAttribute('data-v'),t0=null;
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     requestAnimationFrame(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-p,4);el.textContent=Math.round(v*e).toLocaleString('ko-KR');if(p<1)requestAnimationFrame(f)})}
