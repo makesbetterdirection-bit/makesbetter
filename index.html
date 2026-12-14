@@ -2899,7 +2899,7 @@ setTimeout(updateCmp,120);
 <script>
 (function(){
   // ── 3개월(90일)마다 재승인 필요 ──
-  var EPOCH = new Date('2026-12-14T00:00:00+09:00'); // 기준일 (12/14 대표 지시로 9/28 → 12/14 재설정)
+  var EPOCH = new Date('2026-12-14T00:00:00+09:00'); // 기준일 (12/14 대표 지시로 9/28 → 12/14 재설정, 코드·저장 키도 바꿔서 기존 승인 기기도 새 코드로 다시 진입)
   var PERIOD_DAYS = 90;
   function periodIndex(d){
     return Math.floor((d - EPOCH) / (PERIOD_DAYS*24*60*60*1000));
@@ -2910,14 +2910,14 @@ setTimeout(updateCmp,120);
     return Math.abs(h);
   }
   function periodCode(p){
-    var raw = mbHash('MB-B7-'+p+'-9214').toString(36).toUpperCase();
+    var x = mbHash('MBX2612-'+p+'-B7Q'); var raw = mbHash(x.toString(16)+'|'+(p*7919+13)+'|'+x.toString(7)).toString(36).toUpperCase();
     while(raw.length<6) raw = '0'+raw;
     return raw.slice(0,6);
   }
   var CUR_PERIOD = periodIndex(new Date());
   function isApproved(){
     try{
-      var saved = JSON.parse(localStorage.getItem('mb_approve')||'null');
+      var saved = JSON.parse(localStorage.getItem('mb_approve_v2')||'null');
       return !!(saved && saved.period === CUR_PERIOD && saved.ok);
     }catch(e){ return false; }
   }
@@ -2939,7 +2939,7 @@ setTimeout(updateCmp,120);
     var val = (input.value||'').trim().toUpperCase();
     var err = document.getElementById('expire-err');
     if(val === periodCode(CUR_PERIOD)){
-      try{ localStorage.setItem('mb_approve', JSON.stringify({period:CUR_PERIOD, ok:true})); }catch(e){}
+      try{ localStorage.setItem('mb_approve_v2', JSON.stringify({period:CUR_PERIOD, ok:true})); }catch(e){}
       err.textContent='';
       hideGate();
     } else {
