@@ -456,7 +456,15 @@ body.open .sticky{display:none}
   var ig=!!pm&&pm[1]==='better';
   var TAG=ig?'open-insta':pk?'open-'+pk:'open';
   // 인스타 버전은 '플랫폼'·'등록' 대신 '무료 금융 지식 받기'로 쓴다 (긴 문구부터 순서대로 바꿈)
-  var IGR=[['담당 디렉터 전달','메이크스베러 전달'],['담당 디렉터','메이크스베러 디렉터'],['등록됐습니다. 이제 플랫폼이 열렸습니다.','신청됐습니다. 이제 전부 열렸습니다.'],['메이크스베러 플랫폼 열기','무료 금융 지식 열기'],['메이크스베러 플랫폼이','메이크스베러가'],['메이크스베러 플랫폼','메이크스베러'],['베러 플랫폼','메이크스베러'],['금융 코칭 플랫폼','금융 코칭'],['플랫폼 등록','무료 금융 지식 받기'],['등록하고 전부 열기','무료 금융 지식 받기'],['등록하면','신청하면'],['등록한 뒤','신청한 뒤'],['PLATFORM','MAKESBETTER'],['이름과 연락처를 남기고 채널을 추가하면 모두 열립니다.','이름과 연락처를 남기고 채널을 추가하면, 누구나 무료로 받아 볼 수 있어요.']];
+  var IGR=[['담당 디렉터 전달','메이크스베러 전달'],['담당 디렉터가','물어볼 사람이'],['담당 디렉터','메이크스베러 디렉터'],['내 계좌까지 점검해 주는','누구나 무료로 받아 보는'],['금융 코칭 플랫폼','금융 지식'],['등록됐습니다. 이제 플랫폼이 열렸습니다.','신청됐습니다. 이제 전부 열렸습니다.'],['메이크스베러 플랫폼 열기','무료 금융 지식 열기'],['메이크스베러 플랫폼이','메이크스베러가'],['메이크스베러 플랫폼','메이크스베러'],['베러 플랫폼','메이크스베러'],['금융 코칭 플랫폼','금융 코칭'],['플랫폼 등록','무료 금융 지식 받기'],['등록하고 전부 열기','무료 금융 지식 받기'],['등록하면','신청하면'],['등록한 뒤','신청한 뒤'],['PLATFORM','MAKESBETTER'],['5분 작성 · 디렉터가 결과 확인','5분이면 작성'],['내 계좌를 점검받는 사람과','내 숫자를 직접 계산해 본 사람과'],['이름과 연락처를 남기고 채널을 추가하면 모두 열립니다.','이름과 연락처를 남기고 채널을 추가하면, 누구나 무료로 받아 볼 수 있어요.']];
+  // 인스타 버전 03: 1:1 포트폴리오 점검 대신, 혼자 바로 해 보는 파이어 나이 계산기
+  if(ig){(function(){var st=document.getElementById('st2');if(!st)return;
+    st.querySelector('.tt span').textContent='파이어 나이 계산 · 3분';
+    st.querySelector('h3').innerHTML='숫자 세 개만 넣으면,<br>내 파이어 나이가 나옵니다.';
+    st.querySelector('p').textContent='나이, 월급, 저축액. 세 가지만 넣으면 몇 살에 회사를 떠날 수 있는지 바로 보여 드립니다. 혼자 해 보고, 결과도 혼자 봅니다.';
+    var t=st.querySelector('a.tool');t.href='https://calc.makesbetter.co.kr/fire/';t.querySelector('b').textContent='내 파이어 나이 계산기';t.querySelector('small').textContent='3분 · 결과는 바로 확인';
+    var li=document.querySelector('.toc a[href="#st2"]');if(li){li.querySelector('b').textContent='파이어 나이 계산';li.querySelector('small').textContent='숫자 3개면 끝'}
+  })()}
   if(ig){(function w(n){for(var c=n.firstChild;c;c=c.nextSibling){if(c.nodeType===3){var v=c.nodeValue,o=v;for(var i=0;i<IGR.length;i++)v=v.split(IGR[i][0]).join(IGR[i][1]);if(v!==o)c.nodeValue=v}else if(c.nodeType===1&&c.tagName!=='SCRIPT'&&c.tagName!=='STYLE')w(c)}})(document.body)}
   if(pk){all('[data-pl]',function(e){e.textContent=P[pk]+' 디렉터';e.parentNode.hidden=false});all('a[href="https://mbkr.my/cashflow"]',function(e){e.href='/cash'+pk});try{localStorage.setItem('mb-open-p',pk)}catch(e){}}
   if(qs.get('reset')){try{localStorage.removeItem(KEY)}catch(e){}}
