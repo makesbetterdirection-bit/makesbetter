@@ -455,7 +455,9 @@ body.open .sticky{display:none}
   // 인스타 유입 주소(/p/better · mbkr.my/better): 담당 디렉터 없이 신청받고, 메일 제목을 '인스타 유입'으로 보낸다
   var ig=!!pm&&pm[1]==='better';
   var TAG=ig?'open-insta':pk?'open-'+pk:'open';
-  if(ig){(function w(n){for(var c=n.firstChild;c;c=c.nextSibling){if(c.nodeType===3){if(c.nodeValue.indexOf('담당 디렉터')>-1)c.nodeValue=c.nodeValue.replace(/담당 디렉터 전달/g,'메이크스베러 전달').replace(/담당 디렉터/g,'메이크스베러 디렉터')}else if(c.nodeType===1&&c.tagName!=='SCRIPT'&&c.tagName!=='STYLE')w(c)}})(document.body)}
+  // 인스타 버전은 '플랫폼'·'등록' 대신 '무료 금융 지식 받기'로 쓴다 (긴 문구부터 순서대로 바꿈)
+  var IGR=[['담당 디렉터 전달','메이크스베러 전달'],['담당 디렉터','메이크스베러 디렉터'],['등록됐습니다. 이제 플랫폼이 열렸습니다.','신청됐습니다. 이제 전부 열렸습니다.'],['메이크스베러 플랫폼 열기','무료 금융 지식 열기'],['메이크스베러 플랫폼이','메이크스베러가'],['메이크스베러 플랫폼','메이크스베러'],['베러 플랫폼','메이크스베러'],['금융 코칭 플랫폼','금융 코칭'],['플랫폼 등록','무료 금융 지식 받기'],['등록하고 전부 열기','무료 금융 지식 받기'],['등록하면','신청하면'],['등록한 뒤','신청한 뒤'],['PLATFORM','MAKESBETTER'],['이름과 연락처를 남기고 채널을 추가하면 모두 열립니다.','이름과 연락처를 남기고 채널을 추가하면, 누구나 무료로 받아 볼 수 있어요.']];
+  if(ig){(function w(n){for(var c=n.firstChild;c;c=c.nextSibling){if(c.nodeType===3){var v=c.nodeValue,o=v;for(var i=0;i<IGR.length;i++)v=v.split(IGR[i][0]).join(IGR[i][1]);if(v!==o)c.nodeValue=v}else if(c.nodeType===1&&c.tagName!=='SCRIPT'&&c.tagName!=='STYLE')w(c)}})(document.body)}
   if(pk){all('[data-pl]',function(e){e.textContent=P[pk]+' 디렉터';e.parentNode.hidden=false});all('a[href="https://mbkr.my/cashflow"]',function(e){e.href='/cash'+pk});try{localStorage.setItem('mb-open-p',pk)}catch(e){}}
   if(qs.get('reset')){try{localStorage.removeItem(KEY)}catch(e){}}
   hit(TAG);
