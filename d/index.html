@@ -372,7 +372,7 @@ body:not(.open) #coachBtn{display:none}body.open #chBtn2{display:none}
   all('[data-d=mono]',function(e){e.textContent=d.name.charAt(0)});all('[data-d=quote]',function(e){e.textContent=d.quote});
   if(d.photo){all('[data-d=photo]',function(e){e.innerHTML='<img src="'+d.photo+'" alt="'+d.name+' '+d.role+'">'})}
   /* 아직 받지 않은 내용(경력·한마디·후기)은 자리 표시 없이 비워 둔다 */
-  if(!d.career)all('[data-d=career]',function(e){e.style.display='none'});
+  if(!d.career&&!d.motto)all('[data-d=career]',function(e){e.style.display='none'});
   if(!d.quote)all('[data-d=quote]',function(e){e.style.display='none'});
   if(!d.rv&&!d.who)all('[data-d=rv]',function(e){e.style.display='none'});
   /* 디렉터별 선물 표기(이종호: Private Collection + 웰컴 드링크, 11/19) — 없으면 기본 「선물 3가지」 */
@@ -409,7 +409,7 @@ body:not(.open) #coachBtn{display:none}body.open #chBtn2{display:none}
     function step(){if(i<li.length){li[i++].classList.add('on');setTimeout(step,2000)}else setTimeout(function(){li.forEach(function(x){x.classList.remove('on')});i=0;setTimeout(step,1400)},3000)}
     function start(){if(go)return;go=true;setTimeout(step,500)}
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start();io.disconnect()}})},{threshold:.3});io.observe(ul)}else start()})();
-  if(d.career){all('[data-d=career]',function(e){e.innerHTML=d.career.map(function(c){return '<li>'+c+'</li>'}).join('')+(d.motto?'<li class="dx-m"><span class="dx-q" aria-hidden="true">“</span>'+d.motto+'”</li>':'')})}
+  if(d.career||d.motto){all('[data-d=career]',function(e){e.innerHTML=(d.career||[]).map(function(c){return '<li>'+c+'</li>'}).join('')+(d.motto?'<li class="dx-m"><span class="dx-q" aria-hidden="true">“</span>'+d.motto+'”</li>':'')})}
   all('[data-d=rvwho]',function(e){e.textContent=d.who});all('[data-d=rv]',function(e){e.href=d.rv?'https://mbkr.my/review/?bmode=view&idx='+d.rv:'https://mbkr.my/review'});
   var by='';try{by=(new URLSearchParams(location.search).get('by')||'').trim().slice(0,10)}catch(e){}
   all('[data-d=coach]',function(e){e.href='/sip/?d='+encodeURIComponent(d.name)+(HD?'&hd=1':'')+(by?'&by='+encodeURIComponent(by):'')});all('[data-d=cf]',function(e){e.href='/cash'+k});all('[data-d=sip]',function(e){e.href=HD?'/sip/?d='+encodeURIComponent(d.name)+'&hd=1'+(by?'&by='+encodeURIComponent(by):''):'/sip'+k+(by?'?by='+encodeURIComponent(by):'')});
