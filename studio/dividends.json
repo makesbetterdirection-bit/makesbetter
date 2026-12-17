@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 20:50",
+ "updated": "2026-12-18 00:23",
  "hol": [
   "2026-10-05",
   "2026-10-09",
@@ -477,7 +477,7 @@
    "pay": "2026-12-17",
    "amt": 90,
    "rate": 0.8,
-   "est": true,
+   "est": false,
    "src": "https://www.samsungfund.com/etf/lounge/notice-view.do?no=81333"
   },
   {
@@ -489,7 +489,7 @@
    "pay": "2026-12-17",
    "amt": 166,
    "rate": 2.09,
-   "est": true,
+   "est": false,
    "src": "https://www.aceetf.co.kr/cs/notice/7602"
   },
   {
@@ -501,7 +501,7 @@
    "pay": "2026-12-17",
    "amt": 73,
    "rate": 1.01,
-   "est": true,
+   "est": false,
    "src": "https://www.samsungfund.com/etf/lounge/notice-view.do?no=81333"
   },
   {
@@ -513,7 +513,7 @@
    "pay": "2026-12-17",
    "amt": 312,
    "rate": 2.06,
-   "est": true,
+   "est": false,
    "src": "https://www.samsungfund.com/etf/lounge/notice-view.do?no=81333"
   },
   {
