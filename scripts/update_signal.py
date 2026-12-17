@@ -95,6 +95,9 @@ def daily(sym, years=26):
 
 def index_pos(name):
     bars = daily(SYM[name])
+    if os.environ.get("SIG_ASOF"):   # 지난 기준일로 다시 낼 때: 그날 종가까지만 사용
+        lim = datetime.strptime(os.environ["SIG_ASOF"], "%Y-%m-%d").date()
+        bars = [b for b in bars if b[0] <= lim]
     cut = bars[-1][0] - timedelta(days=365 * 25 + 7)
     bars = [b for b in bars if b[0] >= cut]
     if len(bars) < 2500:
@@ -144,7 +147,7 @@ def main():
         raw[code] = GRID[wind]["보통" if st == "해당 없음" else st]
         detail[code] = {"score": score, "wind": wind, "stage": st}
 
-    today = idx["KOSPI"]["date"]   # 기준일 = 코스피 최근 종가일(휴장일에 다시 돌아도 같은 날짜)
+    today = os.environ.get("SIG_ASOF") or idx["KOSPI"]["date"]   # 기준일 = 코스피 최근 종가일(휴장일에 다시 돌아도 같은 날짜)
     old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {"history": []}
     hist = [h for h in old.get("history", []) if h["date"] != today] if os.environ.get("SIG_REDO") else old.get("history", [])
     # 이미 기록한 날짜이거나 기록된 마지막 날짜보다 과거면 건너뜀(자료 지연으로 기준일이 되돌아가 같은 날짜가 두 번 쌓이는 것 방지)

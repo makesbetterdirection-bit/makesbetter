@@ -241,6 +241,16 @@ def main():
         for k, v in (old.get("ind") or {}).items():
             if k in failed and k not in ind:
                 ind[k] = v
+    # IND_ONLY: 지정한 지표만 새 값으로 바꾸고 나머지는 직전 파일 값을 유지(지난 기준일로 신호를 다시 낼 때)
+    only = [k for k in os.environ.get("IND_ONLY", "").split(",") if k]
+    if only and old:
+        keep = dict(old.get("ind") or {})
+        for k in only:
+            if k in ind:
+                keep[k] = ind[k]
+        ind = keep
+        failed = [k for k in (old.get("failed") or []) if k not in only or k in failed]
+        data.update({"asof": old.get("asof", data["asof"]), "ind": ind, "failed": failed})
     if old and old.get("ind") == ind and old.get("failed") == failed:
         print("changed=false")
         return

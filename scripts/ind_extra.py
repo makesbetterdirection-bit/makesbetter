@@ -186,16 +186,28 @@ def extra(put, yahoo, fred, today):  # noqa: ARG001 (fred 는 쓰지 않음)
         m = nxt[0]
         ndays = calendar.monthrange(m.year, m.month)[1]
         effr = [(r[0], r[1]) for r in nyfed()]
-        bars = yahoo(f"ZQ{MC[m.month - 1]}{m.year % 100:02d}.CBT", "3mo")
+        late = ndays - m.day < 8
+        if late:
+            # 월말 회의: 회의 달 선물에는 새 금리가 며칠만 반영돼 계산이 흔들린다.
+            # 다음 달 선물은 한 달 내내 새 금리를 반영하므로 그 값을 회의 후 금리로 쓴다
+            # (다음 달에 회의가 없을 때만 — CME FedWatch 방식).
+            ny_, nm_ = (m.year + 1, 1) if m.month == 12 else (m.year, m.month + 1)
+            if any(x.year == ny_ and x.month == nm_ for x in nxt):
+                raise RuntimeError("월말 회의 + 다음 달 회의 — 계산 불안정")
+            code = f"ZQ{MC[nm_ - 1]}{ny_ % 100:02d}.CBT"
+        else:
+            code = f"ZQ{MC[m.month - 1]}{m.year % 100:02d}.CBT"
+        bars = yahoo(code, "3mo")
         if len(bars) < 6:
             raise RuntimeError("금리선물 자료 부족")
 
         def prob(px, pre):
-            post = ((100 - px) * ndays - pre * m.day) / (ndays - m.day)   # 회의 다음 날부터 새 금리
+            if late:
+                post = 100 - px
+            else:
+                post = ((100 - px) * ndays - pre * m.day) / (ndays - m.day)   # 회의 다음 날부터 새 금리
             return (post - pre) / 0.25 * 100
 
-        if ndays - m.day < 8:
-            raise RuntimeError("월말 회의 — 계산 불안정")
         p1, p0 = prob(bars[-1][1], effr[-1][1]), prob(bars[-6][1], effr[-6][1])
         lab = lambda p: f"인상 {min(p, 100):.0f}%" if p >= 0 else f"인하 {min(-p, 100):.0f}%"  # noqa: E731
         return {"name": f"{m.month}/{m.day} FOMC 인상 확률", "value": lab(p1), "chg": f"1주 전 {lab(p0)}",

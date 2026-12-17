@@ -14,7 +14,12 @@ on:
     # GitHub 정기 실행은 몇 시간씩 밀리거나 통째로 빠지는 날이 있어 저녁 보조 실행을 더 둔다(12/2 종가 실행 2회 모두 누락).
     - cron: "40 8 * * 1-5"    # 17:40 KST (Mon–Fri) — 보조: 당일 종가
     - cron: "10 10 * * 1-5"   # 19:10 KST (Mon–Fri) — 보조: 당일 종가
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      asof:
+        description: "지난 기준일(YYYY-MM-DD)로 신호를 다시 낼 때만 입력. FOMC 지표만 새로 조회하고 나머지 지표는 그대로 둔다"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -57,6 +62,21 @@ jobs:
         run: |
           set -o pipefail
           python3 scripts/update_indicators.py | tee -a "$GITHUB_OUTPUT"
+
+      - name: Backfill signal for a past close (manual, inputs.asof)
+        id: bsig
+        if: github.event_name == 'workflow_dispatch' && inputs.asof != ''
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          KRX_API_KEY: ${{ secrets.KRX_API_KEY }}
+          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
+          IND_ONLY: "FOMC|FOMC 인상 확률"
+          SIG_ASOF: ${{ inputs.asof }}
+        run: |
+          set -o pipefail
+          python3 scripts/update_indicators.py
+          python3 scripts/update_signal.py | tee -a "$GITHUB_OUTPUT"
 
       - name: Update daily signal (studio/signal.json, studio/signal.js)
         id: sig
@@ -109,7 +129,7 @@ jobs:
           python3 scripts/update_monthly_og.py | tee -a "$GITHUB_OUTPUT"
 
       - name: Commit and push if changed
-        if: steps.upd.outputs.changed == 'true' || steps.trk.outputs.changed == 'true' || steps.ind.outputs.changed == 'true' || steps.brd.outputs.changed == 'true' || steps.sig.outputs.signal_changed == 'true' || steps.dvd.outputs.div_changed == 'true' || steps.mog.outputs.og_changed == 'true' || steps.msig.outputs.month_recorded == 'true' || steps.trk2.outputs.changed == 'true'
+        if: steps.upd.outputs.changed == 'true' || steps.trk.outputs.changed == 'true' || steps.ind.outputs.changed == 'true' || steps.brd.outputs.changed == 'true' || steps.sig.outputs.signal_changed == 'true' || steps.bsig.outputs.signal_changed == 'true' || steps.dvd.outputs.div_changed == 'true' || steps.mog.outputs.og_changed == 'true' || steps.msig.outputs.month_recorded == 'true' || steps.trk2.outputs.changed == 'true'
         run: |
           git config user.name "better7-bot"
           git config user.email "actions@users.noreply.github.com"
