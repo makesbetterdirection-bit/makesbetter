@@ -63,7 +63,7 @@ async function load(){
   let j;try{const r=await fetch('/api/quiz?key='+encodeURIComponent(key),{cache:'no-store'});j=await r.json()}catch(e){$('msg').textContent='불러오지 못했어요. 잠시 후 다시 눌러 주세요.';return}
   if(!j.ok){$('msg').textContent=j.msg||'관리자 키가 맞지 않아요.';return}
   try{sessionStorage.setItem('mbq-key',key)}catch(e){}
-  entries=j.entries;const forms=[...new Set(entries.map(e=>e.form))].reverse();const prev=$('form').value||new URLSearchParams(location.search).get('f');
+  entries=j.entries;const last={};entries.forEach(e=>{last[e.form]=Math.max(last[e.form]||0,e.at)});const forms=Object.keys(last).sort((a,b)=>last[b]-last[a]);const prev=$('form').value||new URLSearchParams(location.search).get('f');
   $('form').innerHTML='';forms.forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f+' · '+entries.filter(e=>e.form===f).length+'건';$('form').appendChild(o)});
   if(prev&&forms.includes(prev))$('form').value=prev;
   $('msg').textContent='마지막 갱신 '+fmt(Date.now());render();
