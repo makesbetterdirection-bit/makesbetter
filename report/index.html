@@ -598,15 +598,15 @@ html,body{background:#0E0E0E}
       <h2 class="t6h">12월<br><span>분배금 TOP.3</span></h2>
       <div class="t6w">
         <div class="t6rk"><b>1위</b><span>Income Core · 커버드콜</span></div>
-        <div class="t6n">200위클리커버드콜<small>KODEX 498400 · 12/17 지급</small></div>
-        <div class="t6v"><div class="t6big"><span id="t6num">2.06</span><em>%</em></div><div class="t6sub">한 달 분배율<b>주당 312원</b></div></div>
+        <div class="t6n">200위클리커버드콜<small>KODEX 498400 · 분배율 2.06%</small></div>
+        <div class="t6v"><div class="t6big"><span id="t6num">312</span><em>원</em></div><div class="t6sub">주당 분배금<b>12/17 지급</b></div></div>
       </div>
       <div class="t6ls">
-        <div class="t6r r2"><i>2</i><span>美500커버드콜<small>ACE 480030 · 주당 166원</small></span><b>2.05%</b></div>
-        <div class="t6r r3"><i>3</i><span>나스닥100커버드콜<small>KODEX 494300 · 주당 140원</small></span><b>1.90%</b></div>
-        <div class="t6x" style="margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(220,192,156,.35);background:rgba(220,192,156,.08);display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px"><span style="font-size:15px;font-weight:700;color:var(--pl);line-height:1.35">+ 12월 특별 입금<small style="display:block;font-size:12.5px;font-weight:500;color:var(--mt);margin-top:3px">머니마켓 연 1회 분배 · 주당 3,803원</small></span><b style="font-size:22px;font-weight:600;color:var(--sd);white-space:nowrap">3.57%</b></div>
+        <div class="t6r r2"><i>2</i><span>美500커버드콜<small>ACE 480030 · 분배율 2.05%</small></span><b>166원</b></div>
+        <div class="t6r r3"><i>3</i><span>나스닥100커버드콜<small>KODEX 494300 · 분배율 1.90%</small></span><b>140원</b></div>
+        <div class="t6x" style="margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(220,192,156,.35);background:rgba(220,192,156,.08);display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px"><span style="font-size:15px;font-weight:700;color:var(--pl);line-height:1.35">+ 12월 특별 입금<small style="display:block;font-size:12.5px;font-weight:500;color:var(--mt);margin-top:3px">머니마켓 연 1회 분배 · 분배율 3.57%</small></span><b style="font-size:24px;font-weight:600;color:var(--sd);white-space:nowrap">3,803원</b></div>
       </div>
-      <span class="fn" style="margin-top:14px">12월 입금분(11월 월말 + 12월 중간 분배) · 베러 7.2 편입 11종 기준 · 월 분배 종목 순위, 머니마켓은 연 1회(12/15 기준) 분배라 별도 표기 · 주당 분배금 ÷ 분배락 전일 종가 · 세전 · 운용사 공지 기준</span>
+      <span class="fn" style="margin-top:14px">12월 입금분(11월 월말 + 12월 중간 분배) · 베러 7.2 편입 11종 기준 · 월 분배 종목 순위, 머니마켓은 연 1회(12/15 기준) 분배라 별도 표기 · 금액은 1주당 분배금(세전) · 분배율 = 주당 분배금 ÷ 분배락 전일 종가 · 운용사 공지 기준</span>
     </div>
   </section>
 
@@ -797,7 +797,7 @@ html,body{background:#0E0E0E}
     $('tax').innerHTML='<span class="nv" data-to="'+Math.round(tf*0.154)+'" data-dec="0" data-pre="" data-suf="" data-ms="1300" data-wait="2300">'+won(Math.round(tf*0.154))+'</span><small>원</small>';
   })();
 
-  window.__t6=function(){var el=$('t6num');el.textContent='0.00';setTimeout(function(){var t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=(2.06*e).toFixed(2);if(p<1)requestAnimationFrame(st);})(t0);},1950);};
+  window.__t6=function(){var el=$('t6num');el.textContent='0';setTimeout(function(){var t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=Math.round(312*e);if(p<1)requestAnimationFrame(st);})(t0);},1950);};
   /* 큰 숫자의 마이너스 기호를 작게 */
   [].forEach.call(document.querySelectorAll('.big .wipe,.amt'),function(el){
     if(el.querySelector('.mn'))return;
