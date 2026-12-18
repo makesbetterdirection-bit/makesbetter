@@ -787,7 +787,7 @@ html,body{background:#0E0E0E}
     }
     $('tot').innerHTML='<span class="nv" data-to="'+D.total+'" data-dec="0" data-pre="" data-suf="" data-ms="1600" data-wait="350">'+won(D.total)+'</span><small>원</small>';
     var d=D.total-D.prev;
-    if(d>=0){$('dlt').style.display='';$('dlt').textContent='▲ 10월보다 '+won(d)+'원 더';}
+    if(d>=0){$('dlt').style.display='';$('dlt').textContent='▲ 11월보다 '+won(d)+'원 더';}
     var b=$('b11');b.classList.remove('q');b.style.height=(D.total/3640000*100).toFixed(1)+'%';b.querySelector('span').textContent=Math.round(D.total/10000)+'만';
     var segs=$('segbar').children;
     D.acc.forEach(function(v,i){$('a'+i).textContent=won(v)+'원';});
