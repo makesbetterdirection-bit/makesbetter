@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0E0F12"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>거인의 투자 S&amp;P500 · 미션 퀴즈 | MAKESBETTER</title>
+<meta property="og:title" content="미션 02 · 거인의 투자 S&amp;P500 퀴즈">
+<meta property="og:description" content="시리즈 1·2·3편을 봤다면, 10문제로 확인해요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0F12;--ink:#EDE8E1;--sub:#8B8F97;--line:#2A2C31;--cherry:#C9584F;--ok:#D9A93A}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,sans-serif;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:460px;margin:0 auto;min-height:100svh;padding:28px 26px 40px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.28em;color:var(--sub)}
+.bar{height:1px;background:var(--line);margin-top:18px;position:relative}
+.bar i{background:var(--ok)!important;position:absolute;left:0;top:0;height:1px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.view{flex:1;display:flex;flex-direction:column;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* intro */
+.hero{margin:18px -26px 0;height:46vh;background:url(hero.jpg) center 30%/cover;position:relative}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,18,0) 55%,var(--bg) 100%)}
+.kick{font-size:12px;letter-spacing:.24em;color:var(--ok);margin-top:-4px;position:relative}
+.ttl{font-family:"Noto Serif KR",serif;font-weight:400;font-size:60px;line-height:1.2;margin-top:16px;letter-spacing:-.03em}
+.lead{font-size:16px;color:var(--sub);margin-top:18px;line-height:1.6}
+.meta{display:flex;gap:18px;margin-top:28px;font-size:13px;color:var(--sub)}
+.meta b{font-weight:500;color:var(--ink)}
+.btn{margin-top:auto;height:56px;border-radius:28px;border:0;background:var(--ink);color:#0E0F12;font:400 16px 'Pretendard Variable',Pretendard;letter-spacing:-.01em;cursor:pointer;transition:opacity .2s}
+.btn:disabled{opacity:.18}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:10px}
+/* question */
+.qn{font-size:12px;letter-spacing:.2em;color:var(--sub);margin-top:44px}
+.q{font-size:23px;font-weight:400;line-height:1.45;margin-top:14px;letter-spacing:-.025em;word-break:keep-all}
+.opts{margin-top:30px;display:flex;flex-direction:column;gap:10px}
+.o{display:flex;align-items:center;gap:14px;min-height:56px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);font-size:16px;line-height:1.45;text-align:left;color:var(--ink);font-family:inherit;cursor:pointer;transition:border-color .2s,background .2s;word-break:keep-all}
+.o span{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:11px;display:flex;align-items:center;justify-content:center;color:var(--sub)}
+.o.sel{border-color:var(--ink)}
+.o.right{border-color:var(--ok);background:rgba(217,169,58,.07)}
+.o.right span{background:var(--ok);border-color:var(--ok);color:#0E0F12}
+.o.wrong{border-color:var(--cherry);background:rgba(201,88,79,.06)}
+.o.wrong span{background:var(--cherry);border-color:var(--cherry);color:#0E0F12}
+.o.dim{opacity:.38}
+.exp{margin-top:20px;font-size:14px;line-height:1.65;color:#B9B4AD;padding-left:14px;border-left:1px solid var(--ok);word-break:keep-all;animation:in .35s ease both}
+.exp em{font-style:normal;font-weight:500;display:block;margin-bottom:4px}
+.exp small{display:block;color:var(--sub);font-size:12px;margin-top:6px}
+.spacer{flex:1;min-height:28px}
+/* result */
+.score{font-family:'Noto Serif KR',serif;font-weight:400;font-size:96px;line-height:1;margin-top:16vh;letter-spacing:-.04em}
+.score small{font-size:30px;color:var(--sub);margin-left:6px}
+.rt{font-size:22px;font-weight:400;margin-top:22px;letter-spacing:-.02em;line-height:1.45}
+.rs{font-size:15px;color:var(--sub);margin-top:10px;line-height:1.6}
+.card{margin-top:30px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;line-height:1.7;color:#B9B4AD}
+.card b{font-weight:500;color:var(--ink)}
+.stamp{margin-top:14px;font-size:12px;color:var(--sub);letter-spacing:.04em}
+.review{margin-top:22px;font-size:13px;color:var(--sub);line-height:1.6}
+.review div{padding:10px 0;border-bottom:1px solid var(--line)}
+.review b{font-weight:500;color:var(--ink)}
+.foot{font-size:11px;color:#5E626A;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>MAKESBETTER</span><span id="cnt">MISSION 02</span></div>
+  <div class="bar"><i id="bar" style="width:0"></i></div>
+  <div id="app" class="view"></div>
+</div>
+<script>
+const QUIZ={
+  kick:'MISSION 02 · 거인의 투자',
+  title:'S&amp;P500',
+  lead:'시리즈 1·2·3편을 봤다면, 10문제로 확인해요.',
+  src:'인스타그램 「거인의 투자 · S&P500」 시리즈',
+  next:'미션 01 · 현금흐름은 산소다 퀴즈까지 마치면 커피를 선물해 드려요.',
+  q:[
+   {q:'미국 주식시장의 약 몇 %가<br>S&amp;P500 500개 기업에 담겨 있을까요?',o:['약 50%','약 65%','약 80%','약 95%'],a:2,
+    e:'500개 기업이 미국 시장의 약 80%. 그래서 ‘미국 경제 전체’를 산다고 해요.',p:'EP.01'},
+   {q:'S&amp;P500은 몇 개 산업(섹터)에<br>나눠 담겨 있을까요?',o:['3개','7개','11개','20개'],a:2,
+    e:'기술·금융·헬스케어 등 11개 섹터에 자동으로 분산돼요.',p:'EP.01'},
+   {q:'지난 10년, S&amp;P500의<br>연평균 수익률은 약?',o:['약 4%','약 8%','약 14%','약 30%'],a:2,
+    e:'최근 10년 누적 약 261%, 연평균 약 14%(SPY 주가, 2026.10.27 기준).',p:'EP.01'},
+   {q:'152년 동안 S&amp;P500이<br>오른 해는 몇 번일까요?',o:['52번','75번','98번','140번'],a:2,
+    e:'152년 중 98번, 약 64%의 해에 올랐어요.',p:'EP.02'},
+   {q:'상승장은 하락장보다<br>약 몇 배 더 길었을까요?',o:['비슷하다','약 2배','약 4.6배','약 10배'],a:2,
+    e:'상승장 평균 51개월, 하락장 평균 11.1개월. 약 4.6배예요.',p:'EP.02'},
+   {q:'2020년 코로나 때 −34.1%.<br>전고점 회복까지 걸린 시간은?',o:['약 6개월','약 2년','약 5년','회복하지 못했다'],a:0,
+    e:'약 6개월 만에 전고점을 되찾았어요. 약세장도 결국 회복했습니다.',p:'EP.02'},
+   {q:'15년 동안 S&amp;P500을 이기지 못한<br>미국 대형주 액티브 펀드는?',o:['10개 중 1개','10개 중 3개','10개 중 5개','10개 중 9개'],a:3,
+    e:'15년 기준 90.5%가 졌어요(SPIVA, 2026.6.30).',p:'EP.03'},
+   {q:'15년 전 액티브 펀드 1,062개.<br>15년 뒤 남아 있는 건?',o:['거의 전부','약 절반','약 10%','하나도 없다'],a:1,
+    e:'53%만 남았어요. 나머지는 합병되거나 문을 닫았습니다.',p:'EP.03'},
+   {q:'엔비디아가 고점에서 −34.7% 빠지는 동안<br>S&amp;P500은?',o:['−5.1%','−20%','−34.7%','+10%'],a:0,
+    e:'한 종목이 흔들려도 지수는 덜 흔들려요(2026.10.6→11.16).',p:'EP.03'},
+   {q:'‘거인의 투자’ 세 가지가 아닌 것은?',o:['고르지 말고 전체를 산다','정해진 날에 산다','흔들려도 팔지 않고 시간에 맡긴다','오를 종목을 골라 산다'],a:3,
+    e:'전체를, 정해진 날, 시간에 맡긴다. 필요한 종목 고르기·타이밍 예측은 0번이에요.',p:'EP.03'}
+  ]
+};
+const N=QUIZ.q.length,app=document.getElementById('app'),bar=document.getElementById('bar'),cnt=document.getElementById('cnt');
+let i=0,score=0,wrong=[];
+const L='ABCD';
+function view(h){app.classList.remove('view');void app.offsetWidth;app.classList.add('view');app.innerHTML=h;window.scrollTo(0,0)}
+function intro(){
+  bar.style.width='0';cnt.textContent='MISSION 02';
+  view(`<div class="hero"></div><div class="kick">${QUIZ.kick}</div><div class="ttl">${QUIZ.title}</div><div class="lead">${QUIZ.lead}</div>
+  <div class="meta"><span><b>${N}</b> 문제</span><span>약 <b>3</b>분</span><span>문제마다 해설</span></div>
+  <button class="btn" onclick="i=0;score=0;wrong=[];ask()">시작하기</button>`)
+}
+function ask(){
+  const x=QUIZ.q[i];cnt.textContent=String(i+1).padStart(2,'0')+' / '+N;bar.style.width=(i/N*100)+'%';
+  view(`<div class="qn">QUESTION ${String(i+1).padStart(2,'0')}</div><div class="q">${x.q}</div>
+  <div class="opts">${x.o.map((t,k)=>`<button class="o" data-k="${k}"><span>${L[k]}</span>${t}</button>`).join('')}</div>
+  <div id="ex"></div><div class="spacer"></div><button class="btn" id="nx" disabled>다음</button>`);
+  let done=false;
+  app.querySelectorAll('.o').forEach(b=>b.onclick=()=>{
+    if(done)return;done=true;const k=+b.dataset.k,ok=k===x.a;
+    if(ok)score++;else wrong.push(i);
+    app.querySelectorAll('.o').forEach((e,j)=>{e.classList.add(j===x.a?'right':(j===k?'wrong':'dim'))});
+    document.getElementById('ex').innerHTML=`<div class="exp"><em>${ok?'정답이에요':'정답은 '+L[x.a]+'예요'}</em>${x.e}<small>${x.p}</small></div>`;
+    bar.style.width=((i+1)/N*100)+'%';
+    const nx=document.getElementById('nx');nx.disabled=false;nx.textContent=i<N-1?'다음':'결과 보기';
+    nx.onclick=()=>{i++;i<N?ask():result()};
+  });
+}
+function result(){
+  cnt.textContent='COMPLETE';bar.style.width='100%';
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const st=`${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())} 완료`;
+  const msg=score===N?'거인의 어깨에 올라타셨어요':score>=7?'핵심은 다 잡으셨어요':'시리즈를 한 번 더 보면 좋아요';
+  view(`<div class="score">${score}<small>/ ${N}</small></div><div class="rt">${msg}</div>
+  <div class="rs">미션 02 퀴즈를 모두 마쳤어요.</div>
+  <div class="card"><b>이 화면을 캡처해</b> 담당 디렉터 카카오톡으로 보내 주세요.<br>${QUIZ.next}<div class="stamp">${st}</div></div>
+  ${wrong.length?`<div class="review"><div style="border:0;padding:0 0 4px;letter-spacing:.2em;font-size:11px">다시 볼 문제</div>${wrong.map(k=>`<div><b>Q${k+1}</b> · ${QUIZ.q[k].o[QUIZ.q[k].a]} · ${QUIZ.q[k].p}</div>`).join('')}</div>`:''}
+  <div class="spacer"></div><button class="btn ghost" onclick="intro()">다시 풀기</button>
+  <div class="foot">인스타그램 「거인의 투자 · S&amp;P500」 시리즈(2026.11) 내용을 바탕으로 한 퀴즈예요. 과거 성과는 미래 수익을 보장하지 않으며, 특정 금융상품의 투자 권유가 아닙니다.</div>`)
+}
+intro();
+</script>
+</body>
+</html>

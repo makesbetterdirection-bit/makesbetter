@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>현금흐름은 산소다 · 미션 퀴즈 | MAKESBETTER</title>
+<meta property="og:title" content="미션 01 · 현금흐름은 산소다 퀴즈">
+<meta property="og:description" content="전자책을 읽었다면, 10문제로 확인해요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F0EC;--ink:#121A24;--sub:#6B7280;--line:#DDD6CE;--cherry:#8E0007;--ok:#2F5D50}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,sans-serif;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:460px;margin:0 auto;min-height:100svh;padding:28px 26px 40px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.28em;color:var(--sub)}
+.bar{height:1px;background:var(--line);margin-top:18px;position:relative}
+.bar i{position:absolute;left:0;top:0;height:1px;background:var(--ink);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.view{flex:1;display:flex;flex-direction:column;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* intro */
+.kick{font-size:12px;letter-spacing:.24em;color:var(--cherry);margin-top:22vh}
+.ttl{font-family:'Noto Serif KR',serif;font-weight:500;font-size:44px;line-height:1.2;margin-top:16px;letter-spacing:-.03em}
+.lead{font-size:16px;color:var(--sub);margin-top:18px;line-height:1.6}
+.meta{display:flex;gap:18px;margin-top:28px;font-size:13px;color:var(--sub)}
+.meta b{font-weight:500;color:var(--ink)}
+.btn{margin-top:auto;height:56px;border-radius:28px;border:0;background:var(--ink);color:var(--bg);font:400 16px 'Pretendard Variable',Pretendard;letter-spacing:-.01em;cursor:pointer;transition:opacity .2s}
+.btn:disabled{opacity:.18}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:10px}
+/* question */
+.qn{font-size:12px;letter-spacing:.2em;color:var(--sub);margin-top:44px}
+.q{font-size:23px;font-weight:400;line-height:1.45;margin-top:14px;letter-spacing:-.025em;word-break:keep-all}
+.opts{margin-top:30px;display:flex;flex-direction:column;gap:10px}
+.o{display:flex;align-items:center;gap:14px;min-height:56px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.35);font-size:16px;line-height:1.45;text-align:left;color:var(--ink);font-family:inherit;cursor:pointer;transition:border-color .2s,background .2s;word-break:keep-all}
+.o span{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:11px;display:flex;align-items:center;justify-content:center;color:var(--sub)}
+.o.sel{border-color:var(--ink)}
+.o.right{border-color:var(--ok);background:rgba(47,93,80,.06)}
+.o.right span{background:var(--ok);border-color:var(--ok);color:#F4F0EC}
+.o.wrong{border-color:var(--cherry);background:rgba(142,0,7,.05)}
+.o.wrong span{background:var(--cherry);border-color:var(--cherry);color:#F4F0EC}
+.o.dim{opacity:.38}
+.exp{margin-top:20px;font-size:14px;line-height:1.65;color:#3F4651;padding-left:14px;border-left:1px solid var(--ink);word-break:keep-all;animation:in .35s ease both}
+.exp em{font-style:normal;font-weight:500;display:block;margin-bottom:4px}
+.exp small{display:block;color:var(--sub);font-size:12px;margin-top:6px}
+.spacer{flex:1;min-height:28px}
+/* result */
+.score{font-family:'Noto Serif KR',serif;font-weight:400;font-size:96px;line-height:1;margin-top:16vh;letter-spacing:-.04em}
+.score small{font-size:30px;color:var(--sub);margin-left:6px}
+.rt{font-size:22px;font-weight:400;margin-top:22px;letter-spacing:-.02em;line-height:1.45}
+.rs{font-size:15px;color:var(--sub);margin-top:10px;line-height:1.6}
+.card{margin-top:30px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;line-height:1.7;color:#3F4651}
+.card b{font-weight:500;color:var(--ink)}
+.stamp{margin-top:14px;font-size:12px;color:var(--sub);letter-spacing:.04em}
+.review{margin-top:22px;font-size:13px;color:var(--sub);line-height:1.6}
+.review div{padding:10px 0;border-bottom:1px solid var(--line)}
+.review b{font-weight:500;color:var(--ink)}
+.foot{font-size:11px;color:#9A9FA6;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>MAKESBETTER</span><span id="cnt">MISSION 01</span></div>
+  <div class="bar"><i id="bar" style="width:0"></i></div>
+  <div id="app" class="view"></div>
+</div>
+<script>
+const QUIZ={
+  kick:'MISSION 01 · E-BOOK No.01',
+  title:'현금흐름은<br>산소다',
+  lead:'전자책을 읽었다면, 10문제로 확인해요.',
+  next:'미션 02 · S&P500 퀴즈까지 마치면 커피를 선물해 드려요.',
+  q:[
+   {q:'책의 비유예요.<br>자산이 ‘체중’이라면 현금흐름은?',o:['근육','호흡','키','체온'],a:1,
+    e:'체중이 많아도 숨은 쉬어야 하죠. 계좌가 커도 이번 달 들어오는 돈이 없으면 결국 팔아야 해요.',p:'05장'},
+   {q:'투자에 꼭 필요한 세 가지.<br>돈, 시간, 그리고?',o:['정보','타이밍','정성','운'],a:2,
+    e:'기다릴 수 있는 돈, 버티는 시간, 나만의 기준(정성). 하나라도 빠지면 투기가 되기 쉬워요.',p:'03장'},
+   {q:'‘숨이 끊기는 세 번의 순간’이 아닌 것은?',o:['몸이 멈출 때','일이 멈출 때','시장이 멈출 때','금리가 오를 때'],a:3,
+    e:'사고·질병, 정년, 하락장. 셋 중 날짜가 정해진 건 정년 하나예요.',p:'06장'},
+   {q:'정년 60세, 국민연금 65세(1969년생 이후).<br>그 사이 빈칸은?',o:['1년','3년','5년','10년'],a:2,
+    e:'제도가 만든 5년의 빈칸. 이 다리를 미리 놓아야 해요.',p:'07장'},
+   {q:'급하다고 국민연금을 1년 당겨 받으면?',o:['깎이지 않는다','6% 깎이고, 평생 이어진다','그해만 6% 깎인다','오히려 더 받는다'],a:1,
+    e:'1년마다 6%, 최대 30%가 평생 깎여요. 5년의 문제가 평생의 감액이 됩니다.',p:'07장'},
+   {q:'끊기지 않게 짓는 세 층.<br>지키는 층, 키우는 층, 그리고?',o:['쌓는 층','버티는 층','흐르는 층','쉬는 층'],a:2,
+    e:'흐르는 층은 월배당과 현금버퍼. 은퇴 뒤에는 이 층이 월급이 돼요.',p:'08장'},
+   {q:'하락장에서 사람을 버티게 하는 건?',o:['화면 속 수익률','통장에 찍힌 입금','뉴스 전망','지인의 조언'],a:1,
+    e:'수익률은 공포를 못 이기고, 입금은 이깁니다.',p:'11장'},
+   {q:'커버드콜 월배당 ETF의 대가는?',o:['배당이 나오지 않는다','원금이 보장된다','크게 오를 때 상승분 일부를 못 누린다','세금이 없다'],a:2,
+    e:'그래서 배당 없는 성장 자산 15%를 함께 둬요. 키우는 층이에요.',p:'11장'},
+   {q:'같은 배당, 연금계좌로 받아 70세 전에 연금으로 꺼내면 세율은?',o:['15.4%','5.5%','0%','16.5%'],a:1,
+    e:'일반 계좌는 15.4%. 연금계좌는 나이에 따라 5.5·4.4·3.3%예요.',p:'13장'},
+   {q:'퇴직연금 가운데<br>내가 직접 굴리는 것은?',o:['DB','DC와 IRP','국민연금','모두 회사가 굴린다'],a:1,
+    e:'DB는 회사가, DC와 IRP는 내가 굴려요. 같은 2억 원을 넣어도 20년 뒤 1억 5,728만 원이 갈린 사례가 있어요.',p:'14장'}
+  ]
+};
+const N=QUIZ.q.length,app=document.getElementById('app'),bar=document.getElementById('bar'),cnt=document.getElementById('cnt');
+let i=0,score=0,wrong=[];
+const L='ABCD';
+function view(h){app.classList.remove('view');void app.offsetWidth;app.classList.add('view');app.innerHTML=h;window.scrollTo(0,0)}
+function intro(){
+  bar.style.width='0';cnt.textContent='MISSION 01';
+  view(`<div class="kick">${QUIZ.kick}</div><div class="ttl">${QUIZ.title}</div><div class="lead">${QUIZ.lead}</div>
+  <div class="meta"><span><b>${N}</b> 문제</span><span>약 <b>3</b>분</span><span>문제마다 해설</span></div>
+  <button class="btn" onclick="i=0;score=0;wrong=[];ask()">시작하기</button>`)
+}
+function ask(){
+  const x=QUIZ.q[i];cnt.textContent=String(i+1).padStart(2,'0')+' / '+N;bar.style.width=(i/N*100)+'%';
+  view(`<div class="qn">QUESTION ${String(i+1).padStart(2,'0')}</div><div class="q">${x.q}</div>
+  <div class="opts">${x.o.map((t,k)=>`<button class="o" data-k="${k}"><span>${L[k]}</span>${t}</button>`).join('')}</div>
+  <div id="ex"></div><div class="spacer"></div><button class="btn" id="nx" disabled>다음</button>`);
+  let done=false;
+  app.querySelectorAll('.o').forEach(b=>b.onclick=()=>{
+    if(done)return;done=true;const k=+b.dataset.k,ok=k===x.a;
+    if(ok)score++;else wrong.push(i);
+    app.querySelectorAll('.o').forEach((e,j)=>{e.classList.add(j===x.a?'right':(j===k?'wrong':'dim'))});
+    document.getElementById('ex').innerHTML=`<div class="exp"><em>${ok?'정답이에요':'정답은 '+L[x.a]+'예요'}</em>${x.e}<small>전자책 ${x.p}</small></div>`;
+    bar.style.width=((i+1)/N*100)+'%';
+    const nx=document.getElementById('nx');nx.disabled=false;nx.textContent=i<N-1?'다음':'결과 보기';
+    nx.onclick=()=>{i++;i<N?ask():result()};
+  });
+}
+function result(){
+  cnt.textContent='COMPLETE';bar.style.width='100%';
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const st=`${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())} 완료`;
+  const msg=score===N?'산소를 제대로 챙기셨어요':score>=7?'핵심은 다 잡으셨어요':'한 번 더 읽어 보면 좋아요';
+  view(`<div class="score">${score}<small>/ ${N}</small></div><div class="rt">${msg}</div>
+  <div class="rs">미션 01 퀴즈를 모두 마쳤어요.</div>
+  <div class="card"><b>이 화면을 캡처해</b> 담당 디렉터 카카오톡으로 보내 주세요.<br>${QUIZ.next}<div class="stamp">${st}</div></div>
+  ${wrong.length?`<div class="review"><div style="border:0;padding:0 0 4px;letter-spacing:.2em;font-size:11px">다시 볼 문제</div>${wrong.map(k=>`<div><b>Q${k+1}</b> · ${QUIZ.q[k].o[QUIZ.q[k].a]} · 전자책 ${QUIZ.q[k].p}</div>`).join('')}</div>`:''}
+  <div class="spacer"></div><button class="btn ghost" onclick="intro()">다시 풀기</button>
+  <div class="foot">전자책 「현금흐름은 산소다」(2026.11) 내용을 바탕으로 한 퀴즈이며, 특정 금융상품의 투자 권유가 아닙니다.</div>`)
+}
+intro();
+</script>
+</body>
+</html>
