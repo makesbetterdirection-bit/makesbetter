@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0E0F12"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>거인의 투자 S&amp;P500 · 미션 퀴즈 | MAKESBETTER</title>
 <meta property="og:title" content="미션 02 · 거인의 투자 S&amp;P500 퀴즈">
-<meta property="og:description" content="시리즈 1·2·3편을 봤다면, 10문제로 확인해요.">
+<meta property="og:description" content="시리즈 1·2·3편의 핵심을 10문항으로 점검합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +31,7 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Pretendard Variable
 /* question */
 .qn{font-size:12px;letter-spacing:.2em;color:var(--sub);margin-top:44px}
 .q{font-size:23px;font-weight:400;line-height:1.45;margin-top:14px;letter-spacing:-.025em;word-break:keep-all}
+.hint{font-size:13px;color:var(--sub);margin-top:12px;letter-spacing:.01em}
 .opts{margin-top:30px;display:flex;flex-direction:column;gap:10px}
 .o{display:flex;align-items:center;gap:14px;min-height:56px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);font-size:16px;line-height:1.45;text-align:left;color:var(--ink);font-family:inherit;cursor:pointer;transition:border-color .2s,background .2s;word-break:keep-all}
 .o span{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:11px;display:flex;align-items:center;justify-content:center;color:var(--sub)}
@@ -68,30 +69,20 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Pretendard Variable
 const QUIZ={
   kick:'MISSION 02 · 거인의 투자',
   title:'S&amp;P500',
-  lead:'시리즈 1·2·3편을 봤다면, 10문제로 확인해요.',
+  lead:'시리즈 1·2·3편의 핵심을 10문항으로 점검합니다.',
   src:'인스타그램 「거인의 투자 · S&P500」 시리즈',
-  next:'미션 01 · 현금흐름은 산소다 퀴즈까지 마치면 커피를 선물해 드려요.',
+  next:'미션 01 · 현금흐름은 산소다 퀴즈까지 완료하면 스타벅스 커피를 드립니다.',
   q:[
-   {q:'미국 주식시장의 약 몇 %가<br>S&amp;P500 500개 기업에 담겨 있을까요?',o:['약 50%','약 65%','약 80%','약 95%'],a:2,
-    e:'500개 기업이 미국 시장의 약 80%. 그래서 ‘미국 경제 전체’를 산다고 해요.',p:'EP.01'},
-   {q:'S&amp;P500은 몇 개 산업(섹터)에<br>나눠 담겨 있을까요?',o:['3개','7개','11개','20개'],a:2,
-    e:'기술·금융·헬스케어 등 11개 섹터에 자동으로 분산돼요.',p:'EP.01'},
-   {q:'지난 10년, S&amp;P500의<br>연평균 수익률은 약?',o:['약 4%','약 8%','약 14%','약 30%'],a:2,
-    e:'최근 10년 누적 약 261%, 연평균 약 14%(SPY 주가, 2026.10.27 기준).',p:'EP.01'},
-   {q:'152년 동안 S&amp;P500이<br>오른 해는 몇 번일까요?',o:['52번','75번','98번','140번'],a:2,
-    e:'152년 중 98번, 약 64%의 해에 올랐어요.',p:'EP.02'},
-   {q:'상승장은 하락장보다<br>약 몇 배 더 길었을까요?',o:['비슷하다','약 2배','약 4.6배','약 10배'],a:2,
-    e:'상승장 평균 51개월, 하락장 평균 11.1개월. 약 4.6배예요.',p:'EP.02'},
-   {q:'2020년 코로나 때 −34.1%.<br>전고점 회복까지 걸린 시간은?',o:['약 6개월','약 2년','약 5년','회복하지 못했다'],a:0,
-    e:'약 6개월 만에 전고점을 되찾았어요. 약세장도 결국 회복했습니다.',p:'EP.02'},
-   {q:'15년 동안 S&amp;P500을 이기지 못한<br>미국 대형주 액티브 펀드는?',o:['10개 중 1개','10개 중 3개','10개 중 5개','10개 중 9개'],a:3,
-    e:'15년 기준 90.5%가 졌어요(SPIVA, 2026.6.30).',p:'EP.03'},
-   {q:'15년 전 액티브 펀드 1,062개.<br>15년 뒤 남아 있는 건?',o:['거의 전부','약 절반','약 10%','하나도 없다'],a:1,
-    e:'53%만 남았어요. 나머지는 합병되거나 문을 닫았습니다.',p:'EP.03'},
-   {q:'엔비디아가 고점에서 −34.7% 빠지는 동안<br>S&amp;P500은?',o:['−5.1%','−20%','−34.7%','+10%'],a:0,
-    e:'한 종목이 흔들려도 지수는 덜 흔들려요(2026.10.6→11.16).',p:'EP.03'},
-   {q:'‘거인의 투자’ 세 가지가 아닌 것은?',o:['고르지 말고 전체를 산다','정해진 날에 산다','흔들려도 팔지 않고 시간에 맡긴다','오를 종목을 골라 산다'],a:3,
-    e:'전체를, 정해진 날, 시간에 맡긴다. 필요한 종목 고르기·타이밍 예측은 0번이에요.',p:'EP.03'}
+   {"q": "미국 주식시장 시가총액 가운데<br>S&amp;P500 500개 기업이 차지하는 비중은?", "o": ["약 50%", "약 65%", "약 80%", "약 95%"], "a": 2, "e": "미국 시장의 약 80%가 500개 기업에 담겨 있습니다. 약 13조 달러의 인덱스 자금이 이 지수를 추종합니다.", "h": "EP.01 · 2번째 장"},
+   {"q": "S&amp;P500이 분산 투자하는<br>산업(섹터)의 수는?", "o": ["3개", "7개", "20개", "11개"], "a": 3, "e": "기술·금융·헬스케어 등 11개 섹터에 자동으로 분산됩니다.", "h": "EP.01 · 4번째 장"},
+   {"q": "최근 10년 S&amp;P500(SPY)의<br>연평균 수익률은?", "o": ["약 14%", "약 4%", "약 8%", "약 30%"], "a": 0, "e": "10년 누적 약 261%, 연환산 13.7%입니다(2026.10.27 기준).", "h": "EP.01 · 5번째 장"},
+   {"q": "152년 동안 S&amp;P500이<br>상승한 해는 몇 번인가?", "o": ["52번", "98번", "75번", "140번"], "a": 1, "e": "152년 중 98번, 약 64%의 해에 상승했습니다.", "h": "EP.02 · 2번째 장"},
+   {"q": "상승장의 평균 기간은<br>하락장의 약 몇 배인가?", "o": ["비슷하다", "약 2배", "약 4.6배", "약 10배"], "a": 2, "e": "상승장 평균 51개월, 하락장 평균 11.1개월입니다.", "h": "EP.02 · 3번째 장"},
+   {"q": "2020년 코로나 약세장(−34.1%) 이후<br>전고점 회복까지 걸린 기간은?", "o": ["약 2년", "약 5.4년", "회복하지 못했다", "약 6개월"], "a": 3, "e": "약 6개월 만에 전고점을 되찾았습니다. 2022년 긴축 약세장은 약 2년이 걸렸습니다.", "h": "EP.02 · 6번째 장"},
+   {"q": "15년 동안 S&amp;P500을 이기지 못한<br>미국 대형주 액티브 펀드의 비율은?", "o": ["78.7%", "89.3%", "90.5%", "53%"], "a": 2, "e": "1년 78.7%, 5년 89.3%, 15년 90.5%가 지수에 졌습니다(SPIVA, 2026.6.30).", "h": "EP.03 · 2번째 장"},
+   {"q": "15년 전 1,062개였던 액티브 펀드 가운데<br>15년 뒤 남아 있는 비율은?", "o": ["53%", "90%", "25%", "10%"], "a": 0, "e": "53%만 남았고, 나머지 약 47%는 합병되거나 청산되었습니다.", "h": "EP.03 · 3번째 장"},
+   {"q": "엔비디아가 −34.7% 하락한 기간,<br>S&amp;P500의 하락률은?", "o": ["−34.7%", "−5.1%", "−20.0%", "−12.2%"], "a": 1, "e": "한 종목이 흔들려도 지수는 덜 흔들립니다. 같은 기간 S&P500 기업 3분기 이익은 +31.4%였습니다.", "h": "EP.03 · 5번째 장"},
+   {"q": "‘거인의 투자’ 세 가지 원칙에<br>해당하지 않는 것은?", "o": ["고르지 말고 전체를 산다", "정해진 날에 산다", "흔들려도 팔지 않고 시간에 맡긴다", "오를 종목을 골라 집중한다"], "a": 3, "e": "전체를, 정해진 날에, 시간에 맡깁니다. 종목 고르기와 타이밍 예측은 필요하지 않았습니다.", "h": "EP.03 · 7번째 장"}
   ]
 };
 const N=QUIZ.q.length,app=document.getElementById('app'),bar=document.getElementById('bar'),cnt=document.getElementById('cnt');
@@ -101,12 +92,12 @@ function view(h){app.classList.remove('view');void app.offsetWidth;app.classList
 function intro(){
   bar.style.width='0';cnt.textContent='MISSION 02';
   view(`<div class="hero"></div><div class="kick">${QUIZ.kick}</div><div class="ttl">${QUIZ.title}</div><div class="lead">${QUIZ.lead}</div>
-  <div class="meta"><span><b>${N}</b> 문제</span><span>약 <b>3</b>분</span><span>문제마다 해설</span></div>
+  <div class="meta"><span><b>${N}</b> 문항</span><span>약 <b>3</b>분</span><span>문항별 해설 · 위치 힌트</span></div>
   <button class="btn" onclick="i=0;score=0;wrong=[];ask()">시작하기</button>`)
 }
 function ask(){
   const x=QUIZ.q[i];cnt.textContent=String(i+1).padStart(2,'0')+' / '+N;bar.style.width=(i/N*100)+'%';
-  view(`<div class="qn">QUESTION ${String(i+1).padStart(2,'0')}</div><div class="q">${x.q}</div>
+  view(`<div class="qn">QUESTION ${String(i+1).padStart(2,'0')}</div><div class="q">${x.q}</div><div class="hint">힌트 · ${x.h}</div>
   <div class="opts">${x.o.map((t,k)=>`<button class="o" data-k="${k}"><span>${L[k]}</span>${t}</button>`).join('')}</div>
   <div id="ex"></div><div class="spacer"></div><button class="btn" id="nx" disabled>다음</button>`);
   let done=false;
@@ -114,7 +105,7 @@ function ask(){
     if(done)return;done=true;const k=+b.dataset.k,ok=k===x.a;
     if(ok)score++;else wrong.push(i);
     app.querySelectorAll('.o').forEach((e,j)=>{e.classList.add(j===x.a?'right':(j===k?'wrong':'dim'))});
-    document.getElementById('ex').innerHTML=`<div class="exp"><em>${ok?'정답이에요':'정답은 '+L[x.a]+'예요'}</em>${x.e}<small>${x.p}</small></div>`;
+    document.getElementById('ex').innerHTML=`<div class="exp"><em>${ok?'정답입니다':'정답 '+L[x.a]}</em>${x.e}</div>`;
     bar.style.width=((i+1)/N*100)+'%';
     const nx=document.getElementById('nx');nx.disabled=false;nx.textContent=i<N-1?'다음':'결과 보기';
     nx.onclick=()=>{i++;i<N?ask():result()};
@@ -124,11 +115,11 @@ function result(){
   cnt.textContent='COMPLETE';bar.style.width='100%';
   const d=new Date(),p=n=>String(n).padStart(2,'0');
   const st=`${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())} 완료`;
-  const msg=score===N?'거인의 어깨에 올라타셨어요':score>=7?'핵심은 다 잡으셨어요':'시리즈를 한 번 더 보면 좋아요';
+  const msg=score===N?'만점입니다':score>=7?'핵심을 정확히 이해하셨습니다':'표시된 장을 다시 확인해 보시길 권합니다';
   view(`<div class="score">${score}<small>/ ${N}</small></div><div class="rt">${msg}</div>
-  <div class="rs">미션 02 퀴즈를 모두 마쳤어요.</div>
-  <div class="card"><b>이 화면을 캡처해</b> 담당 디렉터 카카오톡으로 보내 주세요.<br>${QUIZ.next}<div class="stamp">${st}</div></div>
-  ${wrong.length?`<div class="review"><div style="border:0;padding:0 0 4px;letter-spacing:.2em;font-size:11px">다시 볼 문제</div>${wrong.map(k=>`<div><b>Q${k+1}</b> · ${QUIZ.q[k].o[QUIZ.q[k].a]} · ${QUIZ.q[k].p}</div>`).join('')}</div>`:''}
+  <div class="rs">미션 02 퀴즈를 완료했습니다.</div>
+  <div class="card"><b>이 화면을 캡처해</b> 담당 디렉터 카카오톡으로 보내 주십시오.<br>${QUIZ.next}<div class="stamp">${st}</div></div>
+  ${wrong.length?`<div class="review"><div style="border:0;padding:0 0 4px;letter-spacing:.2em;font-size:11px">다시 볼 문제</div>${wrong.map(k=>`<div><b>Q${k+1}</b> · ${QUIZ.q[k].o[QUIZ.q[k].a]} · ${QUIZ.q[k].h}</div>`).join('')}</div>`:''}
   <div class="spacer"></div><button class="btn ghost" onclick="intro()">다시 풀기</button>
   <div class="foot">인스타그램 「거인의 투자 · S&amp;P500」 시리즈(2026.11) 내용을 바탕으로 한 퀴즈예요. 과거 성과는 미래 수익을 보장하지 않으며, 특정 금융상품의 투자 권유가 아닙니다.</div>`)
 }
