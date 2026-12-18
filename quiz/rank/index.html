@@ -58,7 +58,7 @@ textarea{width:100%;min-height:150px;margin-top:6px;background:#0E0F11;border:1.
 </main>
 <script>
 /* 퀴즈별 정답(1~4). 새 퀴즈를 만들면 여기 한 줄 추가 */
-const KEYS={"quiz-1206":{title:"12월 첫째 주",a:[2,2,2,2,3,1,3,2,3,4]}};
+const KEYS={"quiz-1206":{title:"12월 첫째 주 · 2만원 베러퀴즈",a:[2,2,2,2,3,1,3,2,3,4]},"quiz-1213":{title:"12월 금융 퀴즈 · 고객 이벤트",a:[1,3,3,3,2]}};
 const $=id=>document.getElementById(id);
 Object.keys(KEYS).reverse().forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f+' · '+KEYS[f].title;$('form').appendChild(o)});
 const qf=new URLSearchParams(location.search).get('f');if(qf&&KEYS[qf])$('form').value=qf;
@@ -75,7 +75,7 @@ async function load(){
   const seen=new Set(),rows=[];
   j.entries.filter(e=>e.form===f).forEach(e=>{
     const d=e.data,ph=String(d.phone||'').replace(/[^0-9]/g,''),uid=d.pid||ph;
-    let s=0;const marks=K.map((a,n)=>{const ok=Number(d['q'+(n+1)])===a;if(ok)s++;return ok});
+    let s=0;const marks=K.map((a,n)=>{const v=String(d['q'+(n+1)]||'').trim(),pick='ABCD'.indexOf(v.charAt(0))>=0?'ABCD'.indexOf(v.charAt(0))+1:Number(v);const ok=pick===a;if(ok)s++;return ok});
     rows.push({name:String(d.name||''),ph,at:e.at,score:s,marks,dup:seen.has(uid)});seen.add(uid);
   });
   const valid=rows.filter(r=>!r.dup).sort((a,b)=>b.score-a.score||a.at-b.at);
