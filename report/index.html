@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>11월 월배당 리포트 · MAKESBETTER</title>
-<meta property="og:title" content="11월 당신의 월배당?">
+<title>12월 월배당 리포트 · MAKESBETTER</title>
+<meta property="og:title" content="12월 당신의 월배당?">
 <meta property="og:description" content="월배당 리포트">
-<meta property="og:image" content="https://report.makesbetter.co.kr/og-2611.png">
+<meta property="og:image" content="https://report.makesbetter.co.kr/og-2612.png">
 <meta property="og:type" content="website">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#161616">
@@ -336,6 +336,19 @@ html,body{background:#0E0E0E}
 .acc em.tx.g{color:#A9A299;border-color:rgba(169,162,153,.4)}
 .save{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:16px 18px;border-radius:16px;background:rgba(220,192,156,.10);border:1px solid rgba(220,192,156,.35);opacity:0;transform:translateY(12px)}
 .play .save{animation:t6in .6s cubic-bezier(.22,.8,.22,1) 1.5s forwards}
+/* 12월: 절세 클로즈업 */
+.t5 .save{flex-direction:column;align-items:flex-start;gap:6px;padding:20px 20px 18px;background:#7E0A14;border:1px solid rgba(244,227,200,.28);box-shadow:0 0 0 0 rgba(142,0,7,0);transform-origin:50% 60%}
+.t5 .save>span{font-size:14px;font-weight:600;color:rgba(244,227,200,.82)}
+.t5 .save b{font-size:clamp(40px,12.5vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1;color:#F4E3C8}
+.t5 .save b .nv{font-size:inherit;font-weight:inherit;color:inherit;line-height:inherit}
+.t5 .save b small{font-size:.38em;font-weight:700;margin-left:4px}
+.t5 .save em{font-style:normal;font-size:15px;font-weight:700;color:#F4E3C8;opacity:0}
+.play.t5 .save{animation:t6in .6s cubic-bezier(.22,.8,.22,1) 1.5s forwards,t5push 1.1s cubic-bezier(.2,.8,.2,1) 2.2s forwards,t5glow 2.6s ease-in-out 3.6s infinite}
+.play.t5 .save em{animation:fadeUp .5s ease 3.5s forwards}
+.play.t5 .t5d{animation:t5dim .9s ease 2.2s forwards}
+@keyframes t5push{0%{transform:none}55%{transform:scale(1.09)}100%{transform:scale(1.06)}}
+@keyframes t5dim{to{opacity:.28}}
+@keyframes t5glow{0%,100%{box-shadow:0 10px 30px rgba(142,0,7,.35),0 0 0 0 rgba(244,227,200,0)}50%{box-shadow:0 14px 44px rgba(142,0,7,.65),0 0 0 2px rgba(244,227,200,.35)}}
 .save span{font-size:15px;font-weight:600;color:#E4DFD8;line-height:1.35}
 .save b{font-size:clamp(24px,7.4vw,30px);font-weight:600;color:var(--sd);white-space:nowrap;font-variant-numeric:tabular-nums}
 .save b small{font-size:.5em;margin-left:2px}
@@ -475,10 +488,10 @@ html,body{background:#0E0E0E}
   <!-- 01 표지 -->
   <section class="pg dk cv">
     <div class="in">
-      <div class="top"><b>MAKESBETTER</b><span>11월 월배당 리포트</span></div>
+      <div class="top"><b>MAKESBETTER</b><span>12월 월배당 리포트</span></div>
       <div class="blk">
         <div class="rule"></div>
-        <h1>11월, 당신 계좌엔<br><span>얼마가 들어왔나요?</span></h1>
+        <h1>12월, 당신 계좌엔<br><span>얼마가 들어왔나요?</span></h1>
         <div class="inp" data-nodrag><div><label for="mine">받은 배당금</label><input id="mine" inputmode="numeric" autocomplete="off" placeholder="0"></div><em>원</em></div>
       </div>
     </div>
@@ -488,27 +501,27 @@ html,body{background:#0E0E0E}
   <!-- 02 수익률 -->
   <section class="pg dk">
     <div class="in">
-      <span class="eb">11월 베러 7.2 수익률</span>
-      <div class="big"><span class="wipe" id="ret">−6.6%</span></div>
+      <span class="eb">12월 베러 7.2 수익률</span>
+      <div class="big"><span class="wipe" id="ret">−1.5%</span></div>
       <h2>글로벌 증시,<br><span class="dim">하락 압력이 이어졌습니다.</span></h2>
       <div class="card cmp">
         <span class="ct">10/6 출발 후 누적</span>
-        <div class="cr"><span>코스피</span><i style="width:100%"></i><b>−24.8%</b></div>
-        <div class="cr me"><span>베러 7.2</span><i style="width:45.2%"></i><b>−11.2%</b></div>
-        <div class="cr"><span>나스닥</span><i style="width:45.6%"></i><b>−11.3%</b></div>
-        <div class="cr"><span>S&amp;P500</span><i style="width:24.6%"></i><b>−6.1%</b></div>
+        <div class="cr"><span>코스피</span><i style="width:100%"></i><b>−25.8%</b></div>
+        <div class="cr me"><span>베러 7.2</span><i style="width:45.9%"></i><b>−11.8%</b></div>
+        <div class="cr"><span>나스닥</span><i style="width:58.1%"></i><b>−15.0%</b></div>
+        <div class="cr"><span>S&amp;P500</span><i style="width:41.9%"></i><b>−10.8%</b></div>
       </div>
-      <span class="fn">10/6(Ver.7.2 설계일) → 11/30 종가 · 베러 7.2는 펀드이티에프 누적 수익률(분배금 포함)</span>
+      <span class="fn">10/6(Ver.7.2 설계일) → 12/17 종가(코스피 5,153.66) · 나스닥종합·S&amp;P500은 10/6 → 12/16(미국 현지) 종가 · 베러 7.2는 펀드이티에프 누적 수익률(분배금 포함)</span>
     </div>
   </section>
 
   <!-- 03 입금 -->
   <section class="pg dk">
     <div class="in">
-      <span class="eb">11월, 계좌 4개로 들어온 돈</span>
+      <span class="eb">12월, 계좌 4개로 들어온 돈</span>
       <div class="amt" id="tot">0,000,000<small>원</small></div>
       <span class="pill" id="dlt" style="display:none"></span>
-      <h2><span class="dim">11월에도</span><br><span id="h3">월배당이 들어왔습니다.</span></h2>
+      <h2><span class="dim">12월에도</span><br><span id="h3">월배당이 들어왔습니다.</span></h2>
       <span class="pill" id="minechip" style="display:none;background:transparent;border:1px solid rgba(220,192,156,.55);color:var(--sd)"></span>
     </div>
   </section>
@@ -517,31 +530,53 @@ html,body{background:#0E0E0E}
   <section class="pg dk">
     <div class="in">
       <span class="eb">2024년 1월부터 · 최근 넉 달 입금액</span>
-      <h2><span class="dim">35개월 연속,</span><br>제2의 월급이<br>들어오고 있습니다.</h2>
+      <h2><span class="dim">36개월 연속,</span><br>제2의 월급이<br>들어오고 있습니다.</h2>
       <div class="card" style="padding:40px 16px 16px;display:flex;flex-direction:column;gap:12px">
         <div class="bars" id="bars">
-          <div class="bar" style="height:98.1%"><i style="background:#5E5952;animation-delay:.1s"></i><span style="color:#B9B2A8;animation-delay:.5s">358만</span></div>
-          <div class="bar" style="height:99.6%"><i style="background:#7A736A;animation-delay:.35s"></i><span style="color:#B9B2A8;animation-delay:.75s">363만</span></div>
-          <div class="bar" style="height:100%"><i style="background:#9A9084;animation-delay:.6s"></i><span style="color:#B9B2A8;animation-delay:1s">364만</span></div>
+          <div class="bar" style="height:99.6%"><i style="background:#5E5952;animation-delay:.1s"></i><span style="color:#B9B2A8;animation-delay:.5s">363만</span></div>
+          <div class="bar" style="height:100%"><i style="background:#7A736A;animation-delay:.35s"></i><span style="color:#B9B2A8;animation-delay:.75s">364만</span></div>
+          <div class="bar" style="height:90.3%"><i style="background:#9A9084;animation-delay:.6s"></i><span style="color:#B9B2A8;animation-delay:1s">328만</span></div>
           <div class="bar q" id="b11" style="height:89.9%"><i class="bl" style="background:#DCC09C"></i><span class="bl" style="color:#DCC09C">?</span></div>
         </div>
         <div class="mo">
-          <div><b style="color:var(--mt)">8월</b><span>−0.3%</span></div>
           <div><b style="color:var(--mt)">9월</b><span>−0.3%</span></div>
-          <div><b style="color:var(--mt)">10월</b><span>−4.8%</span></div>
-          <div><b style="color:var(--sd)">11월</b><span>−6.6%</span></div>
+          <div><b style="color:var(--mt)">10월</b><span>−5.1%</span></div>
+          <div><b style="color:var(--mt)">11월</b><span>−6.9%</span></div>
+          <div><b style="color:var(--sd)">12월</b><span>−1.5%</span></div>
         </div>
       </div>
       <span class="fn">막대 = 계좌 4개 실수령액 · 아래 숫자 = 그 달 포트폴리오 수익률</span>
     </div>
   </section>
 
-  <!-- 05 계좌 · 절세 -->
+  <!-- 04-2 가격 vs 현금흐름 -->
   <section class="pg dk">
     <div class="in">
-      <span class="eb">11월 입금 · 계좌별</span>
-      <h2>11월 배당의 <span id="tfp" style="color:var(--sd)">00%</span>는<br><span class="dim">세금 떼지 않고 그대로.</span></h2>
-      <div class="card" style="padding:20px 18px;display:flex;flex-direction:column;gap:16px">
+      <span class="eb">10/6 출발 이후 · 가격 vs 현금흐름</span>
+      <h2>계좌 가격은 −11.8%.<br><span class="dim">그래도 월급은<br>두 번 들어왔습니다.</span></h2>
+      <div style="display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:10px">
+        <div class="card" style="padding:18px 16px;display:flex;flex-direction:column;gap:14px">
+          <span style="font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--mt)">가격</span>
+          <div><small style="display:block;font-size:12.5px;color:var(--mt)">베러 7.2</small><b style="display:block;font-size:clamp(19px,5.6vw,24px);font-weight:800;color:var(--sb);font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap">−11.8%</b></div>
+          <div><small style="display:block;font-size:12.5px;color:var(--mt)">코스피</small><b style="display:block;font-size:clamp(15px,4.4vw,18px);font-weight:700;color:var(--mt);font-variant-numeric:tabular-nums;white-space:nowrap">−25.8%</b></div>
+        </div>
+        <div class="card" style="padding:18px 16px;display:flex;flex-direction:column;gap:14px;border:1px solid rgba(220,192,156,.45)">
+          <span style="font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--sd)">현금흐름</span>
+          <div><small style="display:block;font-size:12.5px;color:var(--sb)">계좌 4개 실수령 · 2개월</small><b style="display:block;font-size:clamp(22px,7.2vw,30px);font-weight:800;color:var(--sd);font-variant-numeric:tabular-nums;letter-spacing:-.04em;white-space:nowrap"><span class="nv" data-to="6727269" data-dec="0" data-pre="" data-suf="" data-ms="1400" data-wait="500">6,727,269</span><small style="font-size:15px;font-weight:700">원</small></b></div>
+          <div style="font-size:13px;line-height:1.6;color:var(--sb);font-variant-numeric:tabular-nums">11월 3,275,848원<br>12월 3,451,421원</div>
+        </div>
+      </div>
+      <p style="margin:0;font-size:17px;font-weight:700;line-height:1.45;color:var(--pl)">이 돈의 <span style="color:var(--sd)">85%</span>는<br>세금도 떼지 않았습니다.</p>
+      <span class="fn">가격 = 10/6 → 12/17 누적 수익률(베러 7.2는 펀드이티에프, 분배금 포함) · 현금흐름 = 10/6 이후 입금된 11·12월 월배당(10월 입금분은 7.2 이전 보유분이라 제외)</span>
+    </div>
+  </section>
+
+  <!-- 05 계좌 · 절세 -->
+  <section class="pg dk t5">
+    <div class="in">
+      <span class="eb t5d">12월 입금 · 계좌별</span>
+      <h2 class="t5d">12월 배당의 <span id="tfp" style="color:var(--sd)">00%</span>는<br><span class="dim">세금 떼지 않고 그대로.</span></h2>
+      <div class="card t5d" style="padding:20px 18px;display:flex;flex-direction:column;gap:16px">
         <div style="display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px" id="segbar"><div class="sg" style="width:50%;background:#DCC09C;animation-delay:.3s"></div><div class="sg" style="width:24%;background:#C2A985;animation-delay:.6s"></div><div class="sg" style="width:11%;background:#A8916F;animation-delay:.9s"></div><div class="sg" style="flex:1;background:#4A4640;animation-delay:1.2s"></div></div>
         <div style="display:flex;flex-direction:column;gap:14px">
           <div class="acc" style="animation-delay:.3s"><span><i style="background:#DCC09C"></i>연금저축<em class="tx">원천징수 0</em></span><b id="a0">0원</b></div>
@@ -550,7 +585,7 @@ html,body{background:#0E0E0E}
           <div class="acc" style="animation-delay:1.2s"><span><i style="background:#4A4640"></i>일반계좌<em class="tx g">15.4% 공제 후</em></span><b id="a2">0원</b></div>
         </div>
       </div>
-      <div class="save"><span>일반계좌였다면 원천징수됐을 세금</span><b id="tax">0<small>원</small></b></div>
+      <div class="save"><span>일반계좌였다면 이번 달 떼였을 세금</span><b id="tax">0<small>원</small></b><em>계좌만 달랐을 뿐인데.</em></div>
       <span class="fn" id="p5">배당소득세 15.4% 기준 · 연금·퇴직연금은 과세이연(연금 수령 시 연금소득세) · ISA는 만기 시 비과세 한도 적용</span>
     </div>
   </section>
@@ -559,62 +594,62 @@ html,body{background:#0E0E0E}
   <section class="pg dk t6">
     <div class="in" style="gap:0">
       <span class="eb">베러 7.2 · 한 달 분배율 기준</span>
-      <h2 class="t6h">11월<br><span>분배금 TOP.3</span></h2>
+      <h2 class="t6h">12월<br><span>분배금 TOP.3</span></h2>
       <div class="t6w">
         <div class="t6rk"><b>1위</b><span>Income Core · 커버드콜</span></div>
-        <div class="t6n">美500커버드콜<small>ACE 480030 · 11/12 분배락</small></div>
-        <div class="t6v"><div class="t6big"><span id="t6num">1.99</span><em>%</em></div><div class="t6sub">한 달 분배율<b>주당 180원</b></div></div>
+        <div class="t6n">200위클리커버드콜<small>KODEX 498400 · 12/17 지급</small></div>
+        <div class="t6v"><div class="t6big"><span id="t6num">2.06</span><em>%</em></div><div class="t6sub">한 달 분배율<b>주당 312원</b></div></div>
       </div>
       <div class="t6ls">
-        <div class="t6r r2"><i>2</i><span>200위클리커버드콜<small>KODEX 498400 · 주당 266원</small></span><b>1.70%</b></div>
-        <div class="t6r r3"><i>3</i><span>나스닥100커버드콜<small>KODEX 494300 · 주당 146원</small></span><b>1.69%</b></div>
+        <div class="t6r r2"><i>2</i><span>美500커버드콜<small>ACE 480030 · 주당 166원</small></span><b>2.05%</b></div>
+        <div class="t6r r3"><i>3</i><span>나스닥100커버드콜<small>KODEX 494300 · 주당 140원</small></span><b>1.90%</b></div>
       </div>
-      <span class="fn" style="margin-top:14px">11월 입금분(10월 월말 + 11월 중간 분배) · 주당 분배금 ÷ 분배락 전일 종가 · 세전</span>
+      <span class="fn" style="margin-top:14px">12월 입금분(11월 월말 + 12월 중간 분배) · 주당 분배금 ÷ 분배락 전일 종가 · 세전 · 운용사 분배금 공지 기준(ACE는 예상 분배금)</span>
     </div>
   </section>
 
-  <!-- 07-1 베러가 본 11월 -->
+  <!-- 07-1 베러가 본 12월 -->
   <section class="pg dk s7">
     <div class="in s7in">
       <div class="s7bg"><img class="s7p" data-cv alt="" style="width:118%;left:-15%;top:-2%"></div>
-      <div class="s7top"><div class="s7bars"><i class="cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="s7who"><b>MAKESBETTER</b><span>베러가 본 11월 · 1/5</span></div></div>
-      <div class="s7b"><div class="s7r"></div><div class="s7d"><span style="--k:0">1</span><span style="--k:1">1</span><span style="--k:2">.</span><span style="--k:3">0</span><span style="--k:4">5</span><small>목</small></div><h2 class="s7h">미국에서 먼저<br><span>흔들렸어요.</span></h2><div class="s7kv"><div class="s7k hero"><span>S&amp;P500</span><b><span class="nv" data-to="4.4" data-dec="1" data-pre="−" data-suf="%">−4.4%</span></b></div><div class="s7k"><span>공포지수 VIX</span><b><span class="nv" data-to="28.18" data-dec="2" data-pre="" data-suf="">28.18</span><small>전날 16.61</small></b></div></div></div>
+      <div class="s7top"><div class="s7bars"><i class="cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="s7who"><b>MAKESBETTER</b><span>베러가 본 12월 · 1/5</span></div></div>
+      <div class="s7b"><div class="s7r"></div><div class="s7d"><span style="--k:0">1</span><span style="--k:1">2</span><span style="--k:2">.</span><span style="--k:3">0</span><span style="--k:4">4</span><small>금</small></div><h2 class="s7h">매도 사이드카,<br><span>양대 시장 급락.</span></h2><div class="s7kv"><div class="s7k hero"><span>코스피</span><b><span class="nv" data-to="5.0" data-dec="1" data-pre="−" data-suf="%">−5.0%</span></b></div><div class="s7k"><span>이슈</span><b style="font-size:17px">오픈AI 수익화 우려</b></div></div></div>
     </div>
   </section>
 
-  <!-- 07-2 베러가 본 11월 -->
+  <!-- 07-2 베러가 본 12월 -->
   <section class="pg dk s7">
     <div class="in s7in">
       <div class="s7bg"><img class="s7p" data-cv alt="" style="width:135%;left:-28%;top:-4%"></div>
-      <div class="s7top"><div class="s7bars"><i class="done"></i><i class="cur"></i><i class=""></i><i class=""></i><i class=""></i></div><div class="s7who"><b>MAKESBETTER</b><span>베러가 본 11월 · 2/5</span></div></div>
-      <div class="s7b"><div class="s7r"></div><div class="s7d"><span style="--k:0">1</span><span style="--k:1">1</span><span style="--k:2">.</span><span style="--k:3">0</span><span style="--k:4">6</span><small>금</small></div><h2 class="s7h">이번엔 코스피.<br><span>이틀 새 −11%.</span></h2><div class="s7kv"><div class="s7k hero"><span>코스피 11/6</span><b><span class="nv" data-to="6.0" data-dec="1" data-pre="−" data-suf="%">−6.0%</span></b></div><div class="s7k"><span>코스피 11/5</span><b><span class="nv" data-to="5.3" data-dec="1" data-pre="−" data-suf="%">−5.3%</span></b></div></div></div>
+      <div class="s7top"><div class="s7bars"><i class="done"></i><i class="cur"></i><i class=""></i><i class=""></i><i class=""></i></div><div class="s7who"><b>MAKESBETTER</b><span>베러가 본 12월 · 2/5</span></div></div>
+      <div class="s7b"><div class="s7r"></div><div class="s7d"><span style="--k:0">1</span><span style="--k:1">2</span><span style="--k:2">.</span><span style="--k:3">0</span><span style="--k:4">8</span><small>화</small></div><h2 class="s7h">급락 다음 날,<br><span>코스피 반등.</span></h2><div class="s7kv"><div class="s7k hero"><span>코스피 종가</span><b><span class="nv" data-to="5328" data-dec="0" data-pre="" data-suf="">5,328</span></b></div><div class="s7k"><span>하루 등락</span><b><span class="nv" data-to="2.00" data-dec="2" data-pre="+" data-suf="%">+2.00%</span></b></div></div></div>
     </div>
   </section>
 
-  <!-- 07-3 베러가 본 11월 -->
+  <!-- 07-3 베러가 본 12월 -->
   <section class="pg dk s7">
     <div class="in s7in">
       <div class="s7bg"><img class="s7p" data-cv alt="" style="width:150%;left:-40%;top:-6%"></div>
-      <div class="s7top"><div class="s7bars"><i class="done"></i><i class="done"></i><i class="cur"></i><i class=""></i><i class=""></i></div><div class="s7who"><b>MAKESBETTER</b><span>베러가 본 11월 · 3/5</span></div></div>
-      <div class="s7b"><div class="s7r"></div><div class="s7d"><span style="--k:0">1</span><span style="--k:1">1</span><span style="--k:2">.</span><span style="--k:3">2</span><span style="--k:4">0</span><small>금</small></div><h2 class="s7h">공포지수,<br><span>11월 최고치.</span></h2><div class="s7kv"><div class="s7k hero"><span>VIX</span><b><span class="nv" data-to="35.89" data-dec="2" data-pre="" data-suf="">35.89</span></b></div><div class="s7k"><span>나스닥</span><b><span class="nv" data-to="5.3" data-dec="1" data-pre="−" data-suf="%">−5.3%</span></b></div></div></div>
+      <div class="s7top"><div class="s7bars"><i class="done"></i><i class="done"></i><i class="cur"></i><i class=""></i><i class=""></i></div><div class="s7who"><b>MAKESBETTER</b><span>베러가 본 12월 · 3/5</span></div></div>
+      <div class="s7b"><div class="s7r"></div><div class="s7d"><span style="--k:0">1</span><span style="--k:1">2</span><span style="--k:2">.</span><span style="--k:3">0</span><span style="--k:4">9</span><small>수</small></div><h2 class="s7h">FOMC 경계감에<br><span>다시 숨 고르기.</span></h2><div class="s7kv"><div class="s7k hero"><span>코스피 종가</span><b><span class="nv" data-to="5260.88" data-dec="2" data-pre="" data-suf="">5,260.88</span></b></div><div class="s7k"><span>하루 등락</span><b><span class="nv" data-to="1.27" data-dec="2" data-pre="−" data-suf="%">−1.27%</span></b></div></div></div>
     </div>
   </section>
 
-  <!-- 07-4 베러가 본 11월 -->
+  <!-- 07-4 베러가 본 12월 -->
   <section class="pg dk s7">
     <div class="in s7in">
       <div class="s7bg"><img class="s7p" data-cv alt="" style="width:170%;left:-54%;top:-9%"></div>
-      <div class="s7top"><div class="s7bars"><i class="done"></i><i class="done"></i><i class="done"></i><i class="cur"></i><i class=""></i></div><div class="s7who"><b>MAKESBETTER</b><span>베러가 본 11월 · 4/5</span></div></div>
-      <div class="s7b"><div class="s7r"></div><div class="s7d"><span style="--k:0">1</span><span style="--k:1">1</span><span style="--k:2">.</span><span style="--k:3">2</span><span style="--k:4">5</span><small>수</small></div><h2 class="s7h">코스피,<br><span>11월 바닥.</span></h2><div class="s7kv"><div class="s7k hero"><span>코스피 종가</span><b><span class="nv" data-to="4697.51" data-dec="2" data-pre="" data-suf="">4,697.51</span></b></div><div class="s7k"><span>하루 등락</span><b><span class="nv" data-to="6.2" data-dec="1" data-pre="−" data-suf="%">−6.2%</span></b></div></div></div>
+      <div class="s7top"><div class="s7bars"><i class="done"></i><i class="done"></i><i class="done"></i><i class="cur"></i><i class=""></i></div><div class="s7who"><b>MAKESBETTER</b><span>베러가 본 12월 · 4/5</span></div></div>
+      <div class="s7b"><div class="s7r"></div><div class="s7d"><span style="--k:0">1</span><span style="--k:1">2</span><span style="--k:2">.</span><span style="--k:3">1</span><span style="--k:4">1</span><small>금 · 검은 금요일</small></div><h2 class="s7h">검은 금요일,<br><span>12월 최저치.</span></h2><div class="s7kv"><div class="s7k hero"><span>코스피 종가</span><b><span class="nv" data-to="5064" data-dec="0" data-pre="" data-suf="">5,064</span></b></div><div class="s7k"><span>하루 등락</span><b><span class="nv" data-to="5.36" data-dec="2" data-pre="−" data-suf="%">−5.36%</span></b></div></div></div>
     </div>
   </section>
 
-  <!-- 07-5 베러가 본 11월 -->
+  <!-- 07-5 베러가 본 12월 -->
   <section class="pg dk s7">
     <div class="in s7in">
       <div class="s7bg"><img class="s7p" data-cv alt="" style="width:190%;left:-72%;top:-12%"></div>
-      <div class="s7top"><div class="s7bars"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="cur"></i></div><div class="s7who"><b>MAKESBETTER</b><span>베러가 본 11월 · 5/5</span></div></div>
-      <div class="s7b"><div class="s7r"></div><div class="s7d"><span style="--k:0">1</span><span style="--k:1">1</span><span style="--k:2">.</span><span style="--k:3">2</span><span style="--k:4">7</span><small>금 · 장마감</small></div><h2 class="s7h">베러는<br><span>이렇게 움직였어요.</span></h2><div class="s7kv"><div class="s7i">머니마켓<em>확대 추천</em></div><div class="s7i">美30년국채CC<em>확대 추천</em></div><div class="s7i">200위클리CC<em>확대 추천</em></div><div class="s7i">국제금CC<em>확대 추천</em></div></div><div class="s7n">지표 24개 · 11/27 장마감 자동 신호</div><button type="button" class="s7c" id="s7go" data-nodrag>내 계좌도 점검받기 →</button></div>
+      <div class="s7top"><div class="s7bars"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="cur"></i></div><div class="s7who"><b>MAKESBETTER</b><span>베러가 본 12월 · 5/5</span></div></div>
+      <div class="s7b"><div class="s7r"></div><div class="s7d"><span style="--k:0">1</span><span style="--k:1">2</span><span style="--k:2">.</span><span style="--k:3">1</span><span style="--k:4">6</span><small>수 · 장마감</small></div><h2 class="s7h">베러는<br><span>이렇게 움직였어요.</span></h2><div class="s7kv"><div class="s7i">머니마켓<em>확대 추천</em></div><div class="s7i">200위클리CC<em>확대 추천</em></div><div class="s7i">美30년국채CC<em>기본 추천</em></div><div class="s7i">국제금CC<em>기본 추천</em></div></div><div class="s7n">12/16 장마감 자동 신호 · <b style="color:var(--sd);font-weight:700">지난 2회 모두 기본 비중보다 우위</b></div><button type="button" class="s7c" id="s7go" data-nodrag>내 계좌도 점검받기 →</button></div>
     </div>
   </section>
 
@@ -634,7 +669,7 @@ html,body{background:#0E0E0E}
         <div class="bds"><div><small>실제 계좌</small><b>연금저축</b></div><div><small>매수 횟수</small><b>7회</b></div><div><small>총 매수</small><b>542.7만원</b></div></div>
       </div>
       <div class="bdend">이 프로젝트는 나스닥100이<br><em>전고점 31,224.47</em>을 되찾을 때까지 계속됩니다.<small>지금 27,523.77 · 전고점까지 +13.4% · 매달 분배금으로 이어서 삽니다</small></div>
-      <span class="fn">나스닥100 종가(야후파이낸스 ^NDX, 12/1) · 점 = 매수 판단에 쓴 직전 미국장 종가 · 나스닥100 ETF 3종목(486290·441680·494300) 체결 합계, 한국투자증권 앱</span>
+      <span class="fn">나스닥100 종가(야후파이낸스 ^NDX, 12/1) · 점 = 매수 판단에 쓴 직전 미국장 종가 · 나스닥100 ETF 3종목(486290·441680·494300) 체결 합계, 한국투자증권 앱 · ※ 11월 데이터 그대로임 — 12월 매수 내역 갱신 필요</span>
     </div>
   </section>
 
@@ -703,7 +738,7 @@ html,body{background:#0E0E0E}
 
 <script>
 (function(){
-  var LABELS=['옆으로 넘겨 보세요','11월 수익률','11월 입금','35개월 연속','계좌별','분배금 TOP.3','베러가 본 11월','베러가 본 11월','베러가 본 11월','베러가 본 11월','베러가 본 11월','나스닥 바이더딥','점검 받고 싶으세요?','점검 리포트 구성','무료 점검 신청'];
+  var LABELS=['옆으로 넘겨 보세요','12월 수익률','12월 입금','36개월 연속','가격 vs 현금흐름','계좌별','분배금 TOP.3','베러가 본 12월','베러가 본 12월','베러가 본 12월','베러가 본 12월','베러가 본 12월','나스닥 바이더딥','점검 받고 싶으세요?','점검 리포트 구성','무료 점검 신청'];
   var DARK=-1;
   var stage=document.getElementById('stage'), pages=[].slice.call(stage.querySelectorAll('.pg')), N=pages.length, cur=0, touched=false, drag=null, justDragged=false;
   var segs=document.getElementById('segs');
@@ -755,32 +790,32 @@ html,body{background:#0E0E0E}
     pages[n].scrollTop=0;
     cur=n;layout(0,0,true);ui();
     if(cur===DARK)startTabs();else stopTabs();
-    if(cur===N-3)fanOpen();if(window.__cnt)window.__cnt(pages[cur]);if(cur===5&&window.__t6)window.__t6();
+    if(cur===N-3)fanOpen();if(window.__cnt)window.__cnt(pages[cur]);if(cur===6&&window.__t6)window.__t6();
   }
 
-  /* ── 11월 입금액: 계좌 캡처를 받으면 여기 숫자만 채운다 (null = 미입력) ── */
-  var D={total:3275848,prev:3643944,acc:[1641209,780637,494496,359506]};
+  /* ── 12월 입금액: 계좌 캡처를 받으면 여기 숫자만 채운다 (null = 미입력) · 잠정치 초안 ── */
+  var D={total:3451421,prev:3275848,acc:[1727878,825383,512456,385704]};
   var won=function(n){return n.toLocaleString('ko-KR');}, $=function(i){return document.getElementById(i);};
   (function(){
     var names=['연금저축','중개형 ISA','일반계좌','퇴직연금'];
     if(D.total==null){
-      $('tot').classList.add('pend');$('dlt').className='pbadge';$('dlt').textContent='11월 입금액 확인 후 반영';
+      $('tot').classList.add('pend');$('dlt').className='pbadge';$('dlt').textContent='12월 입금액 확인 후 반영';
       [0,1,2,3].forEach(function(i){$('a'+i).classList.add('pend');});
       return;
     }
     $('tot').innerHTML='<span class="nv" data-to="'+D.total+'" data-dec="0" data-pre="" data-suf="" data-ms="1600" data-wait="350">'+won(D.total)+'</span><small>원</small>';
     var d=D.total-D.prev;
     if(d>=0){$('dlt').style.display='';$('dlt').textContent='▲ 10월보다 '+won(d)+'원 더';}
-    var b=$('b11');b.classList.remove('q');b.style.height=(D.total/3643944*100).toFixed(1)+'%';b.querySelector('span').textContent=Math.round(D.total/10000)+'만';
+    var b=$('b11');b.classList.remove('q');b.style.height=(D.total/3640000*100).toFixed(1)+'%';b.querySelector('span').textContent=Math.round(D.total/10000)+'만';
     var segs=$('segbar').children;
     D.acc.forEach(function(v,i){$('a'+i).textContent=won(v)+'원';});
     [0,1,3].forEach(function(i,k){segs[k].style.width=(D.acc[i]/D.total*100).toFixed(1)+'%';});
     var tf=D.acc[0]+D.acc[1]+D.acc[3];
     $('tfp').textContent=Math.round(tf/D.total*100)+'%';
-    $('tax').innerHTML=won(Math.round(tf*0.154))+'<small>원</small>';
+    $('tax').innerHTML='<span class="nv" data-to="'+Math.round(tf*0.154)+'" data-dec="0" data-pre="" data-suf="" data-ms="1300" data-wait="2300">'+won(Math.round(tf*0.154))+'</span><small>원</small>';
   })();
 
-  window.__t6=function(){var el=$('t6num');el.textContent='0.00';setTimeout(function(){var t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=(1.99*e).toFixed(2);if(p<1)requestAnimationFrame(st);})(t0);},1950);};
+  window.__t6=function(){var el=$('t6num');el.textContent='0.00';setTimeout(function(){var t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=(2.06*e).toFixed(2);if(p<1)requestAnimationFrame(st);})(t0);},1950);};
   /* 큰 숫자의 마이너스 기호를 작게 */
   [].forEach.call(document.querySelectorAll('.big .wipe,.amt'),function(el){
     if(el.querySelector('.mn'))return;
@@ -886,7 +921,7 @@ html,body{background:#0E0E0E}
   var tt;
   [].forEach.call(document.querySelectorAll('.cp'),function(a){
     a.addEventListener('click',function(){
-      try{navigator.clipboard.writeText('11월 배당 점검 요청 · Ver.7.2 기준 리밸런싱 확인 부탁드립니다.');}catch(e){}
+      try{navigator.clipboard.writeText('12월 배당 점검 요청 · Ver.7.2 기준 리밸런싱 확인 부탁드립니다.');}catch(e){}
       var el=document.getElementById('toast');el.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('on');},1800);
     });
   });
