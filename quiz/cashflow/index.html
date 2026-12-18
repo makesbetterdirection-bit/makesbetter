@@ -30,6 +30,9 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Pretendard Variable
 .lead{font-size:16px;color:var(--sub);margin-top:18px;line-height:1.6}
 .meta{display:flex;gap:18px;margin-top:28px;font-size:13px;color:var(--sub)}
 .meta b{font-weight:500;color:var(--ink)}
+.nm{margin-top:30px;width:100%;height:50px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:400 18px inherit;font-family:inherit;outline:none;border-radius:0}
+.nm:focus{border-bottom-color:var(--ink)}
+.nm::placeholder{color:var(--sub)}
 .btn{margin-top:auto;height:56px;border-radius:28px;border:0;background:var(--ink);color:var(--bg);font:400 16px 'Pretendard Variable',Pretendard;letter-spacing:-.01em;cursor:pointer;transition:opacity .2s}
 .btn:disabled{opacity:.18}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:10px}
@@ -63,6 +66,7 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Pretendard Variable
 .review b{font-weight:500;color:var(--ink)}
 .foot{font-size:11px;color:#9A9FA6;margin-top:22px;line-height:1.6}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -90,15 +94,19 @@ const QUIZ={
   ]
 };
 const N=QUIZ.q.length,app=document.getElementById('app'),bar=document.getElementById('bar'),cnt=document.getElementById('cnt');
-let i=0,score=0,wrong=[];
+let i=0,score=0,wrong=[],who='',picks=[];
 const L='ABCD';
 function view(h){app.classList.remove('view');void app.offsetWidth;app.classList.add('view');app.innerHTML=h;window.scrollTo(0,0)}
 function intro(){
   bar.style.width='0';cnt.textContent='MISSION 01';
   view(`<div class="kick">${QUIZ.kick}</div><div class="ttl">${QUIZ.title}</div><div class="lead">${QUIZ.lead}</div>
   <div class="meta"><span><b>${N}</b> 문항</span><span>약 <b>3</b>분</span><span>문항별 해설 · 쪽수 힌트</span></div>
-  <button class="btn" onclick="i=0;score=0;wrong=[];ask()">시작하기</button>`)
+  <input class="nm" id="nm" placeholder="이름을 입력해 주십시오" maxlength="20" autocomplete="name">
+  <button class="btn" id="go" disabled>시작하기</button>`);bindIntro()
 }
+function bindIntro(){const nm=document.getElementById('nm'),go=document.getElementById('go');try{nm.value=localStorage.getItem('mbq-name')||''}catch(e){}
+  const chk=()=>go.disabled=nm.value.trim().length<2;nm.oninput=chk;chk();
+  go.onclick=()=>{who=nm.value.trim();try{localStorage.setItem('mbq-name',who)}catch(e){};i=0;score=0;wrong=[];picks=[];ask()}}
 function ask(){
   const x=QUIZ.q[i];cnt.textContent=String(i+1).padStart(2,'0')+' / '+N;bar.style.width=(i/N*100)+'%';
   view(`<div class="qn">QUESTION ${String(i+1).padStart(2,'0')}</div><div class="q">${x.q}</div><div class="hint">힌트 · ${x.h}</div>
@@ -107,7 +115,7 @@ function ask(){
   let done=false;
   app.querySelectorAll('.o').forEach(b=>b.onclick=()=>{
     if(done)return;done=true;const k=+b.dataset.k,ok=k===x.a;
-    if(ok)score++;else wrong.push(i);
+    if(ok)score++;else wrong.push(i);picks[i]=k;
     app.querySelectorAll('.o').forEach((e,j)=>{e.classList.add(j===x.a?'right':(j===k?'wrong':'dim'))});
     document.getElementById('ex').innerHTML=`<div class="exp"><em>${ok?'정답입니다':'정답 '+L[x.a]}</em>${x.e}</div>`;
     bar.style.width=((i+1)/N*100)+'%';
@@ -115,13 +123,21 @@ function ask(){
     nx.onclick=()=>{i++;i<N?ask():result()};
   });
 }
+function he(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function send(st){
+  const LB='미션 01 · 현금흐름은 산소다',body='<div style="font-family:system-ui,-apple-system,Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif;font-size:15px;line-height:1.8;color:#111">'+
+   ['이름: '+he(who),'퀴즈: '+LB,'점수: '+score+' / '+N,'완료: '+st.replace(' 완료','')].join('<br>')+'<br><br>'+QUIZ.q.map((x,k)=>(picks[k]===x.a?'○':'✕')+' Q'+(k+1)+' · '+he(x.q.replace(/<br>/g,' ').replace(/&amp;/g,'&'))+(picks[k]===x.a?'':' → 고른 답: '+he(x.o[picks[k]])+' / 정답: '+he(x.o[x.a]))).join('<br>')+'</div>';
+  try{fetch('/api/quiz',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({'form-name':'mission-cashflow',name:who,score:score+'/'+N,done:st,picks:picks.join(',')})}).catch(()=>{})}catch(e){}
+  try{emailjs.init({publicKey:'37rMXVT1INDvECR8k'});emailjs.send('service_lehvmhu','template_o2bn4wc',{to_email:'makesbetter.direction@gmail.com',name:who,subject:'[미션 퀴즈] '+LB+' · '+who+' · '+score+'/'+N,body:body}).catch(()=>{})}catch(e){}
+}
 function result(){
   cnt.textContent='COMPLETE';bar.style.width='100%';
   const d=new Date(),p=n=>String(n).padStart(2,'0');
   const st=`${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())} 완료`;
+  send(st);
   const msg=score===N?'만점입니다':score>=7?'핵심을 정확히 이해하셨습니다':'표시된 쪽을 다시 읽어 보시길 권합니다';
   view(`<div class="score">${score}<small>/ ${N}</small></div><div class="rt">${msg}</div>
-  <div class="rs">미션 01 퀴즈를 완료했습니다.</div>
+  <div class="rs">${he(who)} · 미션 01 퀴즈를 완료했습니다.</div>
   <div class="card"><b>이 화면을 캡처해</b> 담당 디렉터 카카오톡으로 보내 주십시오.<br>${QUIZ.next}<div class="stamp">${st}</div></div>
   ${wrong.length?`<div class="review"><div style="border:0;padding:0 0 4px;letter-spacing:.2em;font-size:11px">다시 볼 문제</div>${wrong.map(k=>`<div><b>Q${k+1}</b> · ${QUIZ.q[k].o[QUIZ.q[k].a]} · ${QUIZ.q[k].h}</div>`).join('')}</div>`:''}
   <div class="spacer"></div><button class="btn ghost" onclick="intro()">다시 풀기</button>
