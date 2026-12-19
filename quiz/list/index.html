@@ -49,7 +49,7 @@ let entries=[],cur=[];
 try{$('key').value=sessionStorage.getItem('mbq-key')||''}catch(e){}
 const fmt=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const qs=d=>Object.keys(d).filter(k=>/^q\d+$/.test(k)).sort((a,b)=>a.slice(1)-b.slice(1)).map(k=>String(d[k]).charAt(0)).join(' ');
-function scoreOf(d){const s=String(d.score||'');return s?s:'-'}
+function scoreOf(d){const s=String(d.score||'');if(s)return s;const q=Object.keys(d).filter(k=>/^q\d+$/.test(k));if(!q.length)return '-';const ok=q.filter(k=>/\(O\)/.test(String(d[k]))).length;return ok+' / '+q.length}
 function render(){
   const f=$('form').value,seen=new Set();let dup=0,full=0;
   cur=entries.filter(e=>e.form===f).map(e=>{const d=e.data,ph=String(d.phone||''),id=d.pid||ph.replace(/[^0-9]/g,'');const isDup=seen.has(id);seen.add(id);if(isDup)dup++;const sc=scoreOf(d);if(!isDup&&/^(\d+) \/ \1$/.test(sc))full++;return {at:e.at,name:String(d.name||''),phone:ph,score:sc,ans:qs(d),dup:isDup}});
