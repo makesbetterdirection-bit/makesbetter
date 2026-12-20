@@ -4,6 +4,7 @@
 //   proposals/<이름> : { place, why, plan }     한 사람당 한 곳 (다시 올리면 수정)
 //   votes/<이름>     : { to: <제안자 이름> }     한 사람당 한 표
 //   days/<01~12>     : { type, date, program }  담당자 두 달씩
+//   feedback/<대상>_<이름> : { text }  대상 = 01~12(1&6 데이) · trip1 · trip2 (한 사람당 대상별 한 개, 다시 쓰면 수정)
 const MEMBERS = ["오수현", "강소리", "김상윤", "변보라", "홍민아", "이종호", "김다희"];
 const OWNER = { "01": "오수현", "02": "오수현", "03": "강소리", "04": "강소리", "05": "김상윤", "06": "김상윤",
   "07": "변보라", "08": "변보라", "09": "홍민아", "10": "홍민아", "11": "이종호", "12": "이종호" };
@@ -28,6 +29,13 @@ function clean(kind, id, d) {
     const date = /^2027-\d\d-\d\d$/.test(d.date || "") && d.date.slice(5, 7) === id ? d.date : "";
     return { type: TYPES.includes(d.type) ? d.type : "", date, program: txt(d.program, 60), by: OWNER[id] };
   }
+  if (kind === "feedback") {
+    const [target, name] = id.split("_");
+    if (!(OWNER[target] || target === "trip1" || target === "trip2") || !MEMBERS.includes(name)) return null;
+    const text = txt(d.text, 200);
+    if (!text) return null;
+    return { target, name, text };
+  }
   return null;
 }
 
@@ -40,7 +48,7 @@ export async function onRequest({ request, env }) {
     const o = await request.json().catch(() => ({}));
     const kind = String(o.kind || ""), id = String(o.id || "");
     if (o.op === "del") {
-      if (!["proposals", "votes", "days"].includes(kind)) return json({ ok: false }, 400);
+      if (!["proposals", "votes", "days", "feedback"].includes(kind)) return json({ ok: false }, 400);
       await db.prepare("DELETE FROM tour_kv WHERE kind = ? AND id = ?").bind(kind, id).run();
       if (kind === "proposals") await db.prepare("DELETE FROM tour_kv WHERE kind = 'votes' AND json_extract(v, '$.to') = ?").bind(id).run();
       return json({ ok: true });
@@ -54,7 +62,7 @@ export async function onRequest({ request, env }) {
   }
 
   const { results } = await db.prepare("SELECT kind, id, v FROM tour_kv").all();
-  const out = { ok: true, proposals: {}, votes: {}, days: {} };
+  const out = { ok: true, proposals: {}, votes: {}, days: {}, feedback: {} };
   for (const r of results) { try { if (out[r.kind]) out[r.kind][r.id] = JSON.parse(r.v); } catch (e) {} }
   return json(out);
 }
