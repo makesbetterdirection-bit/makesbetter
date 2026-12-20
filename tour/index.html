@@ -31,6 +31,26 @@ textarea{min-height:84px;resize:vertical}
 </style>
 </head>
 <body>
+<style>
+.intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;text-align:center;background:#0B1215 url(hero.webp) center/cover;cursor:pointer;transition:opacity .9s ease,visibility .9s}
+.intro::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(11,18,21,.35),rgba(11,18,21,.88))}
+.intro div{position:relative;padding:24px}
+.intro p{margin:0 0 14px;font-size:13px;color:var(--aqua)}
+.intro h2{font-size:clamp(44px,10vw,96px);font-weight:200}
+.intro h2 b{font-weight:200;color:var(--gold)}
+.intro .btn{margin-top:34px;min-width:180px;justify-content:center;background:rgba(11,18,21,.35);backdrop-filter:blur(6px)}
+.intro .btn[disabled]{opacity:.5}
+.intro small{display:block;margin-top:14px;font-size:12px;color:var(--mute)}
+.intro.out{opacity:0;visibility:hidden}
+</style>
+<div class="intro" id="intro" role="dialog" aria-label="입장">
+  <div>
+    <p class="mono">ONE &amp; SIX · 2027</p>
+    <h2>MAKES <b>TOUR</b></h2>
+    <button class="btn" id="enter" type="button" disabled>♪ 준비 중</button>
+    <small>입장하면 음악이 시작됩니다</small>
+  </div>
+</div>
 
 <style>
 .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;background:#0B1215 url(hero.webp) center/cover no-repeat}
@@ -271,6 +291,14 @@ const kick=async()=>{
 };
 ["click","touchend","keydown"].forEach(t=>addEventListener(t,kick,true));
 document.addEventListener("visibilitychange",()=>{if(document.hidden)bgm.pause();else if(bgmOn)bgm.play().catch(()=>{})});
+// 입장 화면: 준비되면 자동 재생을 먼저 시도(허용되는 환경이면 바로 음악), 막히면 '입장하기' 탭으로 시작
+const leave=()=>{$("intro").classList.add("out");document.body.style.overflow=""};
+document.body.style.overflow="hidden";
+ready.then(()=>{
+  $("enter").disabled=false;$("enter").textContent="♪ 입장하기";
+  if(soundPref&&bgm.src)bgm.play().then(()=>{unlocked=true;setBgm(true);leave()}).catch(()=>{});
+});
+$("intro").addEventListener("click",()=>{if($("enter").disabled)return;ding();leave()});
 
 // ---------- selects
 const opts=MEMBERS.map(m=>`<option>${m}</option>`).join("");
