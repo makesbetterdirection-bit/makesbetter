@@ -203,58 +203,74 @@ async function pull(){
   catch(e){return false}
 }
 
-// ---------- sound: BGM (밝은 마림바 루프, 직접 합성) + 선택 시 띵동
-let ac=null,bus=null,sfx=null,bgmOn=false,timer=null,nextT=0,step=0,noise=null;
+// ---------- sound: BGM(밝은 마림바 루프)·띵동을 브라우저에서 미리 합성해 WAV로 만든 뒤 <audio>로 재생
+// (아이폰 무음 스위치·카톡 인앱 브라우저에서도 소리가 나도록 Web Audio 직접 출력 대신 미디어 재생 사용)
 let soundPref=true;try{soundPref=localStorage.getItem(LS+":snd")!=="off"}catch(e){}
-const hz=n=>440*2**((n-69)/12);
-function audio(){
-  if(ac)return ac;
-  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
-  ac=new AC();const out=ac.createDynamicsCompressor();out.connect(ac.destination);
-  bus=ac.createGain();bus.gain.value=0;bus.connect(out);
-  sfx=ac.createGain();sfx.gain.value=.5;sfx.connect(out);
-  noise=ac.createBuffer(1,ac.sampleRate*.08,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
-  return ac;
-}
-function tone(f,t,dur,vol,dest,type="sine"){
-  const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.05);
-}
-function mallet(n,t,dur,vol){tone(hz(n),t,dur,vol,bus);tone(hz(n)*4,t,dur*.25,vol*.18,bus)}
-function shaker(t,vol){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;f.type="highpass";f.frequency.value=6500;g.gain.value=vol;s.connect(f);f.connect(g);g.connect(bus);s.start(t)}
-// C – G – Am – F, 밝은 트로피컬 템포 112
+const SR=32000,hz=n=>440*2**((n-69)/12);
 const PROG=[[60,64,67,72],[55,59,62,67],[57,60,64,69],[53,57,60,65]];
 const ARP=[0,2,1,3,2,1,3,2];
 const MEL=[[76,null,79,null,77,76,null,74],[74,null,null,71,74,null,76,null],[72,null,76,null,74,72,null,69],[69,null,72,null,null,74,72,null]];
-const SPB=60/112/2; // 8분음표 길이
-function schedule(){
-  while(nextT<ac.currentTime+.25){
-    const bar=Math.floor(step/8)%4,i=step%8,ch=PROG[bar];
-    mallet(ch[ARP[i]]+12,nextT,.45,.09);
-    if(i%4===0)tone(hz(ch[0]-24),nextT,.6,.16,bus,"triangle");
-    if(i%2===1)shaker(nextT,.05);
-    const m=MEL[(Math.floor(step/32)%2?bar:(bar+2)%4)][i];if(m&&step%64>=32)mallet(m,nextT,.6,.06);
-    nextT+=SPB;step++;
-  }
+const SPB=60/112/2,STEPS=64,LOOP=STEPS*SPB;
+function tone(c,dest,f,t,dur,vol,type="sine"){
+  const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.05);
 }
+function wav(ch){ // Float32Array(mono) → WAV Blob
+  const n=ch.length,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,ch[i]))*32767,true);
+  return URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));
+}
+const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+async function synth(sec,draw){
+  const c=new OAC(1,Math.ceil(sec*SR),SR),out=c.createDynamicsCompressor();out.connect(c.destination);
+  draw(c,out);const b=await c.startRendering();return b.getChannelData(0);
+}
+async function makeBgm(){
+  const TAIL=1.2,N=Math.round(LOOP*SR);
+  const d=await synth(LOOP+TAIL,(c,out)=>{
+    const bus=c.createGain();bus.gain.value=.55;bus.connect(out);
+    const nz=c.createBuffer(1,SR*.08,SR),z=nz.getChannelData(0);for(let i=0;i<z.length;i++)z[i]=(Math.random()*2-1)*(1-i/z.length);
+    const mallet=(n,t,dur,vol)=>{tone(c,bus,hz(n),t,dur,vol);tone(c,bus,hz(n)*4,t,dur*.25,vol*.18)};
+    for(let step=0;step<STEPS;step++){
+      const t=step*SPB,bar=Math.floor(step/8)%4,i=step%8,ch=PROG[bar];
+      mallet(ch[ARP[i]]+12,t,.45,.09);
+      if(i%4===0)tone(c,bus,hz(ch[0]-24),t,.6,.16,"triangle");
+      if(i%2===1){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nz;f.type="highpass";f.frequency.value=6500;g.gain.value=.05;s.connect(f);f.connect(g);g.connect(bus);s.start(t)}
+      const m=MEL[(Math.floor(step/32)%2?bar:(bar+2)%4)][i];if(m&&step>=32)mallet(m,t,.6,.06);
+    }
+  });
+  const loop=d.slice(0,N);for(let i=N;i<d.length;i++)loop[i-N]+=d[i]; // 끝 잔향을 앞에 겹쳐 이음매 없는 반복
+  return wav(loop);
+}
+async function makeDing(){
+  return wav(await synth(1.4,(c,out)=>{for(const [n,dt] of [[88,0],[84,.16]]){tone(c,out,hz(n),dt+.01,1.1,.45);tone(c,out,hz(n)*2.76,dt+.01,.35,.08)}}));
+}
+const bgm=new Audio();bgm.loop=true;bgm.preload="auto";bgm.setAttribute("playsinline","");
+let dingUrl=null,bgmOn=false,unlocked=false;const pool=[];
+const ready=OAC?Promise.all([makeBgm(),makeDing()]).then(([b,d])=>{bgm.src=b;dingUrl=d;for(let i=0;i<4;i++){const a=new Audio(d);a.preload="auto";pool.push(a)}}).catch(()=>{}):Promise.resolve();
 function setBgm(on){
-  if(on&&!audio())return;
   bgmOn=on;$("snd").classList.toggle("on",on);$("snd").setAttribute("aria-label",on?"배경음악 끄기":"배경음악 켜기");
-  if(!ac)return;
-  if(on){ac.resume();bus.gain.cancelScheduledValues(ac.currentTime);bus.gain.setTargetAtTime(.55,ac.currentTime,.4);
-    if(!timer){nextT=ac.currentTime+.08;timer=setInterval(schedule,90)}}
-  else{bus.gain.setTargetAtTime(0,ac.currentTime,.15);setTimeout(()=>{if(!bgmOn){clearInterval(timer);timer=null}},600)}
+  if(on){const p=bgm.src?bgm.play():null;p?.catch(()=>{bgmOn=false;$("snd").classList.remove("on")})}else bgm.pause();
 }
+let pi=0;
 function ding(){
-  if(!soundPref||!audio())return;ac.resume();const t=ac.currentTime+.01;
-  for(const [n,dt] of [[88,0],[84,.16]]){tone(hz(n),t+dt,1.1,.32,sfx);tone(hz(n)*2.76,t+dt,.35,.06,sfx)}
+  if(!soundPref||!pool.length)return;
+  const a=pool[pi++%pool.length];try{a.currentTime=0}catch(e){}a.play().catch(()=>{});
 }
-$("snd").addEventListener("click",()=>{soundPref=!bgmOn;try{localStorage.setItem(LS+":snd",soundPref?"on":"off")}catch(e){};setBgm(!bgmOn)});
-// 브라우저는 첫 터치 전에는 소리를 막으므로, 첫 터치에 음악을 시작
-const kick=()=>{removeEventListener("pointerdown",kick,true);removeEventListener("keydown",kick,true);if(soundPref&&!bgmOn)setBgm(true)};
-addEventListener("pointerdown",kick,true);addEventListener("keydown",kick,true);
-document.addEventListener("visibilitychange",()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(bgmOn)ac.resume()});
+$("snd").addEventListener("click",e=>{e.stopPropagation();unlocked=true;soundPref=!bgmOn;try{localStorage.setItem(LS+":snd",soundPref?"on":"off")}catch(_){};setBgm(!bgmOn)});
+// 휴대폰은 '탭(click/touchend)' 안에서만 소리를 허락함 → 첫 탭에 음악 시작
+const kick=async()=>{
+  if(unlocked)return;unlocked=true;
+  ["click","touchend","keydown"].forEach(t=>removeEventListener(t,kick,true));
+  if(!bgm.src)await ready;
+  if(soundPref&&!bgmOn)setBgm(true);
+  pool.forEach(a=>{a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})}); // 효과음도 함께 잠금 해제
+};
+["click","touchend","keydown"].forEach(t=>addEventListener(t,kick,true));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)bgm.pause();else if(bgmOn)bgm.play().catch(()=>{})});
 
 // ---------- selects
 const opts=MEMBERS.map(m=>`<option>${m}</option>`).join("");
