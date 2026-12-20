@@ -223,7 +223,7 @@ async function pull(){
   catch(e){return false}
 }
 
-// ---------- sound: BGM(밝은 마림바 루프)·띵동을 브라우저에서 미리 합성해 WAV로 만든 뒤 <audio>로 재생
+// ---------- sound: BGM(bgm.mp3)·띵동(브라우저에서 합성한 WAV)을 <audio>로 재생
 // (아이폰 무음 스위치·카톡 인앱 브라우저에서도 소리가 나도록 Web Audio 직접 출력 대신 미디어 재생 사용)
 let soundPref=true;try{soundPref=localStorage.getItem(LS+":snd")!=="off"}catch(e){}
 const SR=32000,hz=n=>440*2**((n-69)/12);
@@ -248,29 +248,13 @@ async function synth(sec,draw){
   const c=new OAC(1,Math.ceil(sec*SR),SR),out=c.createDynamicsCompressor();out.connect(c.destination);
   draw(c,out);const b=await c.startRendering();return b.getChannelData(0);
 }
-async function makeBgm(){
-  const TAIL=1.2,N=Math.round(LOOP*SR);
-  const d=await synth(LOOP+TAIL,(c,out)=>{
-    const bus=c.createGain();bus.gain.value=.55;bus.connect(out);
-    const nz=c.createBuffer(1,SR*.08,SR),z=nz.getChannelData(0);for(let i=0;i<z.length;i++)z[i]=(Math.random()*2-1)*(1-i/z.length);
-    const mallet=(n,t,dur,vol)=>{tone(c,bus,hz(n),t,dur,vol);tone(c,bus,hz(n)*4,t,dur*.25,vol*.18)};
-    for(let step=0;step<STEPS;step++){
-      const t=step*SPB,bar=Math.floor(step/8)%4,i=step%8,ch=PROG[bar];
-      mallet(ch[ARP[i]]+12,t,.45,.09);
-      if(i%4===0)tone(c,bus,hz(ch[0]-24),t,.6,.16,"triangle");
-      if(i%2===1){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nz;f.type="highpass";f.frequency.value=6500;g.gain.value=.05;s.connect(f);f.connect(g);g.connect(bus);s.start(t)}
-      const m=MEL[(Math.floor(step/32)%2?bar:(bar+2)%4)][i];if(m&&step>=32)mallet(m,t,.6,.06);
-    }
-  });
-  const loop=d.slice(0,N);for(let i=N;i<d.length;i++)loop[i-N]+=d[i]; // 끝 잔향을 앞에 겹쳐 이음매 없는 반복
-  return wav(loop);
-}
 async function makeDing(){
   return wav(await synth(1.4,(c,out)=>{for(const [n,dt] of [[88,0],[84,.16]]){tone(c,out,hz(n),dt+.01,1.1,.45);tone(c,out,hz(n)*2.76,dt+.01,.35,.08)}}));
 }
-const bgm=new Audio();bgm.loop=true;bgm.preload="auto";bgm.setAttribute("playsinline","");
+const bgm=new Audio();bgm.loop=true;bgm.volume=.8;bgm.preload="auto";bgm.setAttribute("playsinline","");
 let dingUrl=null,bgmOn=false,unlocked=false;const pool=[];
-const ready=OAC?Promise.all([makeBgm(),makeDing()]).then(([b,d])=>{bgm.src=b;dingUrl=d;for(let i=0;i<4;i++){const a=new Audio(d);a.preload="auto";pool.push(a)}}).catch(()=>{}):Promise.resolve();
+bgm.src="bgm.mp3"; // 배경음악: Pixabay "Yellow March" (celline000819) — Pixabay 콘텐츠 라이선스
+const ready=OAC?makeDing().then(d=>{dingUrl=d;for(let i=0;i<4;i++){const a=new Audio(d);a.preload="auto";pool.push(a)}}).catch(()=>{}):Promise.resolve();
 function setBgm(on){
   bgmOn=on;$("snd").classList.toggle("on",on);$("snd").setAttribute("aria-label",on?"배경음악 끄기":"배경음악 켜기");
   if(on){const p=bgm.src?bgm.play():null;p?.catch(()=>{bgmOn=false;$("snd").classList.remove("on")})}else bgm.pause();
