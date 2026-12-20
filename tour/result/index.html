@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>원앤식스 2027 취합 · 메이크스 투어 · 1&amp;6 데이</title>
-<meta name="description" content="메이크스 투어 여행지 투표 현황, 1&amp;6 데이 12개월 일정, 피드백을 한곳에서 봅니다.">
+<meta name="description" content="메이크스 투어 여행지 투표 현황과 1&amp;6 데이 12개월 일정을 한곳에서 봅니다.">
 <meta property="og:title" content="취합 · 메이크스 투어 · 1&amp;6 데이 | 원앤식스 2027">
-<meta property="og:description" content="여행지 투표 현황과 1&amp;6 데이 일정, 피드백을 한곳에서.">
+<meta property="og:description" content="여행지 투표 현황과 1&amp;6 데이 일정을 한곳에서.">
 <meta property="og:image" content="https://calc.makesbetter.co.kr/tour/og.jpg">
 <meta property="og:url" content="https://calc.makesbetter.co.kr/tour/result/">
 <meta name="theme-color" content="#0B1215">
@@ -94,34 +94,7 @@ header p{margin:14px 0 0;color:var(--mute);font-size:15px}
 </div></section>
 
 <style>
-.fb{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px}
-.fb form{display:grid;gap:14px;align-content:start}
-.fb label span{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
-textarea{min-height:110px;resize:vertical}
-.grp{padding:18px 0;border-bottom:1px solid var(--line)}
-.grp:first-child{border-top:1px solid var(--line)}
-.grp h3{font-size:18px;font-weight:400;margin-bottom:10px}
-.grp p{margin:6px 0 0;font-size:15px}
-.grp p b{font-weight:400;color:var(--gold);margin-right:10px}
-@media(max-width:820px){.fb{grid-template-columns:minmax(0,1fr);gap:28px}.stats{grid-template-columns:minmax(0,1fr)}.stats div+div{border-left:0;padding-left:0}}
-</style>
-<section id="feedback"><div class="wrap">
-  <span class="lbl mono">03 · FEEDBACK</span>
-  <h2 style="font-size:clamp(30px,4.5vw,44px);margin-bottom:10px">다녀와서, 한 줄</h2>
-  <p class="mute" style="margin:0 0 28px">1&amp;6 데이와 여행이 끝나면 좋았던 점, 다음엔 이렇게 하자는 점을 남겨 주세요. 같은 대상에 다시 쓰면 수정됩니다.</p>
-  <div class="fb">
-    <form id="fForm">
-      <label><span>무엇에 대한 피드백인가요</span><select id="fT" required></select></label>
-      <label><span>이름</span><select id="fN" required></select></label>
-      <label><span>피드백</span><textarea id="fX" maxlength="200" required placeholder="좋았던 점 · 다음엔 이렇게"></textarea></label>
-      <div><button class="btn" type="submit">피드백 남기기</button></div>
-      <p class="mute" id="fMsg" style="font-size:13px;margin:0" aria-live="polite"></p>
-    </form>
-    <div id="fList"><p class="empty" style="border-top:1px solid var(--line)">아직 남겨진 피드백이 없습니다.</p></div>
-  </div>
-</div></section>
-
-<style>
+@media(max-width:820px){.stats{grid-template-columns:minmax(0,1fr)}.stats div+div{border-left:0;padding-left:0}}
 .pick{position:fixed;inset:0;z-index:20;display:none;place-items:end center;background:rgba(5,9,11,.72);backdrop-filter:blur(6px)}
 .pick.open{display:grid}
 .pick div{width:min(520px,100%);background:var(--bg2);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:28px 22px calc(28px + env(safe-area-inset-bottom))}
@@ -144,12 +117,11 @@ const MEMBERS=["오수현","강소리","김상윤","변보라","홍민아","이�
 const OWNER={"01":"오수현","02":"오수현","03":"강소리","04":"강소리","05":"김상윤","06":"김상윤","07":"변보라","08":"변보라","09":"홍민아","10":"홍민아","11":"이종호","12":"이종호"};
 const MONTHS=["01","02","03","04","05","06","07","08","09","10","11","12"];
 const TYPES={play:["플레이데이","var(--play)"],study:["스터디데이","var(--study)"],plus:["플스데이","var(--plus)"]};
-const TARGETS=[["trip1","4월 메이크스 투어"],...MONTHS.map(m=>[m,`${+m}월 1&6 데이`]),["trip2","11월 해외여행"]];
 const WD="일월화수목금토";
 const LS="onesix2027";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let st={proposals:{},votes:{},days:{},feedback:{}},me="";
+let st={proposals:{},votes:{},days:{}},me="";
 try{me=localStorage.getItem(LS+":me")||""}catch(e){}
 
 // 띵동 (브라우저에서 합성)
@@ -166,7 +138,7 @@ const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");clearTim
 async function api(b){const r=await fetch("/api/tour",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});if(!r.ok)throw new Error(r.status)}
 async function pull(){
   try{const r=await fetch("/api/tour",{cache:"no-store"});const j=await r.json();if(!j.ok)throw 0;
-    st={proposals:j.proposals||{},votes:j.votes||{},days:j.days||{},feedback:j.feedback||{}};
+    st={proposals:j.proposals||{},votes:j.votes||{},days:j.days||{}};
     const now=new Date();$("upd").textContent=`${now.getMonth()+1}월 ${now.getDate()}일 ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")} 기준 · 15초마다 자동 갱신`;
     render()}catch(e){$("upd").textContent="불러오지 못했습니다. 잠시 후 새로고침해 주세요."}
 }
@@ -191,10 +163,6 @@ function render(){
     if(none)return `<tr><td>${m}</td><td><span class="tbd">아직 미정</span></td><td></td><td></td><td class="mute">${OWNER[m]}</td></tr>`;
     return `<tr><td>${m}</td><td>${t?`<span class="tag"><i style="background:${t[1]}"></i>${t[0]}</span>`:'<span class="tbd">성격 미정</span>'}</td>
       <td>${d.date?fmtDate(d.date):'<span class="tbd">날짜 미정</span>'}</td><td>${d.program?esc(d.program):'<span class="tbd">—</span>'}</td><td class="mute">${OWNER[m]}</td></tr>`}).join("");
-  const fb=Object.values(st.feedback);
-  $("fList").innerHTML=fb.length?TARGETS.filter(([k])=>fb.some(f=>f.target===k)).map(([k,l])=>`
-    <div class="grp"><h3>${l}</h3>${fb.filter(f=>f.target===k).sort((a,b)=>a.ts-b.ts).map(f=>`<p><b>${esc(f.name)}</b>${esc(f.text)}</p>`).join("")}</div>`).join("")
-    :'<p class="empty" style="border-top:1px solid var(--line)">아직 남겨진 피드백이 없습니다.</p>';
 }
 
 // 투표
@@ -214,18 +182,6 @@ $("pick").addEventListener("click",e=>{const b=e.target.closest("[data-me]");if(
 addEventListener("keydown",e=>{if(e.key==="Escape")closePick()});
 $("meBtn").addEventListener("click",()=>openPick(null));
 $("rank").addEventListener("click",e=>{const b=e.target.closest("[data-vote]");if(!b)return;if(!me)return openPick(b.dataset.vote);ding();vote(b.dataset.vote)});
-
-// 피드백
-$("fT").innerHTML='<option value="">선택</option>'+TARGETS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
-$("fN").innerHTML='<option value="">선택</option>'+MEMBERS.map(m=>`<option>${m}</option>`).join("");
-if(me)$("fN").value=me;
-$("fForm").addEventListener("submit",async e=>{e.preventDefault();
-  const t=$("fT").value,n=$("fN").value,x=$("fX").value.trim();
-  if(!t||!n||!x){$("fMsg").textContent="대상, 이름, 피드백을 모두 입력해 주세요.";return}
-  const id=`${t}_${n}`;st.feedback[id]={target:t,name:n,text:x,ts:Date.now()};render();
-  try{await api({op:"put",kind:"feedback",id,data:{text:x}});ding();$("fX").value="";$("fMsg").textContent="피드백이 남겨졌습니다. 같은 대상에 다시 쓰면 수정됩니다."}
-  catch(e){$("fMsg").textContent="저장하지 못했습니다. 다시 시도해 주세요.";pull()}
-});
 
 // 복사
 $("copy").addEventListener("click",async()=>{
