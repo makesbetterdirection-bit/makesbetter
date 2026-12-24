@@ -432,7 +432,7 @@ body.open .sticky{display:none}
       </div>
       <div class="post">
         <h2>WELCOME <b>YOU ARE IN</b></h2>
-        <p class="p">등록됐습니다. 이제 플랫폼이 열렸습니다.<br>다음 계좌 공개는 12월 10일, 채널로 먼저 알려 드립니다.</p>
+        <p class="p">등록됐습니다. 이제 플랫폼이 열렸습니다.<br>다음 계좌 공개는 <span id="nextD">매달 10일</span>, 채널로 먼저 알려 드립니다.</p>
         <a class="btn" href="https://pf.kakao.com/_eETXxj" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">메이크스베러 플랫폼 열기</a>
       </div>
       <div class="pf"><p class="mgr" hidden>담당 · <b data-pl></b></p><p class="sig">MAKESBETTER<small>DIRECTION</small></p></div>
@@ -454,7 +454,9 @@ body.open .sticky{display:none}
   var pm=/^\/p\/([a-z]+)/.exec(location.pathname),pk=pm&&P[pm[1]]?pm[1]:'';
   // 인스타 유입 주소(/p/better · mbkr.my/better): 담당 디렉터 없이 신청받고, 메일 제목을 '인스타 유입'으로 보낸다
   var ig=!!pm&&pm[1]==='better';
-  var TAG=ig?'open-insta':pk?'open-'+pk:'open';
+  // 홈페이지(mbkr.my) 마지막 버튼으로 온 방문(?from=home)은 '홈페이지 유입'으로 구분한다
+  var fh=ig&&qs.get('from')==='home',SRC=fh?'홈페이지 유입':'인스타 유입';
+  var TAG=fh?'open-home':ig?'open-insta':pk?'open-'+pk:'open';
   // 인스타 버전은 '플랫폼'·'등록' 대신 '무료 금융 지식 받기'로 쓴다 (긴 문구부터 순서대로 바꿈)
   var IGR=[['담당 디렉터 전달','메이크스베러 전달'],['담당 디렉터가','물어볼 사람이'],['담당 디렉터','메이크스베러 디렉터'],['내 계좌까지 점검해 주는','누구나 무료로 받아 보는'],['금융 코칭 플랫폼','금융 지식'],['등록됐습니다. 이제 플랫폼이 열렸습니다.','신청됐습니다. 이제 전부 열렸습니다.'],['메이크스베러 플랫폼 열기','무료 금융 지식 열기'],['메이크스베러 플랫폼이','메이크스베러가'],['메이크스베러 플랫폼','메이크스베러'],['베러 플랫폼','메이크스베러'],['금융 코칭 플랫폼','금융 코칭'],['플랫폼 등록','무료 금융 지식 받기'],['등록하고 전부 열기','무료 금융 지식 받기'],['등록하면','신청하면'],['등록한 뒤','신청한 뒤'],['PLATFORM','MAKESBETTER'],['5분 작성 · 디렉터가 결과 확인','5분이면 작성'],['내 계좌를 점검받는 사람과','내 숫자를 직접 계산해 본 사람과'],['이름과 연락처를 남기고 채널을 추가하면 모두 열립니다.','이름과 연락처를 남기고 채널을 추가하면, 누구나 무료로 받아 볼 수 있어요.']];
   // 인스타 버전 03: 1:1 포트폴리오 점검 대신, 혼자 바로 해 보는 파이어 나이 계산기
@@ -469,6 +471,8 @@ body.open .sticky{display:none}
   if(pk){all('[data-pl]',function(e){e.textContent=P[pk]+' 디렉터';e.parentNode.hidden=false});all('a[href="https://mbkr.my/cashflow"]',function(e){e.href='/cash'+pk});try{localStorage.setItem('mb-open-p',pk)}catch(e){}}
   if(qs.get('reset')){try{localStorage.removeItem(KEY)}catch(e){}}
   hit(TAG);
+  // 다음 공개일: 매달 10일. 10일부터는 다음 달로 넘어간다
+  (function(){var e=document.getElementById('nextD'),d=new Date(),m=d.getMonth()+1;if(d.getDate()>=10)m=m%12+1;if(e)e.textContent=m+'월 10일'})();
   /* 월배당 실수령액: 매달 발행되는 월배당 리포트(/report/)의 숫자를 그대로 가져온다(12/11). 못 읽으면 위에 적힌 값 그대로 */
   (function(){try{fetch('/report/',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(h){
     var d=/var D=\{total:(\d+),prev:(\d+)/.exec(h),mo=/<title>(\d{1,2})월 월배당 리포트/.exec(h);if(!d||!mo)return;
@@ -518,12 +522,12 @@ body.open .sticky{display:none}
      제목: 플랫폼 유입.{{name}} / 본문: 고객이름 · 전화번호 · 담당자 · 날짜 (상담 메일 양식과 분리) */
   function sendReg(name,phone){
     var now=new Date(),to=ig?MON:(pk?MAIL[pk]:MAIL.lee)+','+MON;
-    var params={name:name,phone:phone,email:'-',director:ig?'인스타 유입':pk?P[pk]:'배정 요청',to_email:to,
+    var params={name:name,phone:phone,email:'-',director:ig?SRC:pk?P[pk]:'배정 요청',to_email:to,
       date:now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+' '+pad(now.getHours())+':'+pad(now.getMinutes())};
     if(qs.get('mailtest')){params.to_email=MON;params.name='[발송 시험] '+params.name}
     /* 공용 알림 양식: 제목 {{subject}} · 본문 {{{body}}} */
     var he=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-    params.subject=(ig?'인스타 유입.':'플랫폼 유입.')+params.name;
+    params.subject=(ig?SRC+'.':'플랫폼 유입.')+params.name;
     params.body='<div style="font-family:system-ui,-apple-system,Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif;font-size:15px;line-height:1.8;color:#111">'+[['고객이름',name],['전화번호',phone],['담당자',params.director],['날짜',params.date]].map(function(r){return he(r[0])+': '+he(r[1])}).join('<br>')+'</div>';
     if(qs.get('test')){window.__regParams=params;return}
     try{emailjs.init({publicKey:'37rMXVT1INDvECR8k'});emailjs.send('service_lehvmhu','template_o2bn4wc',params).then(function(){hit(TAG+'-mail')},function(){try{localStorage.removeItem('mb-open-reg')}catch(e){}})}catch(e){}
