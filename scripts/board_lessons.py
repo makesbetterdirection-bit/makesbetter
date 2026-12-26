@@ -27,6 +27,10 @@ MISS_RATE = 40.0 # 놓친 기회 비율(%) 기준
 BENCH = json.load(open(os.environ.get("WEIGHTS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "studio", "weights.json")),
                        encoding="utf-8"))["weights"]
 N_DAYS = 10      # 수치 구간을 비교할 수 있는 최소 판단일 수
+# 최근 성적(2026-12-26 추가): 시장 국면이 바뀌면 누적 성적은 늦게 따라온다(11월 하락장에서 굳은 축소 근거가 12월 반등장에서 계속 틀림).
+RECENT_DAYS = 20 # 최근 성적을 보는 채점 판단일 수
+N_RECENT = 8     # 최근 성적만으로 금지로 내리는 최소 판단 수
+AUTO_CALL = {"강": "확대", "중립": "기본", "보류": "축소"}
 VIX_BANDS = [("20 미만", lambda v: v < 20), ("20~30", lambda v: 20 <= v < 30), ("30 이상", lambda v: v >= 30)]
 FNG_BANDS = [("25 미만(극단 공포)", lambda v: v < 25), ("25~45(공포)", lambda v: 25 <= v < 45), ("45 이상", lambda v: v >= 45)]
 
@@ -62,6 +66,7 @@ def eval_entry(adj, e, h):
         rel = rs[c] - avg
         s = 1 if x["call"] == "확대" else -1 if x["call"] == "축소" else 0
         calls.append({"date": e["date"], "code": c, "call": x["call"], "conf": x.get("conf"),
+                      "auto": AUTO_CALL.get((e.get("auto") or {}).get(c)),
                       "drivers": x.get("drivers") or [], "rel": rel,
                       "edge": s * rel if s else None, "miss": (not s) and abs(rel) > MISS})
     wb = sum(BENCH[c] for c in rs)
@@ -100,12 +105,28 @@ def agg(calls):
             "edge": r1(sum(c["edge"] for c in d) / n) if n else None}
 
 
-def grade(g):
+def grade(g, rg=None):
+    """g = 누적 성적, rg = 최근 RECENT_DAYS 판단일 성적.
+    금지: 누적 기준(10개·−1%p) 또는 최근 기준(8개·−1%p) 중 하나라도 걸리면.
+    유효: 누적 기준을 넘고, 최근 판단이 3개 이상이면 최근 평균 우위도 + 일 때만(최근에 꺾이면 관찰로 내림)."""
+    rg = rg or {"n": 0, "edge": None}
     if g["n"] >= N_RULE and g["edge"] <= -EDGE_RULE:
         return "금지"
+    if rg["n"] >= N_RECENT and rg["edge"] <= -EDGE_RULE:
+        return "금지"
     if g["n"] >= N_RULE and g["edge"] >= EDGE_RULE:
+        if rg["n"] >= 3 and rg["edge"] <= 0:
+            return "관찰"
         return "유효"
     return "관찰"
+
+
+def stat_line(g):
+    s = "%d개 판단, 유효 %d%%, 평균 우위 %+.1f%%p" % (g["n"], g["rate"], g["edge"])
+    r = g.get("recent") or {}
+    if r.get("n"):
+        s += " · 최근 %d일 %d개 %+.1f%%p" % (RECENT_DAYS, r["n"], r["edge"])
+    return s
 
 
 def main():
@@ -124,6 +145,9 @@ def main():
                          "vix": pick(e.get("inputs"), "VIX", skip=("VKOSPI", "등락")),
                          "fng": pick(e.get("inputs"), "공포", skip=("등락",))})
 
+    recent = set(done[-RECENT_DAYS:])
+    rcalls = [c for c in calls if c["date"] in recent]
+
     for x in days:
         x["regime_i"] = {"적극": 0, "분할": 1, "대기": 2}.get(x["regime"])
 
@@ -138,7 +162,8 @@ def main():
     for k in sorted(by):
         d, call = k.split("|")
         g = agg(by[k])
-        g.update({"key": k, "driver": d, "call": call, "grade": grade(g)})
+        rg = agg([c for c in by[k] if c["date"] in recent])
+        g.update({"key": k, "driver": d, "call": call, "recent": rg, "grade": grade(g, rg)})
         drivers.append(g)
     drivers.sort(key=lambda g: (g["edge"], g["key"]))
 
@@ -149,7 +174,8 @@ def main():
         for call in ("확대", "축소"):
             g = agg([c for c in mine if c["call"] == call])
             if g["n"]:
-                g.update({"key": code + "|" + call, "code": code, "name": NAME[code], "call": call, "grade": grade(g)})
+                rg = agg([c for c in mine if c["call"] == call and c["date"] in recent])
+                g.update({"key": code + "|" + call, "code": code, "name": NAME[code], "call": call, "recent": rg, "grade": grade(g, rg)})
                 etfs.append(g)
         b = [c for c in mine if c["call"] == "기본"]
         if b:
@@ -170,10 +196,26 @@ def main():
         g["band"] = label
         conf.append(g)
 
+    # 자동 신호와 같은 방향 / 다른 방향 확대·축소 판단
+    def auto_stats(cs):
+        dc = [c for c in cs if c["edge"] is not None and c["auto"]]
+        return {"same": agg([c for c in dc if c["auto"] == c["call"]]),
+                "differ": agg([c for c in dc if c["auto"] != c["call"]])}
+    auto = {"all": auto_stats(calls), "recent": auto_stats(rcalls)}
+
+    # 공포탐욕 구간별 확대·축소 판단(판단 단위)
+    fng_of = {x["date"]: x["fng"] for x in days}
+    fng_calls = []
+    for label, f in FNG_BANDS:
+        g = agg([c for c in calls if fng_of.get(c["date"]) is not None and f(fng_of[c["date"]])])
+        g["band"] = label
+        for call in ("확대", "축소"):
+            g[call] = agg([c for c in calls if c["call"] == call and fng_of.get(c["date"]) is not None and f(fng_of[c["date"]])])
+        fng_calls.append(g)
     # 적용 문장
     rules, watch = [], []
     for g in drivers:
-        stat = "%d개 판단, 유효 %d%%, 평균 우위 %+.1f%%p" % (g["n"], g["rate"], g["edge"])
+        stat = stat_line(g)
         if g["grade"] == "금지":
             rules.append({"key": g["key"], "do": "근거 '%s' 로는 %s 판단을 내지 않는다. 등급이 '유효'인 다른 근거가 함께 있을 때만 예외." % (g["driver"], g["call"]), "why": stat})
         elif g["grade"] == "유효":
@@ -181,7 +223,7 @@ def main():
         elif g["n"] >= 3 and g["edge"] < 0:
             watch.append({"key": g["key"], "do": "근거 '%s' 의 %s 판단은 확신도를 0.5 미만으로 둔다." % (g["driver"], g["call"]), "why": stat})
     for g in etfs:
-        stat = "%d개 판단, 유효 %d%%, 평균 우위 %+.1f%%p" % (g["n"], g["rate"], g["edge"])
+        stat = stat_line(g)
         if g["grade"] == "금지":
             rules.append({"key": g["key"], "do": "%s 의 %s 판단을 내지 않는다. 등급이 '유효'인 근거가 있을 때만 예외." % (g["name"], g["call"]), "why": stat})
         elif g["grade"] == "유효":
@@ -199,9 +241,11 @@ def main():
     out = {
         "about": "판단 보드 학습 노트. scripts/board_lessons.py 가 log.json·prices.json 에서 계산한다. 손으로 고치지 않는다.",
         "asof": last_to, "horizon": H, "scored_days": len(done), "scored_calls": sum(1 for c in calls if c["edge"] is not None),
-        "thresholds": {"rule_min_calls": N_RULE, "rule_edge_pp": EDGE_RULE, "miss_pp": MISS, "base_min_calls": N_MISS, "base_miss_rate": MISS_RATE},
+        "thresholds": {"rule_min_calls": N_RULE, "rule_edge_pp": EDGE_RULE, "miss_pp": MISS, "base_min_calls": N_MISS, "base_miss_rate": MISS_RATE,
+                       "recent_days": RECENT_DAYS, "recent_min_calls": N_RECENT},
+        "recent_dates": sorted(recent),
         "rules": rules, "watch": watch,
-        "stats": {"driver_call": drivers, "etf_call": etfs, "base": base, "conf": conf,
+        "stats": {"driver_call": drivers, "etf_call": etfs, "base": base, "conf": conf, "auto": auto, "fng_calls": fng_calls,
                   "regime": band_stats(days, "regime_i", [(k, (lambda v, i=i: v == i)) for i, k in enumerate(("적극", "분할", "대기"))]),
                   "vix": band_stats(days, "vix", VIX_BANDS), "fng": band_stats(days, "fng", FNG_BANDS),
                   "note": "base_ret = 판단일 뒤 %d거래일 Better.7 기본 비중 수익률(%%), excess = 초과 성과(%%p). enough 가 true 인 구간이 둘 이상일 때만 구간끼리 비교한다." % H},
