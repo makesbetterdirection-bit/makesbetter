@@ -58,6 +58,10 @@ svg text{font-family:inherit}
 
   <div class="tiles" id="tiles"></div>
 
+  <h2>그림자 계좌 맞대결 <small>같은 날 같은 가격으로 다섯 방식을 기울이고, 겹치지 않는 5거래일마다 기본 비중 대비 초과 성과(%p)를 누적</small></h2>
+  <div class="card"><table id="shadow"></table></div>
+  <p class="meta" id="shadowNote"></p>
+
   <h2>판단일별 초과 성과 <small>추천 비중 − 기본 비중 (분배금 반영)</small></h2>
   <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
 
@@ -177,6 +181,16 @@ function drawChart(done){
 function gj(n){var q='?t='+Date.now(),f=function(u){return fetch(u+q,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})};return f('https://raw.githubusercontent.com/makesbetterdirection-bit/makesbetter/main/studio/board/'+n).catch(function(){return f(n)})}
 var gw=fetch('../weights.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(w){if(w&&w.weights)BENCH=w.weights}).catch(function(){});
 Promise.all([gj('log.json'),gj('prices.json'),gw]).then(function(a){LOG=a[0];PX=a[1];render();window.addEventListener('resize',render)}).catch(function(e){$('meta').textContent='데이터를 불러오지 못했어요: '+e});
+// 그림자 계좌(studio/board/shadow.json, scripts/board_shadow.py)
+gj('shadow.json').then(function(S){
+  var off=S.official,useBack=!off.weeks.length,blk=useBack?S.backfill:off,sm=blk.summary;
+  var rows=S.names.slice(1).map(function(n){return{n:n,v:sm[n]}}).sort(function(a,b){return(b.v.cum==null?-99:b.v.cum)-(a.v.cum==null?-99:a.v.cum)});
+  $('shadow').innerHTML='<tr><th>방식</th><th>누적 초과</th><th>주 평균</th><th>이긴 주</th><th>t</th></tr>'+
+    rows.map(function(r){var v=r.v;return'<tr><td>'+r.n+'</td><td class="'+cls(v.cum)+'">'+(v.cum==null?'—':pct(v.cum,2)+'%p')+'</td><td>'+(v.mean==null?'—':pct(v.mean,2)+'%p')+'</td><td>'+(v.weeks?v.win+' / '+v.weeks:'—')+'</td><td>'+(v.t==null?'—':v.t)+'</td></tr>'}).join('')+
+    '<tr><td class="n">기본 비중 (기준)</td><td class="n" colspan="4">'+(sm['기본 비중'].cum_ret==null?'—':'같은 기간 수익률 합계 '+pct(sm['기본 비중'].cum_ret,2)+'%')+'</td></tr>';
+  $('shadowNote').textContent=useBack?('공식 비교는 '+S.start+'부터 쌓여요. 지금 보이는 숫자는 '+S.back_start+'부터 같은 방식으로 소급한 참고값이에요. t가 ±2를 넘기 전에는 우연과 구분하기 어려워요.')
+    :('공식 비교 '+S.start+'부터 '+blk.weeks.length+'주 · 가격 '+S.asof+'까지. t가 ±2를 넘기 전에는 우연과 구분하기 어려워요.');
+}).catch(function(){$('shadowNote').textContent='그림자 계좌 자료를 불러오지 못했어요.'});
 })();
 </script>
 </body>

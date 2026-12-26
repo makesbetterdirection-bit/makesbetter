@@ -112,6 +112,14 @@ jobs:
           set -o pipefail
           python3 scripts/board_prices.py | tee -a "$GITHUB_OUTPUT"
 
+      - name: Update shadow accounts (studio/board/shadow.json)
+        id: shd
+        if: steps.upd.outputs.mode != 'intraday'
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 scripts/board_shadow.py | tee -a "$GITHUB_OUTPUT"
+
       - name: Update dividend schedule from issuer notices (studio/dividends.json, studio/dividends.js)
         id: dvd
         continue-on-error: true
@@ -129,11 +137,11 @@ jobs:
           python3 scripts/update_monthly_og.py | tee -a "$GITHUB_OUTPUT"
 
       - name: Commit and push if changed
-        if: steps.upd.outputs.changed == 'true' || steps.trk.outputs.changed == 'true' || steps.ind.outputs.changed == 'true' || steps.brd.outputs.changed == 'true' || steps.sig.outputs.signal_changed == 'true' || steps.bsig.outputs.signal_changed == 'true' || steps.dvd.outputs.div_changed == 'true' || steps.mog.outputs.og_changed == 'true' || steps.msig.outputs.month_recorded == 'true' || steps.trk2.outputs.changed == 'true'
+        if: steps.upd.outputs.changed == 'true' || steps.trk.outputs.changed == 'true' || steps.ind.outputs.changed == 'true' || steps.brd.outputs.changed == 'true' || steps.sig.outputs.signal_changed == 'true' || steps.bsig.outputs.signal_changed == 'true' || steps.dvd.outputs.div_changed == 'true' || steps.mog.outputs.og_changed == 'true' || steps.msig.outputs.month_recorded == 'true' || steps.trk2.outputs.changed == 'true' || steps.shd.outputs.shadow_changed == 'true'
         run: |
           git config user.name "better7-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add better7_prices.json studio/track.json studio/indicators.js studio/signal.json studio/signal.js studio/board/prices.json studio/dividends.json studio/dividends.js monthly/index.html monthly/end.html studio/track/signals.json studio/track/context
+          git add better7_prices.json studio/track.json studio/indicators.js studio/signal.json studio/signal.js studio/board/prices.json studio/dividends.json studio/dividends.js monthly/index.html monthly/end.html studio/track/signals.json studio/track/context studio/board/shadow.json
           if [ "${{ steps.upd.outputs.changed }}" = "true" ]; then
             MODE="${{ steps.upd.outputs.mode }}"
             if [ "$MODE" = "intraday" ]; then LABEL="intraday"; else LABEL="closing price"; fi
