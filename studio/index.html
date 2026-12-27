@@ -1508,7 +1508,7 @@ var ax=axisScores(),sig=signals(ax);
   for(var i=-1;i<=2;i++){var y=T.getUTCFullYear(),m=T.getUTCMonth()+1+i;while(m>12){m-=12;y++}while(m<1){m+=12;y--}
     [['중간배당',onOrBefore(D(y,m,15))],['월말배당',onOrBefore(D(y,m+1,0))]].forEach(function(r){
       var exp=addBiz(r[1],2),hit=off.filter(function(x){return Math.abs(days(exp,x))<=4}).sort(function(a,b){return a-b});
-      pays.push({kind:r[0],day:hit.length?hit[0]:exp,end:addBiz(hit.length?hit[hit.length-1]:exp,2),official:!!hit.length})})}
+      pays.push({kind:r[0],rec:r[1],day:hit.length?hit[0]:exp,end:addBiz(hit.length?hit[hit.length-1]:exp,2),official:!!hit.length})})}
   pays.sort(function(a,b){return a.day-b.day});
   var cur=pays.filter(function(w){return T>=w.day&&T<=w.end})[0],nxt=pays.filter(function(w){return w.day>T})[0];
   var stale=days(S,T)>5;
@@ -1537,6 +1537,17 @@ var ax=axisScores(),sig=signals(ax);
       :'<b>'+sTxt+' 장 마감 기준 방향입니다</b><p>'+(cur?cur.kind+'이 들어왔습니다. '+mdw(cur.end)+'까지가 재투자 시점입니다. ':'다음 배당 입금은 '+mdw(nxt.day)+' '+nxt.kind+(nxt.official?'':'(예정)')+'입니다. ')+'받은 배당금을 재투자하실 때 참고하는 자료이며, 최종 선택은 본인의 판단입니다.</p>';
   }
   var pt=document.getElementById('pkTitle');if(pt)pt.innerHTML=(T.getUTCMonth()+1)+'월<br>베러 추천 ETF';
+  /* 매수 기간 모드(?m=buy): 배당 받기 전, 계좌 예수금(현금)으로 담을 때의 문구 */
+  try{if(/[?&]m=buy\b/.test(location.search)&&nxt&&!cur){
+    var subBiz=function(x,n){var y=new Date(x);while(n>0){y.setUTCDate(y.getUTCDate()-1);if(isBiz(y))n--}return y};
+    var dl=subBiz(nxt.rec,2);
+    var $=function(i){return document.getElementById(i)};
+    var it=document.querySelector('.pk-intro b');if(it)it.textContent='계좌에 잠자는 예수금을 지금 시장 상황에 맞춰 나눠 담는 방법을 제안해 드려요.';
+    var lb=document.querySelector('label[for="amt"]');if(lb)lb.textContent='투자할 금액 (예수금)';
+    if($('amt'))$('amt').placeholder='금액 입력';
+    if($('amtHint'))$('amtHint').innerHTML='<span class="hand" aria-hidden="true">👆</span>계좌에 남은 예수금을 넣어 보세요';
+    if(p&&!stale&&T<=dl)p.innerHTML='<b>'+(nxt.rec.getUTCMonth()+1)+'월 '+nxt.kind+' 매수 기간입니다</b><p>'+mdw(dl)+'까지 매수·보유해야 이번 '+nxt.kind+'을 받을 수 있습니다(기준일 '+mdw(nxt.rec)+'). 가격은 '+sTxt+' 장 마감 기준이며, 계좌 예수금을 나눠 담을 때 참고하는 자료입니다. 최종 선택은 본인의 판단입니다.</p>';
+  }}catch(e){}
 })();
 
 var SHORTAX={R:'금리',SK:'국내 심리',SU:'미국 심리',A:'AI',VK:'국내 변동성',VU:'미국 변동성',G:'금',C:'신용',F:'환율',Q:'위험회피'};
