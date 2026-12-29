@@ -91,11 +91,18 @@ h1 b{font-weight:600}
 .key{margin-top:14px;font-weight:600;font-size:clamp(30px,9.4vw,40px);letter-spacing:-.05em;color:var(--ac)}
 .ba{display:flex;gap:14px;justify-content:center;align-items:flex-end;width:100%;max-width:330px;height:min(34vh,230px);margin-top:clamp(16px,3.6vh,30px)}
 .ba>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.ba .bars{flex:1;width:100%;display:flex;gap:16px;align-items:flex-end;justify-content:center;border-bottom:1px solid rgba(120,132,150,.3)}
-.ba .bars i{position:relative;width:24px;border-radius:7px 7px 0 0;background:#C3C8D0;transform-origin:bottom;animation:grow 900ms var(--out) both}
+.ba .bars{flex:1;width:100%;display:flex;gap:9px;align-items:flex-end;justify-content:center;border-bottom:1px solid rgba(120,132,150,.3)}
+.ba .bars i{position:relative;width:20px;border-radius:7px 7px 0 0;background:#C3C8D0;transform-origin:bottom;animation:grow 900ms var(--out) both}
 .ba .bars i+i{background:var(--ac);animation-duration:1500ms;animation-delay:900ms}
 .ba .bars i em{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding-bottom:5px;font-style:normal;font-size:11.5px;white-space:nowrap;color:var(--sub);font-variant-numeric:tabular-nums;animation:in 500ms 700ms both}
 .ba .bars i+i em{color:var(--ink);font-weight:600;font-size:13px;animation-delay:2200ms}
+.ba .bars i+i+i{background:var(--ink);animation-delay:2300ms}
+.ba .bars i+i em{font-weight:500;font-size:11.5px;color:var(--ac)}
+.ba .bars i+i+i em{color:var(--ink);font-weight:600;font-size:13px;animation-delay:3600ms}
+.lg2 span+span+span::before{background:var(--ink)}
+.ba .bars i:not(:last-child) em{left:auto;right:0;transform:none}
+.why{margin-top:clamp(10px,2.4vh,18px);font-size:14.5px;line-height:1.55;letter-spacing:-.02em;animation:in 800ms 4200ms both}.why b{font-weight:600}
+@media(max-height:520px){.why{margin-top:6px;font-size:13px}}
 .ba small{margin-top:8px;font-size:11.5px;color:var(--sub);line-height:1.35;text-align:center}
 .ba small b{display:block;font-weight:600;color:var(--ac);font-size:12.5px}
 @keyframes grow{from{transform:scaleY(0)}}
@@ -237,7 +244,7 @@ form .go{max-width:none;margin-top:6px}
   (function(){var d='',t;for(t=0;t<=20;t+=.5)d+=(t?'L':'M')+(t/20*298).toFixed(1)+' '+(150-fv(1,t)/fv(1,20)*140).toFixed(1);$('pA').setAttribute('d',d);$('pB').setAttribute('d',d)})();
   var RV=[['“돈을 모으는 재미도 생기고, 새로운 목표에 도전할 용기도 생겼습니다.”','박서○○ 님 · 2026.11 · 후기 원문'],['버는 대로 쓰다가, 고정지출·생활비·저축을 나눠 모으는 습관이 생겼습니다.','이세○○ 님 · 2026.11 · 후기 요약'],['돈을 보는 관점과 미래를 준비하는 자세가 달라졌습니다.','이혜○○ 님 · 2026.11 · 후기 요약']];
   // 코칭 전·후 매달 남긴 돈(만 원). BA_REAL=false 이면 예시 표기
-  var BA_REAL=false,BA=[['예시 1',20,65],['예시 2',0,40],['예시 3',35,90]];
+  var BA_REAL=false,BA=[['예시 1',20,65,85],['예시 2',0,40,60],['예시 3',35,90,120]];
   var dots=$('dots');for(var i=0;i<N;i++)dots.appendChild(document.createElement('i'));
   function arcs(a,b,c){$('arA').setAttribute('stroke-dasharray',a+' 100');$('arB').setAttribute('stroke-dasharray',b+' 100');$('arB').setAttribute('stroke-dashoffset',-a);
     $('arC').setAttribute('stroke-dasharray',c+' 100');$('arC').setAttribute('stroke-dashoffset',-(100-c))}
@@ -248,7 +255,7 @@ form .go{max-width:none;margin-top:6px}
     function(){arcs(50,30,20);return{l:'남아야 할 돈',v:w(P()*.2),t:'<p class="lb">월말, 남아 있어야 할 돈</p><p class="big">'+w(P()*.2)+'</p><h1 style="font-size:18px;margin-top:8px">당신의 통장에는 얼마가 남나요?</h1><div class="ch two" data-q="0"><button type="button">그보다 많이</button><button type="button">비슷하게</button><button type="button">그보다 적게</button><button type="button">모르겠어요</button></div>',note:'기준일 뿐이며 사람마다 다릅니다'}},
     function(){var a=P()*.2,a0=S.ans[0],pre=a0==='그보다 많이'?'이미 남기고 계시네요.':a0==='비슷하게'?'잘 남기고 계시네요.':'괜찮습니다. 지금부터 남기면 됩니다.';return{fold:1,chart:1,t:'<p class="lb">'+pre+'</p><h1 style="font-size:19px;margin:8px 0 4px"><b>'+w(a)+'</b>이 매달 남는다면</h1><p class="sbt" style="margin-top:2px">연 7%로 굴렸을 때</p><div class="yrs"><div><span>10년 뒤</span><b>'+won(fv(a,10))+'</b></div><div><span>20년 뒤</span><b>'+won(fv(a,20))+'</b></div></div>',note:'연 7%는 가정입니다 · 월 복리, 세금·비용 전 · 수익을 보장하지 않으며 원금 손실이 있을 수 있습니다'}},
     function(){var a=P()*.2,b=P()*.3;return{fold:1,chart:2,t:'<p class="lb">쓰고 싶은 돈에서 '+w(P()*.1)+'만 더 남기면</p><h1 style="font-size:19px;margin:8px 0 0">같은 월급, 20년 뒤</h1><div class="yrs"><div><span>'+w(a)+'을 남긴 사람</span><b style="color:var(--sub);font-weight:500">'+won(fv(a,20))+'</b></div><div><span>'+w(b)+'을 남긴 사람</span><b>'+won(fv(b,20))+'</b></div></div><p class="sbt">차이 <b style="color:var(--ink);font-weight:600">'+won(Math.round(fv(b,20))-Math.round(fv(a,20)))+'</b></p>',note:'연 7%는 가정입니다 · 월 복리, 세금·비용 전 · 수익을 보장하지 않으며 원금 손실이 있을 수 있습니다'}},
-    function(){var mx=Math.max.apply(null,BA.map(function(r){return r[2]}));return{fold:1,t:'<p class="lb">이럴 수 있는 비결</p><h1 style="font-size:21px;margin-top:8px"><b>월급관리 코칭</b>을 받은 사람들</h1><p class="sbt" style="margin-top:6px">월급은 그대로, 매달 남긴 돈만 달라졌습니다.</p><div class="ba">'+BA.map(function(r){return '<div><div class="bars"><i style="height:'+Math.max(2,r[1]/mx*78)+'%"><em>'+r[1]+'만</em></i><i style="height:'+(r[2]/mx*78)+'%"><em>'+r[2]+'만</em></i></div><small>'+esc(r[0])+'<b>+'+(r[2]-r[1])+'만 원</b></small></div>'}).join('')+'</div><div class="lg2"><span>코칭 전</span><span>코칭 후</span>'+(BA_REAL?'':'<b style="font-weight:500;color:var(--ink)">예시 숫자</b>')+'</div>',note:BA_REAL?'코칭 고객 기록 기준 · 매달 남긴 돈 · 결과는 사람마다 다릅니다':'이해를 돕기 위한 예시 숫자이며 실제 고객의 결과가 아닙니다 · 결과는 사람마다 다릅니다'}},
+    function(){var mx=Math.max.apply(null,BA.map(function(r){return r[3]}));return{fold:1,t:'<p class="lb">이럴 수 있는 비결</p><h1 style="font-size:21px;margin-top:8px"><b>월급관리 코칭</b>을 받은 사람들</h1><p class="sbt" style="margin-top:6px">월급은 그대로, 매달 남긴 돈은 1년 뒤 더 늘었습니다.</p><div class="ba">'+BA.map(function(r){return '<div><div class="bars"><i style="height:'+Math.max(2,r[1]/mx*78)+'%"><em>'+r[1]+'만</em></i><i style="height:'+(r[2]/mx*78)+'%"><em>'+r[2]+'만</em></i><i style="height:'+(r[3]/mx*78)+'%"><em>'+r[3]+'만</em></i></div><small>'+esc(r[0])+'<b>+'+(r[3]-r[1])+'만 원</b></small></div>'}).join('')+'</div><div class="lg2"><span>코칭 전</span><span>코칭 후</span><span>1년 뒤</span>'+(BA_REAL?'':'<b style="font-weight:500;color:var(--ink)">예시 숫자</b>')+'</div><p class="why">자산이 늘어나는 것을 <b>직접 보고 나니</b>,<br>더 남기게 되었습니다.</p>',note:BA_REAL?'코칭 고객 기록 기준 · 매달 남긴 돈 · 결과는 사람마다 다릅니다':'이해를 돕기 위한 예시 숫자이며 실제 고객의 결과가 아닙니다 · 결과는 사람마다 다릅니다'}},
     function(){var a0=S.ans[0],sb=a0==='그보다 많이'||a0==='비슷하게'?'이미 남기고 있다면, 다음은<br>내 돈이 어디로 가는지 아는 일입니다.':a0==='모르겠어요'?'얼마가 남는지 모른다면,<br>바로 거기가 출발점입니다.':'남기지 못한 건 의지가 아니라,<br>어디로 가는지 몰랐기 때문입니다.';return{fold:1,t:'<h1>차이는 월급이 아니라<br><b>남기는 힘</b>에서 납니다</h1><p class="sbt" style="margin-top:22px">'+sb+'</p><p class="key">재정 메타인지</p><p class="sbt">여기서부터 같이 봅니다.</p>',note:''}},
     function(){return{fold:1,t:'<p class="lb">먼저 시작한 분들</p>'+RV.map(function(r){return '<div class="rv"><p>'+esc(r[0])+'</p><small>'+esc(r[1])+'</small></div>'}).join(''),note:'후기 게시판 mbkr.my/review · 요약은 원문을 줄여 옮긴 것입니다'}},
     function(){return{fold:1,t:'<h1>다음 월급날이<br>오기 <b style="color:var(--ac)">전에</b></h1><p class="sbt">받는 것도, 권하는 것도 없습니다.<br>아는 것을 나누는 자리입니다.</p><ul class="pre"><li><i>01</i><div><b>배정</b><span>전문 FC를 한 분씩 배정합니다.</span></div></li><li><i>02</i><div><b>연락</b><span>배정까지 2~3일, 순서대로 연락드립니다.</span></div></li><li><i>03</i><div><b>배정 확정</b><span>담당 디렉터가 코칭을 접수합니다.</span></div></li></ul><button type="button" class="go" id="toform">신청서 쓰기</button>',note:''}},
