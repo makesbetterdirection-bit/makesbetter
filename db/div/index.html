@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>월배당 코칭 신청 | MAKESBETTER</title>
+<meta name="description" content="같은 분배금 100만 원, 누구는 84만 6천 원을 받고 누구는 100만 원을 받습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="같은 분배금, 누구는 84만 6천 원 누구는 100만 원">
+<meta property="og:description" content="당신의 월배당은 어느 계좌에 있나요?">
+<meta property="og:url" content="https://calc.makesbetter.co.kr/db/div/">
+<meta property="og:image" content="https://calc.makesbetter.co.kr/db/div/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E9ECF0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat/latin-600.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{--bg:#E9ECF0;--ink:#1B2430;--sub:#5B6675;--mut:#8A94A3;--ac:#2C8C99;--hi:rgba(255,255,255,.92);--lo:rgba(126,138,158,.34);--out:cubic-bezier(.23,1,.32,1)}
+body[data-tone=tax]{--bg:#F3E8E0;--ac:#DE6A32;--lo:rgba(170,132,108,.34)}
+body[data-tone=isa]{--bg:#E0EAF6;--ac:#2F6FED;--lo:rgba(110,134,172,.36)}
+body[data-tone=pen]{--bg:#E0EFEC;--ac:#16958A;--lo:rgba(104,150,142,.36)}
+body[data-tone=warm]{--bg:#F1EBDD;--ac:#C98A1E;--lo:rgba(162,142,104,.34)}
+html,body{height:100%;overflow:hidden}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);transition:background-color 800ms var(--out);letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 22px max(14px,env(safe-area-inset-bottom))}
+#sky{position:fixed;left:0;right:0;bottom:0;height:27vh;display:flex;align-items:flex-end;justify-content:center;gap:1.6vw;padding:0 4vw;pointer-events:none;opacity:.42;z-index:0}
+#sky i{flex:1;max-width:44px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--hi),rgba(255,255,255,0) 92%);box-shadow:inset 1px 1px 0 rgba(255,255,255,.9),-3px 0 10px var(--lo);transition:background 700ms var(--out),height 900ms var(--out);position:relative}
+#sky i.on{background:linear-gradient(180deg,var(--ac),rgba(255,255,255,0) 96%)}
+#sky i::after{content:'';position:absolute;left:28%;right:28%;top:10px;height:3px;border-radius:2px;background:var(--ac);opacity:.0;box-shadow:0 9px 0 var(--ac),0 18px 0 var(--ac);transition:opacity 500ms}
+#sky i.on::after{background:#fff;box-shadow:0 9px 0 #fff,0 18px 0 #fff;opacity:.85}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.26em;color:var(--mut);height:26px;flex:none}
+header b{font-weight:500;color:var(--ac);transition:color 600ms}
+#st{position:relative;z-index:2;display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--sub);flex:none;height:22px}
+#st-n{font-family:ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.14em;color:var(--ac);transition:color 600ms}
+#st i{width:26px;height:1px;background:var(--ac);opacity:.6}
+#st-back{margin-left:auto;font-size:12px;color:var(--mut);padding:6px 0 6px 12px}
+#bar{position:relative;z-index:2;height:2px;border-radius:2px;background:rgba(120,132,150,.22);margin-top:8px;flex:none;overflow:hidden}
+#bar i{display:block;height:100%;width:100%;background:var(--ac);transform-origin:0 50%;transform:scaleX(.16);transition:transform 700ms var(--out),background 600ms}
+main{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:10px 0 4px}
+.sc{display:none;flex-direction:column;min-height:0;max-height:100%}
+.sc.on{display:flex;animation:in 520ms var(--out) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-weight:300;font-size:clamp(21px,6.2vw,28px);line-height:1.32;letter-spacing:-.035em}
+h1 b{font-weight:650;color:var(--ac);transition:color 600ms}
+.lead{margin-top:6px;font-size:13.5px;color:var(--sub);line-height:1.5}
+.card{margin-top:14px;border-radius:30px;padding:14px 16px 16px;background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,255,255,.66));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:12px 14px 32px var(--lo),-10px -10px 26px var(--hi),inset 0 0 0 1px rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;min-height:0;transition:box-shadow 700ms}
+.tabs{display:flex;width:100%;padding:4px;border-radius:999px;background:rgba(255,255,255,.3);box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi)}
+.tabs button{flex:1;padding:9px 4px;border-radius:999px;font-size:13.5px;color:var(--mut);font-weight:500;transition:color 300ms,box-shadow 400ms var(--out),background 400ms;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);background:var(--bg);box-shadow:4px 4px 10px var(--lo),-3px -3px 8px var(--hi)}
+.dial{position:relative;width:min(52vw,27vh,220px);aspect-ratio:1;margin:14px 0 8px;border-radius:50%;background:var(--bg);box-shadow:10px 12px 26px var(--lo),-9px -9px 22px var(--hi),inset 0 0 0 1px rgba(255,255,255,.6);display:grid;place-items:center;transition:background-color 800ms var(--out),box-shadow 700ms;flex:none}
+.dial svg{position:absolute;inset:-9%;width:118%;height:118%;transform:rotate(-90deg)}
+.dial circle{fill:none;stroke-width:2.2;stroke-linecap:round}
+.dial .tr{stroke:rgba(120,132,150,.2)}
+.dial .pr{stroke:var(--ac);stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset 900ms var(--out),stroke 600ms}
+.dial .in{position:relative;text-align:center;line-height:1.25}
+.dial small{display:block;font-size:10px;letter-spacing:.18em;color:var(--mut)}
+.dial strong{display:block;font-weight:600;font-size:clamp(22px,7vw,30px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:3px 0}
+.dial em{display:block;font-style:normal;font-size:11.5px;color:var(--ac);transition:color 600ms}
+.cap{font-size:12px;line-height:1.5;color:var(--sub);text-align:center;min-height:36px;padding:0 4px}
+.q{margin-top:14px;font-size:15.5px;font-weight:500;letter-spacing:-.02em}
+.ch{display:flex;gap:9px;margin-top:10px;flex:none}
+.ch button,.go{flex:1;min-width:0;padding:13px 6px;border-radius:999px;font-size:14px;font-weight:500;background:var(--bg);box-shadow:6px 7px 16px var(--lo),-6px -6px 14px var(--hi),inset 0 0 0 1px rgba(255,255,255,.5);transition:transform 260ms cubic-bezier(.34,1.56,.64,1),box-shadow 300ms,color 300ms,background-color 800ms var(--out);white-space:nowrap}
+.ch button:active,.go:active,.rnd:active{transform:scale(.95);box-shadow:inset 4px 4px 10px var(--lo),inset -4px -4px 10px var(--hi)}
+.ch button.sel{color:var(--ac);box-shadow:inset 4px 4px 10px var(--lo),inset -4px -4px 10px var(--hi),0 0 0 1.5px var(--ac)}
+.go{display:block;width:100%;margin-top:14px;color:#fff;background:var(--ac);box-shadow:8px 10px 22px var(--lo),-6px -6px 14px var(--hi),0 0 0 0 var(--ac);animation:glow 2.6s ease-in-out infinite;position:relative;flex:none}
+.go::after{content:'';position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid var(--ac);opacity:0;animation:ring 2.6s var(--out) infinite;pointer-events:none}
+@keyframes glow{50%{box-shadow:8px 10px 22px var(--lo),-6px -6px 14px var(--hi),0 0 22px 2px var(--ac)}}
+@keyframes ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.06,1.5)}}
+.row{display:flex;align-items:center;justify-content:center;gap:18px;width:100%}
+.rnd{width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1;color:var(--sub);background:var(--bg);box-shadow:5px 6px 14px var(--lo),-5px -5px 12px var(--hi);flex:none;transition:transform 260ms cubic-bezier(.34,1.56,.64,1),box-shadow 300ms,background-color 800ms var(--out)}
+.need{width:100%;display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding:10px 14px;border-radius:16px;box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi);font-size:12.5px;color:var(--sub)}
+.need b{font-size:17px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tip{width:100%;margin-top:12px;min-height:118px}
+.tip strong{display:block;font-size:17px;font-weight:600;letter-spacing:-.03em;margin-bottom:6px}
+.tip p{font-size:14px;line-height:1.62;color:var(--sub)}
+.tip .fig{display:inline-block;margin-top:8px;font-size:12px;color:var(--ac);padding:4px 10px;border-radius:999px;box-shadow:inset 2px 2px 5px var(--lo),inset -2px -2px 5px var(--hi)}
+.pre{list-style:none;width:100%;margin-top:4px}
+.pre li{display:flex;gap:12px;padding:10px 2px;border-bottom:1px solid rgba(120,132,150,.2);animation:in 600ms var(--out) both}
+.pre li:last-child{border:0}
+.pre li:nth-child(2){animation-delay:500ms}.pre li:nth-child(3){animation-delay:1000ms}
+.pre i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ac);padding-top:3px}
+.pre b{display:block;font-size:15px;font-weight:600}.pre span{font-size:13px;color:var(--sub)}
+.note{position:relative;z-index:2;flex:none;font-size:10px;line-height:1.5;color:var(--mut);min-height:30px;padding-top:6px}
+form{width:100%}
+.seg{display:flex;width:100%;padding:4px;border-radius:999px;box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi);margin-bottom:10px}
+.seg button{flex:1;padding:8px;border-radius:999px;font-size:13px;color:var(--mut)}
+.seg button[aria-pressed=true]{color:var(--ink);background:var(--bg);box-shadow:4px 4px 10px var(--lo),-3px -3px 8px var(--hi)}
+label.f{display:block;font-size:12px;color:var(--sub);margin-top:8px}
+.field{display:block;width:100%;margin-top:5px;padding:12px 14px;border:0;border-radius:14px;font-size:16px;background:rgba(255,255,255,.35);box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi);outline:0;-webkit-appearance:none;appearance:none}
+.field:focus{box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi),0 0 0 1.5px var(--ac)}
+select.field{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%235B6675' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px}
+.terms{height:78px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-top:10px;padding:9px 12px;border-radius:12px;box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi);font-size:11px;line-height:1.6;color:var(--sub)}
+.terms b{display:block;color:var(--ink);margin-bottom:4px}.terms p{margin-bottom:6px}.terms i{display:block;font-style:normal;color:var(--ink)}
+.agree{display:flex;gap:9px;align-items:center;margin-top:10px;font-size:13px;color:var(--ink)}
+.agree input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:7px;flex:none;box-shadow:inset 3px 3px 6px var(--lo),inset -3px -3px 6px var(--hi)}
+.agree input:checked{background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.4 3.4L15 7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.err{min-height:18px;margin-top:8px;font-size:12.5px;color:#C2452D}
+.sum{width:100%;margin-top:6px}.sum div{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid rgba(120,132,150,.2);font-size:13.5px}.sum span{color:var(--mut)}
+[hidden]{display:none!important}
+#fin{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px;background:var(--bg);opacity:0;visibility:hidden;transition:opacity 900ms var(--out),visibility 0s 900ms}
+.fin #fin{opacity:1;visibility:visible;transition:opacity 900ms var(--out)}
+#fin .f1{font-weight:300;font-size:clamp(21px,6vw,30px);line-height:1.6;letter-spacing:-.03em;opacity:0;transform:translateY(10px);filter:blur(8px);transition:opacity 1100ms var(--out),transform 1100ms var(--out),filter 1100ms var(--out)}
+#fin .f1 b{font-weight:600;color:var(--ac)}
+#fin .f1.go2{opacity:1;transform:none;filter:none}
+#fin .vl{width:1px;height:40px;margin:26px auto;background:linear-gradient(rgba(44,140,153,0),var(--ac));opacity:0;transition:opacity 900ms}
+#fin .vl.go2{opacity:1}
+.lg{display:inline-flex;flex-direction:column;align-items:flex-start;text-align:left;position:relative;padding:3px 0 3px 16px;font-family:Montserrat,"Pretendard Variable",sans-serif;font-weight:600;font-size:clamp(26px,7.4vw,34px);line-height:1.08;letter-spacing:.075em;color:var(--ink)}
+.lg::before{content:'';position:absolute;left:0;top:2px;bottom:2px;width:2px;background:var(--ink);transform:scaleY(0);transform-origin:50% 0;transition:transform 900ms cubic-bezier(.22,.8,.2,1)}
+.lg.go2::before{transform:scaleY(1)}
+.lg span{display:block;opacity:0;filter:blur(14px);transform:translateX(-16px);transition:opacity 1200ms var(--out),filter 1200ms var(--out),transform 1200ms var(--out)}
+.lg.go2 span{opacity:1;filter:blur(0);transform:none}
+.lg.go2 span:nth-child(1){transition-delay:650ms}.lg.go2 span:nth-child(2){transition-delay:900ms}
+.lg u{text-decoration:none;color:#3FA9B0;display:inline-block;opacity:0;filter:blur(10px);transition:opacity 900ms var(--out),filter 900ms var(--out)}
+.lg.go2 u{opacity:1;filter:blur(0);transition-delay:1700ms}
+#fin .f2{margin-top:18px;padding-left:.42em;font-family:Montserrat,sans-serif;font-weight:600;font-size:10px;letter-spacing:.42em;color:var(--sub);opacity:0;filter:blur(8px);transition:opacity 1300ms var(--out),filter 1300ms var(--out)}
+#fin .f2.go2{opacity:1;filter:none}
+#fin-re{position:absolute;bottom:max(30px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut);padding:10px;opacity:0;transition:opacity 900ms}
+#fin-re.go2{opacity:1}
+@media (max-height:600px){.card{padding:10px 14px 12px;margin-top:10px}.dial{margin:9px 0 5px}.q{margin-top:9px}.tabs button{padding:7px 4px}.ch button,.go{padding:11px 6px}.tip{min-height:98px}}
+@media (max-height:500px){.field{padding:9px 12px}label.f{margin-top:5px}.seg{margin-bottom:6px}.seg button{padding:6px}h1{font-size:20px}.terms{height:60px}.cap{min-height:0;font-size:11px}.tip{min-height:84px}.tip p{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;transition-duration:1ms!important;transition-delay:0s!important}}
+</style>
+</head>
+<body data-tone="tax">
+<div id="sky" aria-hidden="true"></div>
+<div id="app">
+  <header><span>MAKESBETTER DIRECTION</span><b>COACHING</b></header>
+  <div id="st"><span id="st-n">01 / 06</span><i></i><span id="st-t">같은 분배금</span><button type="button" id="st-back" hidden>이전</button></div>
+  <div id="bar"><i></i></div>
+  <main>
+    <!-- 01 -->
+    <section class="sc on" data-t="같은 분배금">
+      <h1>같은 분배금 100만 원,<br>받는 돈은 <b id="h1n">84만 6천 원</b></h1>
+      <div class="card">
+        <div class="tabs" role="tablist" id="tabA"><button role="tab" aria-selected="true" data-k="tax">일반 계좌</button><button role="tab" aria-selected="false" data-k="isa">ISA</button><button role="tab" aria-selected="false" data-k="pen">연금계좌</button></div>
+        <div class="dial"><svg viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.9155" pathLength="100"/><circle class="pr" id="arcA" cx="18" cy="18" r="15.9155" pathLength="100"/></svg>
+          <div class="in"><small>받는 돈</small><strong id="vA">846,000원</strong><em id="eA">세금 154,000원</em></div></div>
+        <p class="cap" id="cA"></p>
+      </div>
+      <p class="q">당신의 월배당은 어느 계좌에 있나요?</p>
+      <div class="ch" data-q="0"><button type="button">일반 계좌</button><button type="button">ISA·연금</button><button type="button">아직 없어요</button></div>
+    </section>
+    <!-- 02 -->
+    <section class="sc" data-t="매달 얼마" data-tone="warm">
+      <h1>매달 <b id="h2n">100만 원</b>을<br>받으려면</h1>
+      <div class="card">
+        <div class="tabs" role="tablist" id="tabB"><button role="tab" aria-selected="false" data-r="4">연 4% 가정</button><button role="tab" aria-selected="true" data-r="6">연 6% 가정</button><button role="tab" aria-selected="false" data-r="8">연 8% 가정</button></div>
+        <div class="row"><button type="button" class="rnd" id="minus" aria-label="줄이기">−</button>
+          <div class="dial"><svg viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.9155" pathLength="100"/><circle class="pr" id="arcB" cx="18" cy="18" r="15.9155" pathLength="100"/></svg>
+            <div class="in"><small>매달</small><strong id="vB">100만 원</strong><em>세금 전</em></div></div>
+          <button type="button" class="rnd" id="plus" aria-label="늘리기">+</button></div>
+        <div class="need"><span>필요한 원금</span><b id="needB">2억 원</b></div>
+      </div>
+      <button type="button" class="go" data-next>이 목표로 계속</button>
+    </section>
+    <!-- 03 -->
+    <section class="sc" data-t="궁금한 것" data-tone="isa">
+      <h1>지금 가장<br><b>궁금한 것</b>은 무엇인가요?</h1>
+      <p class="lead">고르신 것부터 코칭에서 다룹니다.</p>
+      <div class="ch" data-q="2" style="flex-direction:column;margin-top:18px"><button type="button">어느 계좌에 담을지</button><button type="button">얼마부터 시작할지</button><button type="button">분배금이 줄면 어떻게 할지</button></div>
+    </section>
+    <!-- 04 -->
+    <section class="sc" data-t="유용한 팁" data-tone="tax">
+      <h1>월배당, <b>세 가지</b>만</h1>
+      <div class="card">
+        <div class="tabs" role="tablist" id="tabC"><button role="tab" aria-selected="true" data-i="0">세금</button><button role="tab" aria-selected="false" data-i="1">분배금</button><button role="tab" aria-selected="false" data-i="2">재투자</button></div>
+        <div class="tip" id="tipC"></div>
+      </div>
+      <button type="button" class="go" data-next>월배당 코칭 신청하기</button>
+    </section>
+    <!-- 05 -->
+    <section class="sc" data-t="신청 전에" data-tone="pen">
+      <h1>받는 것도,<br>권하는 것도 <b>없습니다.</b></h1>
+      <p class="lead">아는 것을 나누는 자리입니다.</p>
+      <div class="card"><ul class="pre">
+        <li><i>01</i><div><b>배정</b><span>전문 FC를 한 분씩 배정합니다.</span></div></li>
+        <li><i>02</i><div><b>연락</b><span>배정까지 2~3일, 순서대로 연락드립니다.</span></div></li>
+        <li><i>03</i><div><b>배정 확정</b><span>담당 디렉터가 코칭을 접수합니다.</span></div></li>
+      </ul></div>
+      <button type="button" class="go" data-next>신청서 쓰기</button>
+    </section>
+    <!-- 06 -->
+    <section class="sc" data-t="코칭 신청" data-tone="isa">
+      <div class="card" style="align-items:stretch;margin-top:0">
+        <form id="form" novalidate>
+          <div id="p0">
+            <div class="seg" id="seg"><button type="button" data-mode="intro" aria-pressed="false">소개로 왔어요</button><button type="button" data-mode="direct" aria-pressed="true">처음이에요</button></div>
+            <label class="f">성함<input class="field" id="f-name" autocomplete="name" placeholder="홍길동"></label>
+            <label class="f">지역<select class="field" id="f-area"><option value="" disabled selected>지역 선택</option><option>서울</option><option>경기</option><option>인천</option><option>부산</option><option>대구</option><option>광주</option><option>대전</option><option>울산</option><option>세종</option><option>강원</option><option>충북</option><option>충남</option><option>전북</option><option>전남</option><option>경북</option><option>경남</option><option>제주</option></select></label>
+            <label class="f" id="refw" hidden>소개해 주신 분 성함<input class="field" id="f-ref" placeholder="소개해 주신 분"></label>
+          </div>
+          <div id="p1" hidden>
+            <label class="f">휴대폰 번호<input class="field" id="f-tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></label>
+            <div class="terms" tabindex="0" role="region" aria-label="개인정보 수집·이용 동의 내용"><b>개인정보 수집·이용 동의 (필수)</b><p><i>1. 수집·이용하는 자</i>메이크스베러(MAKESBETTER DIRECTION)</p><p><i>2. 수집·이용 목적</i>월배당 코칭 신청 접수와 본인 확인, 담당 FC 배정, 코칭 일정 안내를 위한 전화·문자 연락, 신청 내용에 맞춘 코칭 준비</p><p><i>3. 수집 항목</i>직접 적으신 것: 성함, 지역, 휴대폰 번호, 소개해 주신 분 성함(소개로 오신 경우)<br>페이지에서 고르신 것: 질문에 대한 선택 내용, 목표 금액과 가정 분배율<br>자동으로 기록되는 것: 접수 일시, 기기·브라우저 종류, 유입 경로, 신청까지 걸린 시간</p><p><i>4. 보유·이용 기간</i>신청일로부터 1년. 그 전이라도 삭제를 요청하시면 지체 없이 파기하며, 기간이 끝나면 복구할 수 없는 방법으로 파기합니다.</p><p><i>5. 동의를 거부할 권리</i>동의하지 않으실 수 있습니다. 다만 동의하지 않으시면 연락드릴 방법이 없어 코칭 신청이 접수되지 않습니다.</p><p><i>6. 이용 범위</i>수집한 정보는 위 목적에만 쓰며, 법령에 따른 경우를 제외하고 본인 동의 없이 외부에 제공하지 않습니다.</p><p><i>7. 신청 대상</i>만 14세 미만은 신청하실 수 없습니다.</p><p><i>8. 열람·정정·삭제 요청과 문의</i>카카오톡 채널 ‘MAKESBETTER’</p></div>
+            <label class="agree"><input type="checkbox" id="f-agree"><span>위 내용을 읽었고 동의합니다. (필수)</span></label>
+          </div>
+          <div id="p2" hidden>
+            <h1 id="d-h" style="font-size:20px">신청이 접수되었습니다</h1>
+            <p class="lead" id="d-p">전문 FC를 배정한 뒤 순서대로 연락드립니다. 2~3일 걸립니다.</p>
+            <div class="sum" id="sum"></div>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+          <button type="submit" class="go" id="next" style="margin-top:4px">다음</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <p class="note" id="note"></p>
+</div>
+<div id="fin" aria-live="polite"><p class="f1">방향이 달라지면<br>도착하는 곳이 <b>달라집니다.</b></p><div class="vl"></div><div class="lg" role="img" aria-label="MAKES BETTER"><span>MAKES</span><span>BE<u>++</u>ER</span></div><p class="f2">LIFE, BETTER.</p><button type="button" id="fin-re">처음으로</button></div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)},B=document.body,scs=[].slice.call(document.querySelectorAll('.sc')),N=scs.length;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var RECEIVER='makesbetter.direction@gmail.com';
+  var CONNECTED=!!RECEIVER,T0=Date.now();
+  var S={sc:0,acc:'tax',ans:[null,null,null],amt:3,rate:6,tip:0,mode:'direct',step:0};
+  var AMT=[30,50,70,100,150,200,300,500];
+  var ACC={tax:{get:'846,000원',tx:'세금 154,000원',p:84.6,h:'84만 6천 원',cap:'일반 계좌는 분배금을 받을 때마다 배당소득세 15.4%를 떼고 들어옵니다.'},
+           isa:{get:'1,000,000원',tx:'세금 0원',p:100,h:'100만 원',cap:'ISA 일반형은 계좌 순이익 200만 원까지 비과세, 넘는 부분만 9.9%입니다.'},
+           pen:{get:'1,000,000원',tx:'지금은 0원',p:100,h:'100만 원',cap:'연금계좌는 계좌 안에서는 떼지 않고, 연금으로 받을 때 3.3~5.5%를 냅니다.'}};
+  var TIPS=[{tone:'tax',t:'어느 계좌인가',p:'일반 계좌는 받을 때마다 15.4%를 뗍니다. ISA와 연금계좌는 떼는 시점과 세율이 다릅니다.',f:'15.4% · 9.9% · 3.3~5.5%'},
+            {tone:'warm',t:'분배금은 약속이 아닙니다',p:'분배금은 달라지거나 없을 수 있습니다. 매달 나온다고 해서 수익이 안정적이라는 뜻은 아닙니다.',f:'금융감독원 안내 · 2026.12'},
+            {tone:'pen',t:'다시 사면 수량이 늘어납니다',p:'쓰지 않는 분배금으로 다시 사면 보유 수량이 늘어납니다. 일반 계좌는 세금을 뗀 나머지만 다시 삽니다.',f:'재투자'}];
+  var NOTES=['2026년 12월 기준 세율 · 금융소득이 연 2,000만 원을 넘으면 종합과세 대상입니다 · 세법은 바뀔 수 있습니다',
+             '단순 계산입니다(매달 금액 × 12 ÷ 분배율). 분배율은 가정이며 분배금은 달라지거나 없을 수 있습니다 · 투자에는 원금 손실이 있을 수 있습니다','',
+             '세율은 2026년 12월 기준이며 세법은 바뀔 수 있습니다 · 투자에는 원금 손실이 있을 수 있습니다','',''];
+  // 스카이라인: 열두 달
+  var sky=$('sky'),HS=[46,62,38,74,54,88,60,96,50,80,66,100];
+  HS.forEach(function(h){var i=document.createElement('i');i.style.height=h+'%';sky.appendChild(i)});
+  function lights(n){[].forEach.call(sky.children,function(el,j){el.classList.toggle('on',j<n)})}
+  function won(m){var e=Math.floor(m/10000),r=m%10000;return (e?e+'억':'')+(r?(e?' ':'')+r.toLocaleString('ko-KR')+'만':'')+' 원'}
+  function tone(t){B.dataset.tone=t;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(B).getPropertyValue('--bg').trim()}
+  function setAcc(k){S.acc=k;var a=ACC[k];[].forEach.call($('tabA').children,function(b){b.setAttribute('aria-selected',b.dataset.k===k)});
+    $('vA').textContent=a.get;$('eA').textContent=a.tx;$('cA').textContent=a.cap;$('h1n').textContent=a.h;$('arcA').style.strokeDashoffset=100-a.p;tone(k);lights(k==='tax'?10:12)}
+  function setB(){var m=AMT[S.amt],need=Math.round(m*12/(S.rate/100));$('vB').textContent=m+'만 원';$('h2n').textContent=m+'만 원';$('needB').textContent=won(need);
+    $('arcB').style.strokeDashoffset=100-(S.amt+1)/AMT.length*100;[].forEach.call($('tabB').children,function(b){b.setAttribute('aria-selected',+b.dataset.r===S.rate)});
+    lights(Math.round((S.amt+1)/AMT.length*12))}
+  function setTip(i){S.tip=i;var t=TIPS[i];[].forEach.call($('tabC').children,function(b){b.setAttribute('aria-selected',+b.dataset.i===i)});
+    $('tipC').innerHTML='<strong>'+esc(t.t)+'</strong><p>'+esc(t.p)+'</p><span class="fig">'+esc(t.f)+'</span>';tone(t.tone);lights(i===0?10:i===1?7:12)}
+  function show(i){S.sc=i;scs.forEach(function(s,j){s.classList.toggle('on',j===i)});var s=scs[i];
+    $('st-n').textContent='0'+(i+1)+' / 0'+N;$('st-t').textContent=s.dataset.t;$('st-back').hidden=i===0||(i===N-1&&S.step===2);
+    $('bar').firstElementChild.style.transform='scaleX('+((i+1)/N)+')';$('note').textContent=NOTES[i]||'';
+    if(i===0)setAcc(S.acc);else if(i===1){tone('warm');setB()}else if(i===3)setTip(S.tip);else{tone(s.dataset.tone||'isa');lights(i===2?6:i===4?9:12)}
+    if(i===N-1)paint()}
+  $('tabA').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setAcc(b.dataset.k)});
+  $('tabB').addEventListener('click',function(e){var b=e.target.closest('button');if(b){S.rate=+b.dataset.r;setB()}});
+  $('tabC').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setTip(+b.dataset.i)});
+  $('minus').addEventListener('click',function(){S.amt=Math.max(0,S.amt-1);setB()});
+  $('plus').addEventListener('click',function(){S.amt=Math.min(AMT.length-1,S.amt+1);setB()});
+  var busy=false;
+  document.addEventListener('click',function(e){
+    var c=e.target.closest('.ch button');
+    if(c&&!busy){var q=+c.parentNode.dataset.q,j=[].indexOf.call(c.parentNode.children,c);S.ans[q]=c.textContent;
+      [].forEach.call(c.parentNode.children,function(x){x.classList.toggle('sel',x===c)});
+      if(q===0)setAcc(j===0?'tax':j===1?'isa':S.acc);
+      busy=true;setTimeout(function(){busy=false;show(S.sc+1)},620);return}
+    if(e.target.closest('[data-next]'))show(S.sc+1)});
+  $('st-back').addEventListener('click',function(){if(S.sc===N-1&&S.step===1){S.step=0;paint();return}if(S.sc>0)show(S.sc-1)});
+  // 신청서
+  function paint(){$('p0').hidden=S.step!==0;$('p1').hidden=S.step!==1;$('p2').hidden=S.step!==2;$('err').textContent='';
+    $('next').textContent=S.step===0?'다음':S.step===1?'신청하기':'마치기';$('refw').hidden=S.mode!=='intro';
+    [].forEach.call($('seg').children,function(b){b.setAttribute('aria-pressed',b.dataset.mode===S.mode)});
+    $('st-back').hidden=S.step===2;
+    if(S.step===2){$('d-h').textContent=CONNECTED?'신청이 접수되었습니다':'아직 전송 연결 전입니다';$('d-p').textContent=CONNECTED?'전문 FC를 배정한 뒤 순서대로 연락드립니다. 2~3일 걸립니다.':'실제로 접수되지 않았습니다. 적으신 내용은 아래와 같습니다.';
+      $('sum').innerHTML=[['성함',S.name],['지역',S.area],['신청 주제','월배당 코칭'],['연락처',S.tel]].map(function(r){return '<div><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>'}).join('')}}
+  $('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(b){S.mode=b.dataset.mode;paint()}});
+  $('f-tel').addEventListener('input',function(){var d=this.value.replace(/\D/g,'').slice(0,11);this.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(d.length-4)});
+  ['f-area','f-agree','f-name'].forEach(function(id){$(id).addEventListener('change',function(){$('err').textContent=''})});
+  $('form').addEventListener('submit',function(e){e.preventDefault();
+    S.name=$('f-name').value.trim();S.area=$('f-area').value;S.ref=$('f-ref').value.trim();S.tel=$('f-tel').value.trim();
+    if(S.step===2){fin(true);return}
+    if(S.step===0){if(!S.name){$('err').textContent='성함을 적어 주세요.';return}if(!S.area){$('err').textContent='지역을 골라 주세요.';return}S.step=1;paint();return}
+    if(!/^01\d{8,9}$/.test(S.tel.replace(/\D/g,''))){$('err').textContent='연락받으실 번호를 적어 주세요.';return}
+    if(!$('f-agree').checked){$('err').textContent='수집 동의에 체크해 주세요.';return}
+    if(!CONNECTED){S.step=2;paint();return}
+    var nb=$('next');if(nb.disabled)return;nb.disabled=true;$('err').textContent='접수하고 있습니다.';
+    sendLead(function(ok){nb.disabled=false;if(ok){S.step=2;paint()}else{$('err').textContent='접수되지 않았습니다. 잠시 뒤 다시 눌러 주세요.'}})});
+  var MB={pk:'37rMXVT1INDvECR8k',sv:'service_lehvmhu',tp:'template_o2bn4wc',subject:'월배당DB'};
+  function p2(n){return (n<10?'0':'')+n}
+  function device(){var u=navigator.userAgent||'',os=/iPhone|iPod/.test(u)?'아이폰':/iPad/.test(u)?'아이패드':/Android/.test(u)?'안드로이드':/Mac/.test(u)?'맥':/Windows/.test(u)?'윈도우 PC':'기타',
+    v=(u.match(/OS (\d+[_\d]*) like Mac/)||u.match(/Android (\d+[.\d]*)/)||[])[1]||'',md=(u.match(/Android [^;]+; ([^;)]+?)(?: Build|\))/)||[])[1]||'',
+    br=/Instagram/.test(u)?'인스타그램 앱':/KAKAOTALK/i.test(u)?'카카오톡 앱':/FBAN|FBAV/.test(u)?'페이스북 앱':/NAVER/.test(u)?'네이버 앱':/SamsungBrowser/.test(u)?'삼성 인터넷':/CriOS|Chrome/.test(u)?'크롬':/Safari/.test(u)?'사파리':'기타';
+    return os+(v?' '+v.replace(/_/g,'.'):'')+(md&&md!=='K'?' · '+md:'')+' · '+br+' · 화면 '+screen.width+'×'+screen.height}
+  function source(){var q=new URLSearchParams(location.search),a=[];['s','utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){var v=q.get(k);if(v)a.push(k.replace('utm_','')+'='+v.slice(0,60))});
+    var r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}return (a.join(', ')||'꼬리표 없음')+(r?' · 이전 페이지 '+r:'')}
+  function sendLead(cb){
+    var d=new Date(),when=d.getFullYear()+'.'+p2(d.getMonth()+1)+'.'+p2(d.getDate())+' ('+'일월화수목금토'.charAt(d.getDay())+') '+p2(d.getHours())+':'+p2(d.getMinutes()),
+      sec=Math.round((Date.now()-T0)/1000),test=/[?&]mailtest=1/.test(location.search),m=AMT[S.amt],
+      rows=[['성함',S.name],['지역',S.area],['휴대폰 번호',S.tel],['신청 주제','월배당 코칭'],['오신 경로',S.mode==='intro'?'소개로 왔어요':'처음이에요']];
+    if(S.mode==='intro')rows.push(['소개해 주신 분',S.ref||'-']);
+    rows.push(['','']);rows.push(['월배당이 있는 계좌',S.ans[0]||'-']);rows.push(['받고 싶은 금액','매달 '+m+'만 원 (연 '+S.rate+'% 가정 시 원금 '+won(Math.round(m*12/(S.rate/100)))+')']);rows.push(['가장 궁금한 것',S.ans[2]||'-']);
+    rows.push(['','']);rows.push(['접수 일시',when]);rows.push(['유입 경로',source()]);rows.push(['기기',device()]);rows.push(['신청까지 걸린 시간',Math.floor(sec/60)+'분 '+(sec%60)+'초']);
+    var body='<div style="font-family:system-ui,-apple-system,Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif;font-size:15px;line-height:1.8;color:#111">'+rows.map(function(r){return r[0]?'<b>'+esc(r[0])+'</b>: '+esc(r[1]||'-'):''}).join('<br>')+'</div>',
+      prm={subject:(test?'[발송 시험] ':'')+MB.subject+' · '+S.name+' · '+S.area,body:body,to_email:RECEIVER,site_label:' · 월배당DB',consult_type:'월배당 코칭 신청',date:when,time:'-',name:S.name,phone:S.tel,email:'-',memo:'',director:'-'};
+    if(!window.emailjs){cb(false);return}
+    var done=false,t=setTimeout(function(){if(!done){done=true;cb(false)}},15000);
+    try{emailjs.send(MB.sv,MB.tp,prm,{publicKey:MB.pk}).then(function(){if(!done){done=true;clearTimeout(t);cb(true)}},function(e){console.error(e);if(!done){done=true;clearTimeout(t);cb(false)}})}catch(e){console.error(e);if(!done){done=true;clearTimeout(t);cb(false)}}}
+  // 클로징
+  var finT=[];function fin(on){var q=$('fin').children;finT.forEach(clearTimeout);finT=[];
+    if(on){tone('isa');document.documentElement.classList.add('fin');[600,1700,2300,4700,6100].forEach(function(t,j){finT.push(setTimeout(function(){q[j].classList.add('go2')},t))})}
+    else{for(var j=0;j<q.length;j++)q[j].classList.remove('go2');document.documentElement.classList.remove('fin');
+      S={sc:0,acc:'tax',ans:[null,null,null],amt:3,rate:6,tip:0,mode:'direct',step:0};['f-name','f-ref','f-tel'].forEach(function(id){$(id).value=''});$('f-area').value='';$('f-agree').checked=false;
+      [].forEach.call(document.querySelectorAll('.ch .sel'),function(x){x.classList.remove('sel')});show(0)}}
+  $('fin-re').addEventListener('click',function(){fin(false)});
+  show(0);
+})();
+</script>
+</body>
+</html>
