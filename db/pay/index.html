@@ -101,6 +101,26 @@ h1 b{font-weight:600}
 #dots{position:fixed;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
 #dots i{width:3px;height:3px;border-radius:3px;background:rgba(120,130,146,.35);transition:height 500ms var(--out),background 500ms}
 #dots i.on{height:16px;background:var(--ac)}
+#open{position:fixed;inset:0;z-index:6;background:#0D1014;color:#F2F4F6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px;overflow:hidden}
+#open video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+#open::before{content:'';position:absolute;left:50%;top:38%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;background:radial-gradient(closest-side,rgba(60,170,178,.2),rgba(13,16,20,0) 70%);animation:breath 5s ease-in-out infinite}
+#open::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,20,.5),rgba(13,16,20,.15) 40%,rgba(13,16,20,.82))}
+@keyframes breath{50%{transform:scale(1.12);opacity:.7}}
+#open>p{position:relative;z-index:1}#o-nt,#o-hint{z-index:1}
+#o-nt{position:absolute;top:max(18px,env(safe-area-inset-top));left:14px;right:14px;max-width:440px;margin:0 auto;display:flex;gap:12px;align-items:center;text-align:left;padding:13px 15px;border-radius:20px;background:rgba(245,246,248,.94);color:#1E242C;box-shadow:0 12px 34px rgba(0,0,0,.4);transform:translateY(-140%);transition:transform 700ms cubic-bezier(.2,.9,.2,1)}
+#o-nt.go{transform:none}
+#o-nt i{width:38px;height:38px;border-radius:10px;background:#1F8F96;flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:600;font-size:17px}
+#o-nt b{display:block;font-size:14px;font-weight:600}#o-nt span{display:block;font-size:13.5px;color:#4E5661;margin-top:1px}
+#o-nt small{margin-left:auto;align-self:flex-start;font-size:11.5px;color:#8A919B}
+#o-lb{font-size:13px;letter-spacing:.06em;color:rgba(242,244,246,.62);opacity:0;transition:opacity 600ms}
+#o-num{margin-top:8px;font-weight:200;font-size:clamp(46px,15.5vw,76px);letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.05;opacity:0;transition:opacity 600ms,color 500ms}
+#o-num.q{font-weight:500;color:#5FD3DA}
+#o-ln{margin-top:26px;font-weight:300;font-size:clamp(19px,5.6vw,24px);letter-spacing:-.035em;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity 800ms,transform 800ms var(--out)}
+#o-ln b{font-weight:600}
+#o-hint{position:absolute;bottom:max(26px,env(safe-area-inset-bottom));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:rgba(242,244,246,.6);opacity:0;transition:opacity 700ms}
+#o-hint i{width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;animation:dn 1.8s ease-in-out infinite}
+#open .on{opacity:1!important;transform:none!important}
+.opn .door{z-index:12}.opn #slit{z-index:11}
 /* 문: 양쪽에서 닫혔다가 흰 틈을 남기고 열린다 */
 .door{position:fixed;top:0;bottom:0;width:50.5%;z-index:0;background:var(--door) radial-gradient(120% 80% at 50% 40%,rgba(255,255,255,.1),rgba(0,0,0,.12));transition:transform 520ms cubic-bezier(.6,0,.3,1);pointer-events:none;display:flex;align-items:center}
 #dl{left:0;transform:translateX(-101%);justify-content:flex-end}#dr{right:0;transform:translateX(101%);justify-content:flex-start}
@@ -152,6 +172,7 @@ form .go{max-width:none;margin-top:6px}
 </style>
 </head>
 <body>
+<div id="open"><div id="o-nt"><i>₩</i><div><b>입금 알림</b><span>급여 3,000,000원이 입금되었습니다</span></div><small>지금</small></div><p id="o-lb">입금</p><p id="o-num">3,000,000원</p><p id="o-ln"><b>입금 300만 원.</b><br>월말 잔액은?</p><div id="o-hint"><span>아래로 내려 보세요</span><i></i></div></div>
 <div id="dots" aria-hidden="true"></div>
 <div id="app">
   <header><button type="button" id="st-back" hidden>이전</button><span>MAKESBETTER</span><b id="st-n">1 / 7</b></header>
@@ -223,7 +244,19 @@ form .go{max-width:none;margin-top:6px}
     document.body.style.touchAction=v.form?'manipulation':'none';
     if(S.ans[0]&&i===3)mark(0);if(v.form)bindForm()}
   function mark(q){[].forEach.call(document.querySelectorAll('.ch[data-q="'+q+'"] button'),function(b){b.classList.toggle('sel',b.textContent===S.ans[q])})}
-  var busy=false;
+  var busy=false,OPEN_VIDEO='';
+  var opening=true,opT=[];
+  function playOpen(){var O=$('open'),nm=$('o-num'),lb=$('o-lb');H.classList.add('opn');O.hidden=false;opening=true;opT.forEach(clearTimeout);opT=[];
+    ['o-nt','o-lb','o-num','o-ln','o-hint'].forEach(function(id){$(id).classList.remove('go','on','q')});nm.textContent='3,000,000원';lb.textContent='입금';
+    if(OPEN_VIDEO&&!O.querySelector('video')){var v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.src=OPEN_VIDEO;O.insertBefore(v,O.firstChild)}
+    function at(t,f){opT.push(setTimeout(f,t))}
+    at(500,function(){$('o-nt').classList.add('go')});
+    at(1500,function(){lb.classList.add('on');nm.classList.add('on')});
+    at(2700,function(){lb.textContent='월말 잔액';var t0=performance.now();(function f(n){if(!opening)return;var k=Math.min(1,(n-t0)/2300),e=k*k*(3-2*k),v=Math.round(3000000*(1-e)/100)*100;nm.textContent=v.toLocaleString('ko-KR')+'원';if(k<1)requestAnimationFrame(f);else{nm.textContent='?';nm.classList.add('q')}})(t0)});
+    at(5400,function(){$('o-ln').classList.add('on')});
+    at(6600,function(){$('o-hint').classList.add('on')})}
+  function leaveOpen(){if(!opening||busy)return;opening=false;busy=true;opT.forEach(clearTimeout);H.classList.add('shut');
+    setTimeout(function(){$('open').hidden=true;setTimeout(function(){H.classList.remove('shut');setTimeout(function(){H.classList.remove('opn');busy=false},560)},380)},560)}
   function tween(from,to){var el=$('c-v'),t0=performance.now();(function f(n){var k=Math.min(1,(n-t0)/900),e=1-Math.pow(1-k,3);el.textContent=w(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
   var REM=[1,.5,.2,.2,.2];
   function go(i,quick){if(busy||i<0||i>=N||i===S.sc)return;busy=true;var tx=$('tx'),fwd=i>S.sc,from=S.sc;
@@ -236,11 +269,11 @@ form .go{max-width:none;margin-top:6px}
     else if(drop){setTimeout(function(){H.classList.add('drop');setTimeout(function(){enter();H.classList.remove('drop');show(60)},720)},200)}
     else{setTimeout(function(){enter();show(40)},330)}}
   // 스크롤은 다음 장면을 부르는 신호: 한 번에 한 장면
-  var acc=0,wt;addEventListener('wheel',function(e){if(S.sc===N-1)return;acc+=e.deltaY;clearTimeout(wt);wt=setTimeout(function(){acc=0},160);if(Math.abs(acc)>40){go(S.sc+(acc>0?1:-1));acc=0}},{passive:true});
+  var acc=0,wt;addEventListener('wheel',function(e){if(opening){if(e.deltaY>20)leaveOpen();return}if(S.sc===N-1)return;acc+=e.deltaY;clearTimeout(wt);wt=setTimeout(function(){acc=0},160);if(Math.abs(acc)>40){go(S.sc+(acc>0?1:-1));acc=0}},{passive:true});
   var ty=null;addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});
-  addEventListener('touchend',function(e){if(ty==null||S.sc===N-1)return;var dy=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(dy)>44)go(S.sc+(dy>0?1:-1))},{passive:true});
-  addEventListener('keydown',function(e){if(S.sc===N-1)return;if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' ')go(S.sc+1);if(e.key==='ArrowUp'||e.key==='PageUp')go(S.sc-1)});
-  $('hint').addEventListener('click',function(){go(S.sc+1)});
+  addEventListener('touchend',function(e){if(ty==null||S.sc===N-1)return;var dy=ty-e.changedTouches[0].clientY;ty=null;if(opening){if(dy>44)leaveOpen();return}if(Math.abs(dy)>44)go(S.sc+(dy>0?1:-1))},{passive:true});
+  addEventListener('keydown',function(e){if(opening){if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '||e.key==='Enter')leaveOpen();return}if(S.sc===N-1)return;if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' ')go(S.sc+1);if(e.key==='ArrowUp'||e.key==='PageUp')go(S.sc-1)});
+  $('hint').addEventListener('click',function(){go(S.sc+1)});$('o-hint').addEventListener('click',leaveOpen);
   $('st-back').addEventListener('click',function(){if(S.sc===N-1&&S.step===1){S.step=0;paint();return}go(S.sc-1,true)});
   document.addEventListener('click',function(e){
     if(e.target.closest('#minus')){S.pay=Math.max(0,S.pay-1);put();return}
@@ -289,9 +322,9 @@ form .go{max-width:none;margin-top:6px}
     try{emailjs.send(MB.sv,MB.tp,prm,{publicKey:MB.pk}).then(function(){if(!done){done=true;clearTimeout(t);cb(true)}},function(e){console.error(e);if(!done){done=true;clearTimeout(t);cb(false)}})}catch(e){console.error(e);if(!done){done=true;clearTimeout(t);cb(false)}}}
   var finT=[];function fin(on){var q=$('fin').children;finT.forEach(clearTimeout);finT=[];
     if(on){H.classList.add('fin');[600,1700,2300,4700,6100].forEach(function(t,j){finT.push(setTimeout(function(){q[j].classList.add('go2')},t))})}
-    else{for(var j=0;j<q.length;j++)q[j].classList.remove('go2');H.classList.remove('fin');S={sc:0,pay:2,ans:[null,null],mode:'direct',step:0};busy=false;put()}}
+    else{for(var j=0;j<q.length;j++)q[j].classList.remove('go2');H.classList.remove('fin');S={sc:0,pay:2,ans:[null,null],mode:'direct',step:0};busy=false;put();playOpen()}}
   $('fin-re').addEventListener('click',function(){fin(false)});
-  put();
+  put();playOpen();
 })();
 </script>
 </body>
