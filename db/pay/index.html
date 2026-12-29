@@ -42,10 +42,10 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;j
 #tx{width:100%;margin-top:clamp(20px,5vh,40px);min-height:0;display:flex;flex-direction:column;align-items:center}
 #tx.sw>*{opacity:0;transform:translateY(8px)}
 #tx.sw.up>*{transform:translateY(-30px)}#tx.sw.dn>*{transform:translateY(30px)}
-.drop #coin{transform:translateY(125%) scale(.22);opacity:0;transition:transform 640ms cubic-bezier(.5,0,.8,.4),opacity 640ms}
+.drop #coin{transform:translate(-78%,95%) scale(.06);opacity:.9;transition:transform 720ms cubic-bezier(.5,0,.7,.3),opacity 720ms}
 .shut #coin{box-shadow:0 18px 40px rgba(40,44,52,.35),0 0 0 1px rgba(255,255,255,.5)}.shut header,.shut #hint,.shut .note{opacity:.0;transition:opacity 200ms}header,#hint,.note{transition:opacity 400ms}
 #tx>*{transition:opacity 500ms var(--out),transform 500ms var(--out)}
-.lb{font-size:11px;letter-spacing:.22em;color:var(--ac);font-weight:500}
+.lb{font-size:13px;letter-spacing:.02em;color:var(--ac);font-weight:500}
 h1{margin-top:10px;font-weight:300;font-size:clamp(22px,6.4vw,28px);line-height:1.38;letter-spacing:-.04em}
 h1 b{font-weight:600}
 .big{margin-top:6px;font-weight:600;font-size:clamp(44px,15vw,64px);letter-spacing:-.05em;line-height:1.05;font-variant-numeric:tabular-nums}
@@ -79,6 +79,8 @@ h1 b{font-weight:600}
 #chart .pa{stroke:var(--ac);stroke-width:2.2}#chart .pb{stroke:var(--ink);stroke-width:2.4}
 .ch1 #chart .pa{stroke-dashoffset:0}.ch2 #chart .pb{stroke-dashoffset:0;transition-delay:500ms}
 .ch2 #gA{transform:scaleY(.4)}.ch2 #chart .pa{stroke:#AEB4BD}
+#chart circle{opacity:0;transition:opacity 500ms,transform 1100ms var(--out),fill 700ms}#chart .dA{fill:var(--ac);transform-origin:298px 150px}#chart .dB{fill:var(--ink)}
+.ch1 #chart .dA{opacity:1;transition-delay:1700ms}.ch2 #chart .dA{opacity:1;transition-delay:0s;fill:#AEB4BD;transform:translateY(84px)}.ch2 #chart .dB{opacity:1;transition-delay:2200ms}
 #chart line{stroke:rgba(120,130,146,.3);stroke-width:.7}
 #chart .gd{stroke-dasharray:2 4}
 #chart text{font-size:9px;fill:var(--mut);font-family:inherit}
@@ -145,7 +147,7 @@ form .go{max-width:none;margin-top:6px}
 #fin-re{position:absolute;bottom:max(30px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut);padding:10px;opacity:0;transition:opacity 900ms}
 #fin-re.go2{opacity:1}
 [hidden]{display:none!important}
-@media (max-height:520px){h1{font-size:20px}.big{font-size:40px}.ch{gap:8px}.ch button,.go{padding:11px 8px}.field{padding:10px 14px}label.f{margin-top:8px}.seg{margin-bottom:8px}.terms{height:58px;margin-top:8px}.agree{margin-top:8px}.pre li{padding:8px 0}.rnd{width:38px;height:38px}#hint{height:30px}}
+@media (max-height:520px){.rv{padding:10px 14px;margin-top:8px}.rv p{font-size:13px;line-height:1.5}.key{font-size:28px;margin-top:8px}h1{font-size:20px}.big{font-size:40px}.ch{gap:8px}.ch button,.go{padding:11px 8px}.field{padding:10px 14px}label.f{margin-top:8px}.seg{margin-bottom:8px}.terms{height:58px;margin-top:8px}.agree{margin-top:8px}.pre li{padding:8px 0}.rnd{width:38px;height:38px}#hint{height:30px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;transition-duration:1ms!important;transition-delay:0s!important}}
 </style>
 </head>
@@ -156,7 +158,7 @@ form .go{max-width:none;margin-top:6px}
   <main>
     <div id="coin" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.9155" pathLength="100"/><circle class="a" id="arA" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><circle class="b" id="arB" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-50"/><circle class="c" id="arC" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="100 100"/></svg>
       <div><small id="c-l">월급</small><strong id="c-v">300만 원</strong></div></div>
-    <div id="chart" aria-hidden="true"><svg viewBox="0 0 300 160"><line x1="0" y1="150" x2="300" y2="150"/><line class="gd" x1="150" y1="6" x2="150" y2="150"/><line class="gd" x1="298" y1="6" x2="298" y2="150"/><g id="gA"><path class="pa" id="pA" pathLength="100"/></g><path class="pb" id="pB" pathLength="100"/></svg></div>
+    <div id="chart" aria-hidden="true"><svg viewBox="0 0 300 160"><line x1="0" y1="150" x2="300" y2="150"/><line class="gd" x1="150" y1="6" x2="150" y2="150"/><line class="gd" x1="298" y1="6" x2="298" y2="150"/><g id="gA"><path class="pa" id="pA" pathLength="100"/></g><path class="pb" id="pB" pathLength="100"/><circle class="dA" cx="298" cy="10" r="4"/><circle class="dB" cx="298" cy="10" r="4.5"/></svg></div>
     <div id="tx"></div>
   </main>
   <div id="hint"><span>아래로 내려 보세요</span><i></i></div>
@@ -188,7 +190,7 @@ form .go{max-width:none;margin-top:6px}
 </template>
 <script>
 (function(){
-  var $=function(id){return document.getElementById(id)},H=document.documentElement,N=11;
+  var $=function(id){return document.getElementById(id)},H=document.documentElement,N=10;
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var RECEIVER='makesbetter.direction@gmail.com';
   var CONNECTED=!!RECEIVER,T0=Date.now();
@@ -199,26 +201,25 @@ form .go{max-width:none;margin-top:6px}
   function fv(m,y){var r=.07/12,n=y*12;return m*(Math.pow(1+r,n)-1)/r}
   function won(m){m=Math.round(m);var e=Math.floor(m/10000),r=m%10000;return (e?e+'억':'')+(r?(e?' ':'')+r.toLocaleString('ko-KR')+'만':'')+' 원'}
   (function(){var d='',t;for(t=0;t<=20;t+=.5)d+=(t?'L':'M')+(t/20*298).toFixed(1)+' '+(150-fv(1,t)/fv(1,20)*140).toFixed(1);$('pA').setAttribute('d',d);$('pB').setAttribute('d',d)})();
-  var RV=[['돈을 모으는 재미도 생기고, 새로운 목표에 도전할 용기도 생겼습니다.','박서○○ 님 · 2026.11'],['아무것도 모르던 때에 점점 돈을 모으는 재미를 알게 되었고','이세○○ 님 · 2026.11'],['막연했던 생각들이 조금씩 정리되고','이혜○○ 님 · 2026.11']];
+  var RV=[['“돈을 모으는 재미도 생기고, 새로운 목표에 도전할 용기도 생겼습니다.”','박서○○ 님 · 2026.11 · 후기 원문'],['버는 대로 쓰다가, 고정지출·생활비·저축을 나눠 모으는 습관이 생겼습니다.','이세○○ 님 · 2026.11 · 후기 요약'],['돈을 보는 관점과 미래를 준비하는 자세가 달라졌습니다.','이혜○○ 님 · 2026.11 · 후기 요약']];
   var dots=$('dots');for(var i=0;i<N;i++)dots.appendChild(document.createElement('i'));
   function arcs(a,b,c){$('arA').setAttribute('stroke-dasharray',a+' 100');$('arB').setAttribute('stroke-dasharray',b+' 100');$('arB').setAttribute('stroke-dashoffset',-a);
     $('arC').setAttribute('stroke-dasharray',c+' 100');$('arC').setAttribute('stroke-dashoffset',-(100-c))}
   var V=[
-    function(){arcs(0,0,100);return{l:'월급',v:w(P()),t:'<p class="lb">월급날</p><h1>이번 달에도<br><b>'+w(P())+'</b>이 들어옵니다</h1><div class="row"><button type="button" class="rnd" id="minus" aria-label="줄이기">−</button><span class="sbt" style="margin:0">내 월급에 맞추기</span><button type="button" class="rnd" id="plus" aria-label="늘리기">+</button></div>',note:''}},
-    function(){arcs(50,0,50);return{l:'남은 돈',v:w(P()*.5),t:'<p class="lb">첫 번째 문 · 꼭 써야 하는 돈</p><p class="big neg">−'+w(P()*.5)+'</p><p class="sbt">집, 공과금, 보험, 교통, 식비.<br>기준은 월급의 절반입니다.</p>',note:'50·30·20 예산 기준'}},
-    function(){arcs(50,30,20);return{l:'남은 돈',v:w(P()*.2),t:'<p class="lb">두 번째 문 · 쓰고 싶은 돈</p><p class="big neg">−'+w(P()*.3)+'</p><p class="sbt">외식, 쇼핑, 여행, 구독.<br>기준은 월급의 30%입니다.</p>',note:'50·30·20 예산 기준'}},
-    function(){arcs(50,30,20);return{l:'남아야 할 돈',v:w(P()*.2),t:'<p class="lb">문을 다 지나면</p><p class="big">'+w(P()*.2)+'</p><h1 style="font-size:18px;margin-top:8px">당신의 통장에는 얼마가 남나요?</h1><div class="ch two" data-q="0"><button type="button">그보다 많이</button><button type="button">비슷하게</button><button type="button">그보다 적게</button><button type="button">모르겠어요</button></div>',note:'기준일 뿐이며 사람마다 다릅니다'}},
-    function(){arcs(50,30,20);return{fold:1,l:'남은 돈',v:w(P()*.2),t:'<p class="lb">남은 '+w(P()*.2)+'의 자리</p><h1>남기는 것보다<br><b>자리를 정하는 것</b>이 먼저입니다</h1><div class="slots"><div>비상금<small>갑자기 필요할 때</small></div><div>모으는 돈<small>정해 둔 목표</small></div><div>불리는 돈<small>오래 둘 돈</small></div></div>',note:''}},
-    function(){var a=P()*.2;return{fold:1,chart:1,t:'<p class="lb">남은 '+w(a)+'을 매달, 연 7%로</p><div class="yrs"><div><span>10년 뒤</span><b>'+won(fv(a,10))+'</b></div><div><span>20년 뒤</span><b>'+won(fv(a,20))+'</b></div></div>',note:'연 7%는 가정입니다 · 월 복리, 세금·비용 전 · 수익을 보장하지 않으며 원금 손실이 있을 수 있습니다'}},
-    function(){var a=P()*.2,b=P()*.5;return{fold:1,chart:2,t:'<p class="lb">월급의 절반, '+w(b)+'을 남긴다면</p><div class="yrs"><div><span>10년 뒤</span><b>'+won(fv(b,10))+'</b></div><div><span>20년 뒤</span><b>'+won(fv(b,20))+'</b></div></div><div class="yrs sm"><div><span>20%를 남기면 20년 뒤</span><b>'+won(fv(a,20))+'</b></div></div>',note:'연 7%는 가정입니다 · 월 복리, 세금·비용 전 · 수익을 보장하지 않으며 원금 손실이 있을 수 있습니다'}},
-    function(){return{fold:1,t:'<h1>결국 필요한 건<br><b>지출 관리</b>입니다</h1><p class="sbt" style="margin-top:22px">그 전에, 내 돈이 어디로 가는지<br>스스로 아는 힘</p><p class="key">재정 메타인지</p><p class="sbt">여기서부터 코칭합니다.</p>',note:''}},
-    function(){return{fold:1,t:'<p class="lb">먼저 코칭받은 분들</p>'+RV.map(function(r){return '<div class="rv"><p>“'+esc(r[0])+'”</p><small>'+esc(r[1])+'</small></div>'}).join(''),note:'후기 게시판 mbkr.my/review 에서 옮겼습니다'}},
+    function(){arcs(0,0,100);return{l:'월급',v:w(P()),t:'<p class="lb">월급날</p><h1><b>'+w(P())+'</b>이 들어왔습니다.<br>오늘만큼은 든든합니다.</h1><div class="row"><button type="button" class="rnd" id="minus" aria-label="줄이기">−</button><span class="sbt" style="margin:0">내 월급에 맞추기</span><button type="button" class="rnd" id="plus" aria-label="늘리기">+</button></div>',note:''}},
+    function(){arcs(50,0,50);return{l:'남은 돈',v:w(P()*.5),t:'<p class="lb">첫 번째 문 · 꼭 써야 하는 돈</p><p class="big neg">−'+w(P()*.5)+'</p><p class="sbt">집, 공과금, 보험, 교통, 식비.<br>숨만 쉬어도 나가는 돈입니다.</p>',note:'50·30·20 예산 기준'}},
+    function(){arcs(50,30,20);return{l:'남은 돈',v:w(P()*.2),t:'<p class="lb">두 번째 문 · 쓰고 싶은 돈</p><p class="big neg">−'+w(P()*.3)+'</p><p class="sbt">커피 한 잔, 배달 한 번, 구독 몇 개.<br>어디에 썼는지 잘 기억나지 않는 돈입니다.</p>',note:'50·30·20 예산 기준'}},
+    function(){arcs(50,30,20);return{l:'남아야 할 돈',v:w(P()*.2),t:'<p class="lb">월말, 남아 있어야 할 돈</p><p class="big">'+w(P()*.2)+'</p><h1 style="font-size:18px;margin-top:8px">당신의 통장에는 얼마가 남나요?</h1><div class="ch two" data-q="0"><button type="button">그보다 많이</button><button type="button">비슷하게</button><button type="button">그보다 적게</button><button type="button">모르겠어요</button></div>',note:'기준일 뿐이며 사람마다 다릅니다'}},
+    function(){var a=P()*.2;return{fold:1,chart:1,t:'<h1 style="font-size:19px;margin:0 0 4px">그 <b>'+w(a)+'</b>이 매달 남는다면</h1><p class="sbt" style="margin-top:2px">연 7%로 굴렸을 때</p><div class="yrs"><div><span>10년 뒤</span><b>'+won(fv(a,10))+'</b></div><div><span>20년 뒤</span><b>'+won(fv(a,20))+'</b></div></div>',note:'연 7%는 가정입니다 · 월 복리, 세금·비용 전 · 수익을 보장하지 않으며 원금 손실이 있을 수 있습니다'}},
+    function(){var a=P()*.2,b=P()*.5;return{fold:1,chart:2,t:'<h1 style="font-size:19px;margin:0">같은 월급, 20년 뒤</h1><div class="yrs"><div><span>20%를 남긴 사람</span><b style="color:var(--sub);font-weight:500">'+won(fv(a,20))+'</b></div><div><span>절반을 남긴 사람</span><b>'+won(fv(b,20))+'</b></div></div>',note:'연 7%는 가정입니다 · 월 복리, 세금·비용 전 · 수익을 보장하지 않으며 원금 손실이 있을 수 있습니다'}},
+    function(){return{fold:1,t:'<h1>차이는 월급이 아니라<br><b>남기는 힘</b>에서 납니다</h1><p class="sbt" style="margin-top:22px">남기는 힘은, 내 돈이 어디로 가는지<br>스스로 아는 데서 시작합니다.</p><p class="key">재정 메타인지</p><p class="sbt">여기서부터 같이 봅니다.</p>',note:''}},
+    function(){return{fold:1,t:'<p class="lb">먼저 시작한 분들</p>'+RV.map(function(r){return '<div class="rv"><p>'+esc(r[0])+'</p><small>'+esc(r[1])+'</small></div>'}).join(''),note:'후기 게시판 mbkr.my/review · 요약은 원문을 줄여 옮긴 것입니다'}},
     function(){return{fold:1,t:'<h1>받는 것도,<br>권하는 것도 <b style="color:var(--ac)">없습니다.</b></h1><p class="sbt">아는 것을 나누는 자리입니다.</p><ul class="pre"><li><i>01</i><div><b>배정</b><span>전문 FC를 한 분씩 배정합니다.</span></div></li><li><i>02</i><div><b>연락</b><span>배정까지 2~3일, 순서대로 연락드립니다.</span></div></li><li><i>03</i><div><b>배정 확정</b><span>담당 디렉터가 코칭을 접수합니다.</span></div></li></ul><button type="button" class="go" id="toform">신청서 쓰기</button>',note:''}},
     function(){return{fold:1,form:1,t:$('tpl-form').innerHTML,note:''}}
   ];
   function put(){var i=S.sc,v=V[i]();$('c-l').textContent=v.l||'';$('c-v').textContent=v.v||'';H.classList.toggle('fold',!!v.fold);H.classList.toggle('ch1',v.chart>=1);H.classList.toggle('ch2',v.chart===2);
     $('tx').innerHTML=v.t;$('note').textContent=v.note||'';$('st-n').textContent=(i+1)+' / '+N;$('st-back').hidden=i===0;
-    H.classList.toggle('nohint',i===3||i>=9);[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)});
+    H.classList.toggle('nohint',i===3||i>=8);[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)});
     document.body.style.touchAction=v.form?'manipulation':'none';
     if(S.ans[0]&&i===3)mark(0);if(v.form)bindForm()}
   function mark(q){[].forEach.call(document.querySelectorAll('.ch[data-q="'+q+'"] button'),function(b){b.classList.toggle('sel',b.textContent===S.ans[q])})}
@@ -232,7 +233,7 @@ form .go{max-width:none;margin-top:6px}
     function show(d){setTimeout(function(){tx.className='';setTimeout(function(){busy=false},480)},d)}
     if(door){setTimeout(function(){H.classList.add('shut');setTimeout(function(){enter();if(REM[from]!==REM[i])tween(P()*REM[from],P()*REM[i]);
         setTimeout(function(){H.classList.remove('shut');show(380)},i===3?520:900)},560)},260)}
-    else if(drop){setTimeout(function(){H.classList.add('drop');setTimeout(function(){enter();H.classList.remove('drop');show(60)},620)},200)}
+    else if(drop){setTimeout(function(){H.classList.add('drop');setTimeout(function(){enter();H.classList.remove('drop');show(60)},720)},200)}
     else{setTimeout(function(){enter();show(40)},330)}}
   // 스크롤은 다음 장면을 부르는 신호: 한 번에 한 장면
   var acc=0,wt;addEventListener('wheel',function(e){if(S.sc===N-1)return;acc+=e.deltaY;clearTimeout(wt);wt=setTimeout(function(){acc=0},160);if(Math.abs(acc)>40){go(S.sc+(acc>0?1:-1));acc=0}},{passive:true});
