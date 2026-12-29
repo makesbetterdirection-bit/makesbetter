@@ -41,6 +41,9 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;j
 .fold #coin{width:0;opacity:0;margin:0;pointer-events:none}
 #tx{width:100%;margin-top:clamp(20px,5vh,40px);min-height:0;display:flex;flex-direction:column;align-items:center}
 #tx.sw>*{opacity:0;transform:translateY(8px)}
+#tx.sw.up>*{transform:translateY(-30px)}#tx.sw.dn>*{transform:translateY(30px)}
+.drop #coin{transform:translateY(125%) scale(.22);opacity:0;transition:transform 640ms cubic-bezier(.5,0,.8,.4),opacity 640ms}
+.shut #coin{box-shadow:0 18px 40px rgba(40,44,52,.35),0 0 0 1px rgba(255,255,255,.5)}.shut header,.shut #hint,.shut .note{opacity:.0;transition:opacity 200ms}header,#hint,.note{transition:opacity 400ms}
 #tx>*{transition:opacity 500ms var(--out),transform 500ms var(--out)}
 .lb{font-size:11px;letter-spacing:.22em;color:var(--ac);font-weight:500}
 h1{margin-top:10px;font-weight:300;font-size:clamp(22px,6.4vw,28px);line-height:1.38;letter-spacing:-.04em}
@@ -59,7 +62,8 @@ h1 b{font-weight:600}
 @keyframes glow{50%{box-shadow:6px 7px 16px var(--lo),-6px -6px 14px var(--hi),0 0 0 1px var(--ac),0 0 22px -4px var(--ac)}}
 .slots{display:flex;gap:12px;margin-top:clamp(22px,5vh,40px);width:100%;max-width:320px}
 .slots div{flex:1;padding:20px 4px;border-radius:18px;box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi);font-size:13.5px;font-weight:500;animation:in 700ms var(--out) both}
-.slots div:nth-child(2){animation-delay:350ms}.slots div:nth-child(3){animation-delay:700ms}
+.slots div:nth-child(1){animation-name:sp1}.slots div:nth-child(2){animation-name:sp2}.slots div:nth-child(3){animation-name:sp3}
+@keyframes sp1{from{opacity:0;transform:translateX(108%) scale(.5)}}@keyframes sp2{from{opacity:0;transform:scale(.5)}}@keyframes sp3{from{opacity:0;transform:translateX(-108%) scale(.5)}}
 .slots small{display:block;margin-top:3px;font-size:11px;font-weight:400;color:var(--sub)}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .pre{list-style:none;width:100%;max-width:300px;margin-top:clamp(14px,3.4vh,26px);text-align:left}
@@ -76,12 +80,12 @@ h1 b{font-weight:600}
 #dots i{width:3px;height:3px;border-radius:3px;background:rgba(120,130,146,.35);transition:height 500ms var(--out),background 500ms}
 #dots i.on{height:16px;background:var(--ac)}
 /* 문: 양쪽에서 닫혔다가 흰 틈을 남기고 열린다 */
-.door{position:fixed;top:0;bottom:0;width:50.5%;z-index:10;background:var(--door) radial-gradient(120% 80% at 50% 40%,rgba(255,255,255,.1),rgba(0,0,0,.12));transition:transform 520ms cubic-bezier(.6,0,.3,1);pointer-events:none;display:flex;align-items:center}
+.door{position:fixed;top:0;bottom:0;width:50.5%;z-index:0;background:var(--door) radial-gradient(120% 80% at 50% 40%,rgba(255,255,255,.1),rgba(0,0,0,.12));transition:transform 520ms cubic-bezier(.6,0,.3,1);pointer-events:none;display:flex;align-items:center}
 #dl{left:0;transform:translateX(-101%);justify-content:flex-end}#dr{right:0;transform:translateX(101%);justify-content:flex-start}
 .door span{writing-mode:vertical-rl;font-family:Montserrat,sans-serif;font-weight:600;font-size:13px;letter-spacing:.5em;color:rgba(255,255,255,.75);padding:0 10px}
 #dl span{transform:rotate(180deg)}
 .shut #dl{transform:translateX(-1.4%)}.shut #dr{transform:translateX(1.4%)}
-#slit{position:fixed;top:0;bottom:0;left:50%;width:10px;margin-left:-5px;background:#fff;z-index:9;opacity:0;transition:opacity 200ms;pointer-events:none}
+#slit{position:fixed;top:0;bottom:0;left:50%;width:10px;margin-left:-5px;background:#fff;z-index:0;opacity:0;transition:opacity 200ms;pointer-events:none}
 .shut #slit{opacity:1}
 form{width:100%;max-width:320px;text-align:left}
 .seg{display:flex;padding:4px;border-radius:999px;box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi);margin-bottom:18px}
@@ -190,10 +194,17 @@ form .go{max-width:none;margin-top:6px}
     if(S.ans[0]&&i===3)mark(0);if(v.form)bindForm()}
   function mark(q){[].forEach.call(document.querySelectorAll('.ch[data-q="'+q+'"] button'),function(b){b.classList.toggle('sel',b.textContent===S.ans[q])})}
   var busy=false;
-  function go(i,quick){if(busy||i<0||i>=N||i===S.sc)return;busy=true;
-    var door=!quick&&(i===1||i===2||i===3)&&i>S.sc;
-    if(door){H.classList.add('shut');setTimeout(function(){S.sc=i;put();setTimeout(function(){H.classList.remove('shut');setTimeout(function(){busy=false},560)},260)},540)}
-    else{$('tx').classList.add('sw');setTimeout(function(){S.sc=i;put();$('tx').classList.remove('sw');setTimeout(function(){busy=false},520)},320)}}
+  function tween(from,to){var el=$('c-v'),t0=performance.now();(function f(n){var k=Math.min(1,(n-t0)/900),e=1-Math.pow(1-k,3);el.textContent=w(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
+  var REM=[1,.5,.2,.2,.2];
+  function go(i,quick){if(busy||i<0||i>=N||i===S.sc)return;busy=true;var tx=$('tx'),fwd=i>S.sc,from=S.sc;
+    var door=!quick&&fwd&&(i===1||i===2||i===3),drop=!quick&&fwd&&i===4;
+    tx.className='sw '+(fwd?'up':'dn');
+    function enter(){S.sc=i;put();tx.className='sw '+(fwd?'dn':'up');void tx.offsetWidth}
+    function show(d){setTimeout(function(){tx.className='';setTimeout(function(){busy=false},480)},d)}
+    if(door){setTimeout(function(){H.classList.add('shut');setTimeout(function(){enter();if(REM[from]!==REM[i])tween(P()*REM[from],P()*REM[i]);
+        setTimeout(function(){H.classList.remove('shut');show(380)},i===3?520:900)},560)},260)}
+    else if(drop){setTimeout(function(){H.classList.add('drop');setTimeout(function(){enter();H.classList.remove('drop');show(60)},620)},200)}
+    else{setTimeout(function(){enter();show(40)},330)}}
   // 스크롤은 다음 장면을 부르는 신호: 한 번에 한 장면
   var acc=0,wt;addEventListener('wheel',function(e){if(S.sc===N-1)return;acc+=e.deltaY;clearTimeout(wt);wt=setTimeout(function(){acc=0},160);if(Math.abs(acc)>40){go(S.sc+(acc>0?1:-1));acc=0}},{passive:true});
   var ty=null;addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});
