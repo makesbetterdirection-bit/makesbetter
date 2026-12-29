@@ -71,6 +71,26 @@ h1 b{font-weight:600}
 .pre li:nth-child(2){animation-delay:450ms}.pre li:nth-child(3){animation-delay:900ms}
 .pre i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ac);padding-top:3px}
 .pre b{display:block;font-size:15px;font-weight:600}.pre span{font-size:13px;color:var(--sub)}
+#chart{width:100%;max-width:340px;height:0;opacity:0;flex:none;position:relative;transition:height 800ms var(--out),opacity 700ms;pointer-events:none}
+.ch1 #chart{height:min(28vh,190px);opacity:1}
+#chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#chart path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1900ms cubic-bezier(.4,0,.2,1),stroke 700ms,opacity 700ms}
+#gA{transform-origin:0 150px;transition:transform 1100ms var(--out)}
+#chart .pa{stroke:var(--ac);stroke-width:2.2}#chart .pb{stroke:var(--ink);stroke-width:2.4}
+.ch1 #chart .pa{stroke-dashoffset:0}.ch2 #chart .pb{stroke-dashoffset:0;transition-delay:500ms}
+.ch2 #gA{transform:scaleY(.4)}.ch2 #chart .pa{stroke:#AEB4BD}
+#chart line{stroke:rgba(120,130,146,.3);stroke-width:.7}
+#chart .gd{stroke-dasharray:2 4}
+#chart text{font-size:9px;fill:var(--mut);font-family:inherit}
+.yrs{display:flex;gap:26px;justify-content:center;margin-top:clamp(12px,2.6vh,20px)}
+.yrs div{text-align:center}.yrs span{display:block;font-size:12px;color:var(--sub)}
+.yrs b{display:block;margin-top:3px;font-size:clamp(19px,5.6vw,24px);font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.yrs.sm b{font-size:15px;font-weight:500;color:var(--sub)}
+.key{margin-top:14px;font-weight:600;font-size:clamp(30px,9.4vw,40px);letter-spacing:-.05em;color:var(--ac)}
+.rv{width:100%;max-width:320px;margin-top:12px;padding:16px 18px;border-radius:20px;text-align:left;box-shadow:6px 7px 16px var(--lo),-6px -6px 14px var(--hi);animation:in 800ms var(--out) both}
+.rv:nth-of-type(2){animation-delay:600ms}.rv:nth-of-type(3){animation-delay:1200ms}
+.rv p{font-size:14.5px;line-height:1.6;letter-spacing:-.02em}
+.rv small{display:block;margin-top:6px;font-size:11px;color:var(--mut)}
 #hint{flex:none;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--mut);letter-spacing:.04em;transition:opacity 500ms;width:100%}
 #hint i{width:9px;height:9px;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(45deg);animation:dn 1.8s ease-in-out infinite}
 @keyframes dn{0%,100%{transform:translateY(-3px) rotate(45deg);opacity:.4}50%{transform:translateY(3px) rotate(45deg);opacity:1}}
@@ -136,6 +156,7 @@ form .go{max-width:none;margin-top:6px}
   <main>
     <div id="coin" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.9155" pathLength="100"/><circle class="a" id="arA" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><circle class="b" id="arB" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-50"/><circle class="c" id="arC" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="100 100"/></svg>
       <div><small id="c-l">월급</small><strong id="c-v">300만 원</strong></div></div>
+    <div id="chart" aria-hidden="true"><svg viewBox="0 0 300 160"><line x1="0" y1="150" x2="300" y2="150"/><line class="gd" x1="150" y1="6" x2="150" y2="150"/><line class="gd" x1="298" y1="6" x2="298" y2="150"/><g id="gA"><path class="pa" id="pA" pathLength="100"/></g><path class="pb" id="pB" pathLength="100"/></svg></div>
     <div id="tx"></div>
   </main>
   <div id="hint"><span>아래로 내려 보세요</span><i></i></div>
@@ -167,7 +188,7 @@ form .go{max-width:none;margin-top:6px}
 </template>
 <script>
 (function(){
-  var $=function(id){return document.getElementById(id)},H=document.documentElement,N=7;
+  var $=function(id){return document.getElementById(id)},H=document.documentElement,N=11;
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var RECEIVER='makesbetter.direction@gmail.com';
   var CONNECTED=!!RECEIVER,T0=Date.now();
@@ -175,6 +196,10 @@ form .go{max-width:none;margin-top:6px}
   var S={sc:0,pay:2,ans:[null,null],mode:'direct',step:0};
   function P(){return PAY[S.pay]}
   function w(m){return Math.round(m).toLocaleString('ko-KR')+'만 원'}
+  function fv(m,y){var r=.07/12,n=y*12;return m*(Math.pow(1+r,n)-1)/r}
+  function won(m){m=Math.round(m);var e=Math.floor(m/10000),r=m%10000;return (e?e+'억':'')+(r?(e?' ':'')+r.toLocaleString('ko-KR')+'만':'')+' 원'}
+  (function(){var d='',t;for(t=0;t<=20;t+=.5)d+=(t?'L':'M')+(t/20*298).toFixed(1)+' '+(150-fv(1,t)/fv(1,20)*140).toFixed(1);$('pA').setAttribute('d',d);$('pB').setAttribute('d',d)})();
+  var RV=[['돈을 모으는 재미도 생기고, 새로운 목표에 도전할 용기도 생겼습니다.','박서○○ 님 · 2026.11'],['아무것도 모르던 때에 점점 돈을 모으는 재미를 알게 되었고','이세○○ 님 · 2026.11'],['막연했던 생각들이 조금씩 정리되고','이혜○○ 님 · 2026.11']];
   var dots=$('dots');for(var i=0;i<N;i++)dots.appendChild(document.createElement('i'));
   function arcs(a,b,c){$('arA').setAttribute('stroke-dasharray',a+' 100');$('arB').setAttribute('stroke-dasharray',b+' 100');$('arB').setAttribute('stroke-dashoffset',-a);
     $('arC').setAttribute('stroke-dasharray',c+' 100');$('arC').setAttribute('stroke-dashoffset',-(100-c))}
@@ -184,12 +209,16 @@ form .go{max-width:none;margin-top:6px}
     function(){arcs(50,30,20);return{l:'남은 돈',v:w(P()*.2),t:'<p class="lb">두 번째 문 · 쓰고 싶은 돈</p><p class="big neg">−'+w(P()*.3)+'</p><p class="sbt">외식, 쇼핑, 여행, 구독.<br>기준은 월급의 30%입니다.</p>',note:'50·30·20 예산 기준'}},
     function(){arcs(50,30,20);return{l:'남아야 할 돈',v:w(P()*.2),t:'<p class="lb">문을 다 지나면</p><p class="big">'+w(P()*.2)+'</p><h1 style="font-size:18px;margin-top:8px">당신의 통장에는 얼마가 남나요?</h1><div class="ch two" data-q="0"><button type="button">그보다 많이</button><button type="button">비슷하게</button><button type="button">그보다 적게</button><button type="button">모르겠어요</button></div>',note:'기준일 뿐이며 사람마다 다릅니다'}},
     function(){arcs(50,30,20);return{fold:1,l:'남은 돈',v:w(P()*.2),t:'<p class="lb">남은 '+w(P()*.2)+'의 자리</p><h1>남기는 것보다<br><b>자리를 정하는 것</b>이 먼저입니다</h1><div class="slots"><div>비상금<small>갑자기 필요할 때</small></div><div>모으는 돈<small>정해 둔 목표</small></div><div>불리는 돈<small>오래 둘 돈</small></div></div>',note:''}},
+    function(){var a=P()*.2;return{fold:1,chart:1,t:'<p class="lb">남은 '+w(a)+'을 매달, 연 7%로</p><div class="yrs"><div><span>10년 뒤</span><b>'+won(fv(a,10))+'</b></div><div><span>20년 뒤</span><b>'+won(fv(a,20))+'</b></div></div>',note:'연 7%는 가정입니다 · 월 복리, 세금·비용 전 · 수익을 보장하지 않으며 원금 손실이 있을 수 있습니다'}},
+    function(){var a=P()*.2,b=P()*.5;return{fold:1,chart:2,t:'<p class="lb">월급의 절반, '+w(b)+'을 남긴다면</p><div class="yrs"><div><span>10년 뒤</span><b>'+won(fv(b,10))+'</b></div><div><span>20년 뒤</span><b>'+won(fv(b,20))+'</b></div></div><div class="yrs sm"><div><span>20%를 남기면 20년 뒤</span><b>'+won(fv(a,20))+'</b></div></div>',note:'연 7%는 가정입니다 · 월 복리, 세금·비용 전 · 수익을 보장하지 않으며 원금 손실이 있을 수 있습니다'}},
+    function(){return{fold:1,t:'<h1>결국 필요한 건<br><b>지출 관리</b>입니다</h1><p class="sbt" style="margin-top:22px">그 전에, 내 돈이 어디로 가는지<br>스스로 아는 힘</p><p class="key">재정 메타인지</p><p class="sbt">여기서부터 코칭합니다.</p>',note:''}},
+    function(){return{fold:1,t:'<p class="lb">먼저 코칭받은 분들</p>'+RV.map(function(r){return '<div class="rv"><p>“'+esc(r[0])+'”</p><small>'+esc(r[1])+'</small></div>'}).join(''),note:'후기 게시판 mbkr.my/review 에서 옮겼습니다'}},
     function(){return{fold:1,t:'<h1>받는 것도,<br>권하는 것도 <b style="color:var(--ac)">없습니다.</b></h1><p class="sbt">아는 것을 나누는 자리입니다.</p><ul class="pre"><li><i>01</i><div><b>배정</b><span>전문 FC를 한 분씩 배정합니다.</span></div></li><li><i>02</i><div><b>연락</b><span>배정까지 2~3일, 순서대로 연락드립니다.</span></div></li><li><i>03</i><div><b>배정 확정</b><span>담당 디렉터가 코칭을 접수합니다.</span></div></li></ul><button type="button" class="go" id="toform">신청서 쓰기</button>',note:''}},
     function(){return{fold:1,form:1,t:$('tpl-form').innerHTML,note:''}}
   ];
-  function put(){var i=S.sc,v=V[i]();$('c-l').textContent=v.l||'';$('c-v').textContent=v.v||'';H.classList.toggle('fold',!!v.fold);
+  function put(){var i=S.sc,v=V[i]();$('c-l').textContent=v.l||'';$('c-v').textContent=v.v||'';H.classList.toggle('fold',!!v.fold);H.classList.toggle('ch1',v.chart>=1);H.classList.toggle('ch2',v.chart===2);
     $('tx').innerHTML=v.t;$('note').textContent=v.note||'';$('st-n').textContent=(i+1)+' / '+N;$('st-back').hidden=i===0;
-    H.classList.toggle('nohint',i===3||i>=5);[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)});
+    H.classList.toggle('nohint',i===3||i>=9);[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)});
     document.body.style.touchAction=v.form?'manipulation':'none';
     if(S.ans[0]&&i===3)mark(0);if(v.form)bindForm()}
   function mark(q){[].forEach.call(document.querySelectorAll('.ch[data-q="'+q+'"] button'),function(b){b.classList.toggle('sel',b.textContent===S.ans[q])})}
