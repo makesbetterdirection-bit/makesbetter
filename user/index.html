@@ -170,6 +170,7 @@ footer{padding-block:24px 72px;font-size:13px;color:var(--sub);border-top:1px so
     <p class="lead">고객에게 보내는 공통 링크와 플래너 전용 링크예요.</p>
     <p class="empty" id="lEmpty">내 링크(초대장 · 지인 전달 · 플랫폼 유입)는 대표님께 받은 내 전용 사용법 주소에서 확인해요.</p>
     <div class="lcard" id="lMine" hidden></div>
+    <div class="lcard" id="lDB" hidden></div>
     <div class="lcard" id="lCommon"></div>
     <div class="lcard" id="lPlanner"></div>
   </section>
@@ -318,6 +319,11 @@ const COMMON=[
  ["월말배당 안내","mbkr.my/monthly2","이번 달 월말배당"],
  ["후기 게시판","mbkr.my/review","코칭 후기"]
 ];
+/* DB 섹터: 신청(DB)을 받는 링크. 컨셉이 늘면 여기에 한 줄씩 추가 (월배당 · 금융코칭 · 월급관리 예정) */
+const DB=[
+ ["퇴직연금 코칭","calc.makesbetter.co.kr/db/irp","질문 3개 → 팁 → 신청 · 메일 접수 연결 전"]
+];
+const DB_OWNERS=["lee","lee1"];
 const PLANNER=[
  ["달러 계산기","calc.makesbetter.co.kr","화면으로만 · 고객에게 보내지 않기",1],
  ["컨설팅 사용법","mbkr.my/user","지금 이 페이지"],
@@ -342,6 +348,8 @@ function renderLinks(){
       lrow("금융 IQ 테스트","mbkr.my/meta"+ME.k,"결과·리포트가 내 메일로 접수",1)+
       lrow("코칭 신청서",ME.sip||("calc.makesbetter.co.kr/sip"+ME.k),"내가 담당으로 지정된 신청서",1);
   }
+  const db=document.getElementById("lDB"),showDB=!!ME&&DB_OWNERS.includes(ME.k);db.hidden=!showDB;
+  if(showDB)db.innerHTML=`<small>신청이 대표 메일로 접수</small><strong>DB</strong>`+DB.map(([a,b,c])=>lrow(a,b,c,1)).join("");
   document.getElementById("lCommon").innerHTML=`<small>모든 디렉터 공통</small><strong>고객에게 보내는 링크</strong>`+COMMON.filter(r=>!ME||!/^(머니4스퀘어|금융 IQ)/.test(r[0])).map(([a,b,c])=>lrow(a,b,c,1)).join("");
   document.getElementById("lPlanner").innerHTML=`<small>보내지 않는 링크</small><strong>플래너 전용</strong>`+PLANNER.map(([a,b,c,w])=>lrow(a,b,c,0,w)).join("");
 }
