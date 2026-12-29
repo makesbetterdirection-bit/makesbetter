@@ -9,7 +9,7 @@
 <meta property="og:title" content="누구는 19.5%, 누구는 0.5%">
 <meta property="og:description" content="당신의 퇴직연금은 어느 쪽에 가까울까요?">
 <meta property="og:url" content="https://calc.makesbetter.co.kr/db/irp/">
-<meta property="og:image" content="https://calc.makesbetter.co.kr/db/irp/og.jpg">
+<meta property="og:image" content="https://calc.makesbetter.co.kr/db/irp/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -568,7 +568,7 @@ html:not(.open) .glass{opacity:0!important;pointer-events:none}
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);o.ok=true;
     }
-    function size(){dpr=Math.min(window.devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height)}
+    function size(){dpr=Math.min(window.devicePixelRatio||1,1.5);W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height)}
     size();window._rb=function(){sc.forEach(build)};sc.forEach(function(o){if(o.blank)build(o)});addEventListener('resize',function(){size();clearTimeout(bt);bt=setTimeout(function(){sc.forEach(build)},150)});
     var PP=new Float32Array(24),pi=0,lx=-999,ly=-999,lt=0,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;for(var q=0;q<8;q++)PP[q*3+2]=-99;
     function drop(e,force){if(calm)return;var g=document.getElementById('glass');if(!g)return;var r=g.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
@@ -576,7 +576,7 @@ html:not(.open) .glass{opacity:0!important;pointer-events:none}
     window._rip=function(x,y){if(calm)return;for(var q=0;q<3;q++){PP[pi*3]=x*dpr;PP[pi*3+1]=y*dpr;PP[pi*3+2]=performance.now()/1000+q*.22;pi=(pi+1)%8}};addEventListener('pointermove',function(e){drop(e,false)},{passive:true});addEventListener('pointerdown',function(e){drop(e,true)},{passive:true});
     var els=[],B=new Float32Array(N*4),Q=new Float32Array(N*2),SEL='#glass, #seg i, .step.on .btn:not(.ghost), .step.on .ring, #ch button';
     (function draw(){
-      requestAnimationFrame(draw);if(document.hidden)return;var o=sc[idx];if(!o||!o.ok)return;var n=0,i;els=document.querySelectorAll(SEL);
+      requestAnimationFrame(draw);if(document.hidden)return;if(Math.abs(cv.clientHeight-H)>1||Math.abs(cv.clientWidth-W)>1){size();if(window._rb)window._rb();if(window._fit)window._fit()}var o=sc[idx];if(!o||!o.ok)return;var n=0,i;els=document.querySelectorAll(SEL);
       for(i=0;i<N*4;i++)B[i]=0;for(i=0;i<N*2;i++)Q[i]=0;
       for(i=0;i<els.length&&n<N;i++){var el=els[i];if(el.id!=='glass'&&el.closest('#glass')&&!(parseFloat(getComputedStyle(document.getElementById('glass')).opacity)>.5))continue;var r=el.getBoundingClientRect();if(!r.width)continue;
         var br=getComputedStyle(el).borderTopLeftRadius,rd=parseFloat(br)||0;if(/%/.test(br))rd=r.width*rd/100;
