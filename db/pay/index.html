@@ -108,7 +108,7 @@ h1 b{font-weight:600}
 @keyframes breath{50%{transform:scale(1.12);opacity:.7}}
 #open>p{position:relative;z-index:1}#o-nt,#o-hint{z-index:1}
 #o-nt{position:absolute;top:max(18px,env(safe-area-inset-top));left:14px;right:14px;max-width:440px;margin:0 auto;display:flex;gap:12px;align-items:center;text-align:left;padding:13px 15px;border-radius:20px;background:rgba(245,246,248,.94);color:#1E242C;box-shadow:0 12px 34px rgba(0,0,0,.4);transform:translateY(-140%);transition:transform 700ms cubic-bezier(.2,.9,.2,1)}
-#o-nt.go{transform:none}
+#o-nt.ntin{transform:none}
 #o-nt i{width:38px;height:38px;border-radius:10px;background:#1F8F96;flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:600;font-size:17px}
 #o-nt b{display:block;font-size:14px;font-weight:600}#o-nt span{display:block;font-size:13.5px;color:#4E5661;margin-top:1px}
 #o-nt small{margin-left:auto;align-self:flex-start;font-size:11.5px;color:#8A919B}
@@ -247,10 +247,10 @@ form .go{max-width:none;margin-top:6px}
   var busy=false,OPEN_VIDEO='';
   var opening=true,opT=[];
   function playOpen(){var O=$('open'),nm=$('o-num'),lb=$('o-lb');H.classList.add('opn');O.hidden=false;opening=true;opT.forEach(clearTimeout);opT=[];
-    ['o-nt','o-lb','o-num','o-ln','o-hint'].forEach(function(id){$(id).classList.remove('go','on','q')});nm.textContent='3,000,000원';lb.textContent='입금';
+    ['o-nt','o-lb','o-num','o-ln','o-hint'].forEach(function(id){$(id).classList.remove('ntin','on','q')});nm.textContent='3,000,000원';lb.textContent='입금';
     if(OPEN_VIDEO&&!O.querySelector('video')){var v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.src=OPEN_VIDEO;O.insertBefore(v,O.firstChild)}
     function at(t,f){opT.push(setTimeout(f,t))}
-    at(500,function(){$('o-nt').classList.add('go')});
+    at(500,function(){$('o-nt').classList.add('ntin')});
     at(1500,function(){lb.classList.add('on');nm.classList.add('on')});
     at(2700,function(){lb.textContent='월말 잔액';var t0=performance.now();(function f(n){if(!opening)return;var k=Math.min(1,(n-t0)/2300),e=k*k*(3-2*k),v=Math.round(3000000*(1-e)/100)*100;nm.textContent=v.toLocaleString('ko-KR')+'원';if(k<1)requestAnimationFrame(f);else{nm.textContent='?';nm.classList.add('q')}})(t0)});
     at(5400,function(){$('o-ln').classList.add('on')});
