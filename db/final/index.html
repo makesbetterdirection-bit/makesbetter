@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>코칭 최종 접수 | MAKESBETTER</title>
+<meta name="description" content="코칭 준비서를 작성하면 최종 접수가 완료됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="코칭 최종 접수">
+<meta property="og:description" content="준비서를 작성하면 최종 접수가 완료됩니다.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F1F2F4">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat/latin-600.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
+:root{--bg:#F1F2F4;--ink:#1E242C;--sub:#6C7480;--mut:#A0A7B1;--ac:#1F8F96;--hi:rgba(255,255,255,.95);--lo:rgba(134,142,156,.3);--out:cubic-bezier(.23,1,.32,1)}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 46%);opacity:.5;pointer-events:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:0 0}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:480px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 28px max(18px,env(safe-area-inset-bottom));z-index:1}
+header{display:flex;align-items:center;height:26px;flex:none;font-size:10px;letter-spacing:.28em;color:var(--mut)}
+#back{font-size:12px;letter-spacing:0;color:var(--mut);padding:6px 12px 6px 0}
+#clk{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;letter-spacing:.06em;color:var(--ac);font-variant-numeric:tabular-nums}
+#clk i{width:6px;height:6px;border-radius:50%;background:var(--ac);animation:bl 1s steps(2,end) infinite}
+@keyframes bl{50%{opacity:.25}}
+#bar{flex:none;height:3px;margin-top:12px;border-radius:3px;box-shadow:inset 1px 1px 2px var(--lo),inset -1px -1px 2px var(--hi);overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:3px;transition:width .7s var(--out)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#tx{width:100%;display:flex;flex-direction:column;align-items:center}
+#tx>*{transition:opacity .38s var(--out),transform .38s var(--out)}
+#tx.sw>*{opacity:0;transform:translateY(10px)}
+.lb{font-size:13px;letter-spacing:.02em;color:var(--ac);font-weight:500}
+h1{margin-top:10px;font-weight:300;font-size:clamp(22px,6.4vw,28px);line-height:1.38;letter-spacing:-.04em}
+h1 b{font-weight:600}
+.sbt{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
+.dial{position:relative;width:min(56vw,30vh,232px);aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:14px 16px 34px var(--lo),-12px -12px 28px var(--hi);display:grid;place-items:center;flex:none}
+.dial svg{position:absolute;inset:-7%;width:114%;height:114%;transform:rotate(-90deg);overflow:visible}
+.dial circle{fill:none;stroke-width:.9}
+.dial .tr{stroke:rgba(120,130,146,.2)}
+.dial .pg{stroke:var(--ac);stroke-width:1.3;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.dial small{display:block;font-size:10px;letter-spacing:.2em;color:var(--mut)}
+.dial strong{display:block;margin-top:6px;font-weight:500;font-size:clamp(25px,7.8vw,34px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dial em{display:block;margin-top:6px;font-style:normal;font-size:11.5px;color:var(--sub)}
+.facts{display:flex;gap:10px;width:100%;max-width:320px;margin-top:clamp(18px,3.6vh,28px)}
+.facts div{flex:1;padding:13px 4px;border-radius:16px;box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi);font-size:13.5px;font-weight:500}
+.facts small{display:block;margin-top:2px;font-size:10.5px;font-weight:400;color:var(--sub)}
+.ch{display:flex;flex-direction:column;gap:11px;width:100%;max-width:310px;margin-top:clamp(16px,3.6vh,28px)}
+.ch button,.go{width:100%;padding:14px 10px;border-radius:999px;font-size:14.5px;background:var(--bg);box-shadow:6px 7px 16px var(--lo),-6px -6px 14px var(--hi);transition:transform 260ms cubic-bezier(.34,1.56,.64,1),box-shadow .3s,color .3s}
+.ch button:active,.go:active{transform:scale(.96);box-shadow:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
+.ch button.sel{color:var(--ac);font-weight:500;box-shadow:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
+.ch.grid{flex-direction:row;flex-wrap:wrap}.ch.grid button{flex:1 1 40%}
+.want{width:100%;max-width:310px;margin-top:clamp(16px,3.4vh,24px);justify-content:center;transition:opacity .3s}.want.dim{opacity:.38}
+.go{max-width:310px;margin-top:clamp(18px,4vh,30px);color:var(--ac);font-weight:500;animation:glow 3s ease-in-out infinite}
+.go:disabled{opacity:.5;animation:none}
+@keyframes glow{50%{box-shadow:6px 7px 16px var(--lo),-6px -6px 14px var(--hi),0 0 0 1px var(--ac),0 0 22px -4px var(--ac)}}
+form{width:100%;max-width:320px;text-align:left}
+label.f{display:block;font-size:12px;color:var(--sub)}
+.field{display:block;width:100%;margin-top:7px;padding:14px 16px;border:0;border-radius:16px;font-size:16px;letter-spacing:.3em;background:0 0;box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi);outline:0;-webkit-appearance:none;appearance:none}
+.field::placeholder{color:var(--mut)}
+.field:focus{box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi),0 0 0 1px var(--ac)}
+.terms{height:84px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-top:14px;padding:10px 14px;border-radius:14px;box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi);font-size:11px;line-height:1.6;color:var(--sub)}
+.terms b{display:block;color:var(--ink);margin-bottom:4px}
+.terms p{margin-bottom:6px}
+.terms i{display:block;font-style:normal;color:var(--ink)}
+.agree{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13px}
+.agree input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:7px;flex:none;box-shadow:inset 3px 3px 6px var(--lo),inset -3px -3px 6px var(--hi)}
+.agree input:checked{background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.4 3.4L15 7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.err{min-height:18px;margin-top:10px;font-size:12.5px;color:#c2452d;text-align:center}
+form .go{max-width:none;margin-top:4px}
+.sum{width:100%;max-width:310px;margin-top:20px;text-align:left}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(120,132,150,.18);font-size:13.5px}
+.sum span{color:var(--mut);flex:none}
+.sum b{font-weight:500;text-align:right}
+.mark{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;box-shadow:8px 9px 20px var(--lo),-7px -7px 16px var(--hi);margin-bottom:22px}
+.mark svg{width:26px;height:26px;stroke:var(--ac);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:dr .7s .25s var(--out) forwards}
+.mark.off svg{stroke:var(--mut)}
+@keyframes dr{to{stroke-dashoffset:0}}
+.wm{flex:none;text-align:center;font-family:Montserrat,sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.42em;color:var(--mut)}
+@media(max-height:620px){
+ .dial{width:min(46vw,26vh,180px)}.facts{margin-top:12px}.facts div{padding:9px 4px}
+ .ch{gap:8px;margin-top:12px}.ch button,.go{padding:11px 10px;font-size:14px}.go{margin-top:12px}
+ h1{font-size:20px;margin-top:6px}.sbt{font-size:12.5px;margin-top:6px}
+ .terms{height:62px;margin-top:10px}.agree{margin-top:10px}.field{padding:11px 14px}
+ .sum{margin-top:10px}.sum div{padding:7px 0;font-size:12.5px}.mark{width:50px;height:50px;margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header><button type="button" id="back" hidden>이전</button><span id="brand">FINAL</span><span id="clk" hidden><i></i><b id="clk-t">00:00:00</b></span></header>
+ <div id="bar" hidden><i></i></div>
+ <main><div id="tx"></div></main>
+ <p class="wm">MAKESBETTER</p>
+</div>
+<script>
+!function(){
+var $=function(i){return document.getElementById(i)},tx=$("tx");
+["contextmenu","copy","cut","dragstart","selectstart"].forEach(function(n){document.addEventListener(n,function(e){var t=e.target;t&&t.closest&&t.closest("input")||e.preventDefault()})});
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+/* 메일 발송 설정: 다른 코칭 신청 페이지와 같다 */
+var B={pk:"37rMXVT1INDvECR8k",sv:"service_lehvmhu",tp:"template_o2bn4wc"},TO="makesbetter.direction@gmail.com";
+var q=new URLSearchParams(location.search),K=(q.get("k")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8),
+    T=q.get("t")||"",E=parseInt(q.get("e")||"",36)*1e3,TEST=q.get("mailtest")==="1",T0=Date.now();
+
+/* 주제별 질문: 첫 답에 따라 둘째 질문이 달라진다 */
+var TP={
+ irp:{n:"퇴직연금 코칭",q:"퇴직연금,<br><b>지금 어떤 상태</b>인가요?",o:[
+  ["회사가 굴려 줘요 (DB형)","그렇다면, <b>가장 궁금한 것</b>은?",["DC형으로 바꾸는 게 나은지","퇴직할 때 얼마를 받는지","IRP를 따로 해야 하는지"]],
+  ["내가 직접 굴려요 (DC형)","지금 <b>무엇에 담겨</b> 있나요?",["예금 같은 원리금보장 상품","펀드 · ETF","TDF","잘 모르겠어요"]],
+  ["IRP만 있어요","IRP를 <b>만든 이유</b>는?",["세액공제를 받으려고","퇴직금을 받으려고","권유를 받아서"]],
+  ["잘 모르겠어요","내 퇴직연금 화면을<br><b>본 적이 있나요?</b>",["앱에서 본 적 있어요","한 번도 없어요","어디서 보는지 몰라요"]]]},
+ pay:{n:"월급관리 코칭",q:"월급이 들어오면<br><b>가장 먼저</b> 무엇을 하나요?",o:[
+  ["저축부터 떼어 놓아요","그렇다면, <b>가장 아쉬운 점</b>은?",["저축액이 늘지 않아요","어디에 넣을지 모르겠어요","목표가 따로 없어요"]],
+  ["쓰고 남으면 저축해요","월말에 <b>남는 돈</b>은?",["거의 없어요","조금 남아요","달마다 달라요"]],
+  ["카드값이 먼저 나가요","카드값은 <b>월급의 어느 정도</b>인가요?",["절반이 넘어요","절반이 안 돼요","잘 모르겠어요"]],
+  ["따로 정한 게 없어요","지출을 <b>적어 본 적</b>이 있나요?",["지금도 적고 있어요","하다가 그만뒀어요","해 본 적 없어요"]]]},
+ div:{n:"월배당 코칭",q:"월배당 ETF,<br><b>지금은</b> 어떤가요?",o:[
+  ["이미 받고 있어요","<b>어느 계좌</b>에서 받고 있나요?",["일반 계좌","ISA","연금저축 · IRP","여러 계좌"]],
+  ["알아보는 중이에요","<b>가장 망설여지는 것</b>은?",["무엇을 골라야 할지","원금이 줄어들까 봐","세금이 얼마나 나올지"]],
+  ["처음 들어 봐요","<b>가장 기대하는 것</b>은?",["월급 외 현금흐름","노후 생활비","일단 알고 싶어요"]]]},
+ goal:{n:"금융코칭",q:"<b>가장 먼저 날짜를 적고 싶은</b><br>목표는?",o:[
+  ["내 집","지금 <b>사는 집</b>은?",["월세","전세","가족과 함께 살아요","자가 (넓혀 가려고요)"]],
+  ["은퇴","은퇴 준비로 <b>하고 있는 것</b>은?",["퇴직연금만 있어요","연금저축 · IRP도 넣어요","아직 없어요"]],
+  ["자녀","자녀는 <b>지금</b>?",["계획 중이에요","미취학","초 · 중 · 고","대학생 이상"]],
+  ["여유 자금","<b>무엇을 위한</b> 여유 자금인가요?",["여행","차","비상금","아직 정하지 않았어요"]]]}
+};
+var TIME=["오전 (9~12시)","점심 (12~2시)","오후 (2~6시)","저녁 (6~9시)"];
+var OWN=["연금저축계좌","개인형 IRP","개인연금","기타"];
+var S={step:0,t:TP[T]?T:"",a1:-1,a2:-1,tm:-1,tel:"",own:[],want:!1},DONE="mbfinal:"+K;
+
+function own(){return S.own.length?S.own.map(function(i){return OWN[i]}).join(", "):"없음"}
+function left(){return Math.max(0,E-Date.now())}
+function hms(ms){var s=Math.floor(ms/1e3),p=function(n){return(n<10?"0":"")+n};return p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60)}
+function until(){var d=new Date(E),w="일월화수목금토"[d.getDay()],h=d.getHours(),m=d.getMinutes();return(d.getMonth()+1)+"월 "+d.getDate()+"일("+w+") "+(h<12?"오전":"오후")+" "+(h%12||12)+"시"+(m?" "+m+"분":"")}
+function stamp(d){var p=function(n){return(n<10?"0":"")+n};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())}
+function dev(){var t=navigator.userAgent||"",e=/iPhone|iPod/.test(t)?"아이폰":/iPad/.test(t)?"아이패드":/Android/.test(t)?"안드로이드":/Mac/.test(t)?"맥":/Windows/.test(t)?"윈도우 PC":"기타",a=/Instagram/.test(t)?"인스타그램 앱":/KAKAOTALK/i.test(t)?"카카오톡 앱":/SamsungBrowser/.test(t)?"삼성 인터넷":/CriOS|Chrome/.test(t)?"크롬":/Safari/.test(t)?"사파리":"기타";return e+" · "+a}
+
+var tick;
+function clock(){
+ var ms=left();$("clk-t").textContent=hms(ms);
+ var s=$("d-t");if(s){s.textContent=hms(ms);var c=$("d-p");c&&(c.style.strokeDashoffset=String(100-Math.min(100,ms/864e5*100)))}
+ if(ms<=0&&S.step<5){clearInterval(tick);S.step=9;draw()}
+}
+function swap(html,after){tx.classList.add("sw");setTimeout(function(){tx.innerHTML=html;after&&after();requestAnimationFrame(function(){tx.classList.remove("sw")})},tx.innerHTML?330:0)}
+function seq(){return S.t==="irp"?[1,2,6,3,4]:[1,2,3,4]}
+function prog(){var n=S.step,q=seq(),i=q.indexOf(n),on=i>=0;$("bar").hidden=!on;$("bar").firstElementChild.style.width=(on?(i+1)/q.length*100:0)+"%";$("back").hidden=!on;$("brand").hidden=on;$("clk").hidden=!on}
+function go(d){var q=seq(),i=q.indexOf(S.step)+d;S.step=q[i];draw()}
+function pick(title,opts,cur,cb){
+ swap('<p class="lb">'+esc(S.t?TP[S.t].n:"코칭 준비서")+'</p><h1>'+title+'</h1><div class="ch">'+opts.map(function(o,i){return'<button type="button" data-i="'+i+'"'+(i===cur?' class="sel"':'')+'>'+esc(o)+'</button>'}).join("")+'</div>',function(){
+  tx.querySelector(".ch").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(this.children,function(c){c.classList.remove("sel")});b.classList.add("sel");var i=+b.dataset.i;setTimeout(function(){cb(i)},240)})})
+}
+function draw(){
+ prog();var n=S.step;
+ if(n===8){swap('<div class="mark off"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 16.5v.5"/></svg></div><h1><b>주소를 다시 확인</b>해 주세요</h1><p class="sbt">문자로 받으신 링크를 그대로 눌러 주세요.<br>문의는 카카오톡 채널 ‘MAKESBETTER’로 부탁드립니다.</p>');return}
+ if(n===9){swap('<div class="mark off"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l2.5 1.5"/></svg></div><h1>접수 기한이 <b>지났습니다</b></h1><p class="sbt">'+esc(until())+'에 마감되었습니다.<br>문의는 카카오톡 채널 ‘MAKESBETTER’로 부탁드립니다.</p>');return}
+ if(n===7){swap('<div class="mark"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg></div><h1>이미 <b>최종 접수</b>되었습니다</h1><p class="sbt">한 분당 한 번만 접수됩니다.<br>담당 FC가 배정되면 순서대로 연락드립니다.</p>');return}
+ if(n===0){
+  swap('<div class="dial"><svg viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.915"/><circle class="pg" id="d-p" cx="18" cy="18" r="15.915" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><div><small>남은 시간</small><strong id="d-t">'+hms(left())+'</strong><em>'+esc(until())+'까지</em></div></div>'+
+   '<h1 style="margin-top:clamp(20px,4.4vh,34px)">'+(S.t?esc(TP[S.t].n)+"<br>":"")+'<b>최종 접수</b>가 남았습니다</h1>'+
+   '<div class="facts"><div>선착순 50명<small>기한 안에 접수하신 순서</small></div><div>한 분당 한 번<small>다시 접수되지 않습니다</small></div></div>'+
+   '<button type="button" class="go" id="start">준비서 작성하기</button><p class="sbt" style="font-size:12px">'+(S.t==="irp"?"질문 4개":"질문 3개")+' · 1분이면 끝납니다</p>',function(){clock();$("start").onclick=function(){S.step=S.t?1:10;draw()}});return}
+ if(n===10){$("bar").hidden=!0;pick("<b>어떤 코칭</b>을<br>신청하셨나요?",["퇴직연금","월급관리","월배당","금융코칭"],-1,function(i){S.t=["irp","pay","div","goal"][i];S.a1=S.a2=-1;S.step=1;draw()});return}
+ var P=TP[S.t];
+ if(n===1){pick(P.q,P.o.map(function(o){return o[0]}),S.a1,function(i){S.a1!==i&&(S.a2=-1);S.a1=i;S.step=2;draw()});return}
+ if(n===2){var o=P.o[S.a1];pick(o[1],o[2],S.a2,function(i){S.a2=i;go(1)});return}
+ if(n===3){pick("<b>통화가 편한 시간</b>은<br>언제인가요?",TIME,S.tm,function(i){S.tm=i;go(1)});return}
+ if(n===6){
+  swap('<p class="lb">보유 연금 체크</p><h1>퇴직연금 말고<br><b>갖고 계신 연금</b>이 있나요?</h1><p class="sbt">있는 것을 모두 눌러 주세요. 없으면 그대로 다음으로.</p>'+
+   '<div class="ch grid" id="own">'+OWN.map(function(o,i){return'<button type="button" data-i="'+i+'" aria-pressed="'+(S.own.indexOf(i)>=0)+'"'+(S.own.indexOf(i)>=0?' class="sel"':'')+'>'+esc(o)+'</button>'}).join("")+'</div>'+
+   '<label class="agree want" id="wantw"><input type="checkbox" id="f-want"'+(S.want?" checked":"")+'><span>이 상품도 코칭을 희망합니다</span></label>'+
+   '<button type="button" class="go" id="nx">다음</button>',function(){
+    var w=$("wantw"),sync=function(){var on=S.own.length>0;w.classList.toggle("dim",!on);$("f-want").disabled=!on;if(!on){S.want=!1;$("f-want").checked=!1}};sync();
+    $("own").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i,k=S.own.indexOf(i);k>=0?S.own.splice(k,1):S.own.push(i);S.own.sort();b.classList.toggle("sel",k<0);b.setAttribute("aria-pressed",String(k<0));sync()});
+    $("f-want").addEventListener("change",function(){S.want=this.checked});
+    $("nx").onclick=function(){go(1)}});return}
+ if(n===4){
+  swap('<form id="form" novalidate><label class="f">본인 확인 · 휴대폰 번호 뒤 4자리<input class="field" id="f-tel" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" value="'+esc(S.tel)+'"></label>'+
+   '<div class="terms" tabindex="0" role="region" aria-label="개인정보 수집·이용 및 제공 동의 내용"><b>개인정보 수집·이용 및 제공 동의 (필수)</b>'+
+   '<p><i>1. 수집·이용하는 자</i>메이크스베러(MAKESBETTER DIRECTION)</p>'+
+   '<p><i>2. 목적</i>코칭 최종 접수 확인, 담당 FC 배정, 코칭 일정 안내를 위한 전화·문자 연락, 답하신 내용에 맞춘 코칭 준비</p>'+
+   '<p><i>3. 수집 항목</i>이 화면에서 고르신 답(퇴직연금 코칭은 보유 연금 종류와 코칭 희망 여부 포함), 통화가 편한 시간대, 휴대폰 번호 뒤 4자리, 신청번호, 접수 일시, 기기·브라우저 종류</p>'+
+   '<p><i>4. 담당 FC에게 전달</i>처음 신청하실 때 적으신 성함·지역·휴대폰 번호와 위 3번 항목을, 메이크스베러가 배정한 담당 FC 1명에게 코칭 연락과 진행을 위해 전달합니다. 담당 FC는 코칭이 끝날 때까지만 이 정보를 씁니다.</p>'+
+   '<p><i>5. 보유·이용 기간</i>신청일로부터 1년. 그 전이라도 삭제를 요청하시면 지체 없이 파기합니다.</p>'+
+   '<p><i>6. 동의를 거부할 권리</i>동의하지 않으실 수 있습니다. 다만 동의하지 않으시면 담당 FC를 배정할 수 없어 최종 접수가 되지 않습니다.</p>'+
+   '<p><i>7. 열람·정정·삭제 요청과 문의</i>카카오톡 채널 ‘MAKESBETTER’</p></div>'+
+   '<label class="agree"><input type="checkbox" id="f-agree"><span>위 내용을 읽었고 동의합니다. (필수)</span></label>'+
+   '<p class="err" id="err" role="alert"></p><button type="submit" class="go" id="send">최종 접수하기</button></form>',function(){
+    $("f-tel").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,4);S.tel=this.value});
+    $("form").addEventListener("submit",function(e){e.preventDefault();var er=$("err");
+     if(!/^\d{4}$/.test(S.tel)){er.textContent="휴대폰 번호 뒤 4자리를 적어 주세요.";return}
+     if(!$("f-agree").checked){er.textContent="동의에 체크해 주세요.";return}
+     if(left()<=0){S.step=9;draw();return}
+     er.textContent="";var b=$("send");b.disabled=!0;b.textContent="접수하는 중";
+     send(function(ok){if(ok){try{localStorage.setItem(DONE,String(Date.now()))}catch(x){}S.step=5;draw()}else{b.disabled=!1;b.textContent="최종 접수하기";er.textContent="접수되지 않았습니다. 잠시 뒤 다시 눌러 주세요."}})})});return}
+ if(n===5){
+  clearInterval(tick);var o=TP[S.t].o[S.a1];
+  swap('<div class="mark"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg></div><p class="lb">'+esc(TP[S.t].n)+'</p><h1><b>최종 접수</b>되었습니다</h1><p class="sbt">담당 FC가 배정되면 순서대로 연락드립니다.<br>2~3일 걸립니다.</p>'+
+   '<div class="sum"><div><span>신청번호</span><b>'+esc(K)+'</b></div><div><span>고르신 답</span><b>'+esc(o[0])+'<br>'+esc(o[2][S.a2])+'</b></div>'+(S.t==="irp"?'<div><span>보유 연금</span><b>'+esc(own())+(S.want?'<br>코칭 희망':'')+'</b></div>':'')+'<div><span>통화 시간</span><b>'+esc(TIME[S.tm])+'</b></div></div>');return}
+}
+function send(cb){
+ if(q.get("demo")==="1"&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){setTimeout(function(){cb(!0)},600);return}
+ var P=TP[S.t],o=P.o[S.a1],now=new Date,sec=Math.round((Date.now()-T0)/1e3),plain=function(h){return h.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()};
+ var rows=[["신청번호",K],["주제",P.n],["본인 확인(번호 뒤 4자리)",S.tel],["",""],
+  [plain(P.q),o[0]],[plain(o[1]),o[2][S.a2]],["통화가 편한 시간",TIME[S.tm]]].concat(S.t==="irp"?[["보유 연금",own()],["이 상품도 코칭 희망",S.own.length?(S.want?"희망함":"체크 안 함"):"-"]]:[]).concat([["담당 FC 전달 동의","동의함"],["",""],
+  ["접수 일시",stamp(now)],["접수 기한",stamp(new Date(E))],["남은 시간",hms(left())],["기기",dev()],["작성에 걸린 시간",Math.floor(sec/60)+"분 "+sec%60+"초"]]);
+ var body='<div style="font-family:system-ui,-apple-system,Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif;font-size:15px;line-height:1.8;color:#111">'+rows.map(function(r){return r[0]?"<b>"+esc(r[0])+"</b>: "+esc(r[1]||"-"):""}).join("<br>")+"</div>";
+ var h={subject:(TEST?"[발송 시험] ":"")+"최종접수 · "+P.n+" · "+K,body:body,to_email:TO,site_label:" · 최종접수",consult_type:P.n+" 최종 접수",date:stamp(now),time:TIME[S.tm],name:"신청번호 "+K,phone:"뒤 4자리 "+S.tel,email:"-",memo:"",director:"-"};
+ if(!window.emailjs||!B.pk||!TO){cb(!1);return}
+ var fin=!1,to=setTimeout(function(){fin||(fin=!0,cb(!1))},15e3);
+ try{emailjs.send(B.sv,B.tp,h,{publicKey:B.pk}).then(function(){fin||(fin=!0,clearTimeout(to),cb(!0))},function(e){console.error(e);fin||(fin=!0,clearTimeout(to),cb(!1))})}catch(e){console.error(e);fin||(fin=!0,clearTimeout(to),cb(!1))}
+}
+$("back").onclick=function(){if(S.step===1){S.step=T&&TP[T]?0:10;draw()}else go(-1)};
+var done=!1;try{done=!!localStorage.getItem(DONE)}catch(x){}
+if(!K||!(E>0))S.step=8;else if(done&&!TEST)S.step=7;else if(left()<=0)S.step=9;
+draw();if(S.step===0)tick=setInterval(clock,1e3);
+}();
+</script>
+</body>
+</html>
