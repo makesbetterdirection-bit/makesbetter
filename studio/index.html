@@ -1425,7 +1425,15 @@ show(0);setInterval(function(){ki=(ki+1)%items.length;show(ki)},4500);
 var payDays=Object.keys(EV).map(Number).filter(function(d){return EV[d].type==='pay'});
 var nd=payDays.filter(function(d){return d>=today})[0];
 var nc=document.getElementById('nextCard');
-if(nd){var dt=new Date(CY,CM-1,nd),left=today?nd-today:null;
+// 이번 달에 남은 지급이 없으면 다음 달 지급(예: 월말배당 → 다음 달 초 지급)을 보여 줌
+var NX=null;if(!nd&&window.__DIV&&window.__DIV.ev){var tz=kst(),tiso=tz.year+'-'+tz.month+'-'+tz.day,SH={'498400':1,'480030':1,'441640':1,'494300':1,'0022T0':1,'473330':1,'332610':1},
+  fut=window.__DIV.ev.filter(function(x){return SH[x.code]&&x.pay&&x.pay>tiso&&x.pay.slice(0,7)>CK}).sort(function(a,b){return a.pay<b.pay?-1:1});
+  if(fut.length){var pd=fut[0].pay,same=fut.filter(function(x){return x.pay===pd});NX={k:pd.slice(0,7),d:+pd.slice(8),e:{rec:(+same[0].rec.slice(5,7))+'.'+(+same[0].rec.slice(8)),items:same.map(function(x){return [window.__DIV.etf[x.code].short,x.amt!=null?x.amt.toLocaleString('ko-KR')+'원':'공시 전']})}}}}
+if(NX){var ny=+NX.k.slice(0,4),nm=+NX.k.slice(5),ndt=new Date(ny,nm-1,NX.d),tz=kst(),t0=new Date(+tz.year,+tz.month-1,+tz.day),nleft=Math.round((ndt-t0)/864e5);
+  nc.innerHTML='<div class="card-h"><span class="mono">Next payment</span><span class="pill up">'+(nleft>0?'D−'+nleft:'다음')+'</span></div>'
+   +'<div class="when">'+nm+'.'+pad(NX.d)+'<small>'+DOW[ndt.getDay()]+'요일</small></div><p class="dday">'+(NX.e.rec?'기준일 '+NX.e.rec+'에':'기준일에')+' 보유한 1주당 금액입니다. 금액은 운용사 공시가 나오면 자동으로 채워집니다.</p>'
+   +'<ul class="pay">'+NX.e.items.map(function(x){return '<li><span>'+x[0]+'</span><span>'+x[1]+'</span></li>'}).join('')+'</ul>';}
+else if(nd){var dt=new Date(CY,CM-1,nd),left=today?nd-today:null;
   nc.innerHTML='<div class="card-h"><span class="mono">Next payment</span><span class="pill up">'+(left===0?'오늘':left!==null?'D−'+left:'다음')+'</span></div>'
    +'<div class="when">'+MM(nd)+'<small>'+DOW[dt.getDay()]+'요일</small></div><p class="dday">'+(EV[nd].rec?'기준일 '+EV[nd].rec+'에':'기준일에')+' 보유한 1주당 금액입니다.</p>'
    +'<ul class="pay">'+EV[nd].items.map(function(x){return '<li><span>'+x[0]+'</span><span>'+x[1]+'</span></li>'}).join('')+'</ul>';}
