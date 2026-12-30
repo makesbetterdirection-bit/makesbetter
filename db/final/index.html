@@ -65,6 +65,8 @@ label.f{display:block;font-size:12px;color:var(--sub)}
 .field{display:block;width:100%;margin-top:7px;padding:14px 16px;border:0;border-radius:16px;font-size:16px;letter-spacing:.3em;background:0 0;box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi);outline:0;-webkit-appearance:none;appearance:none}
 .field::placeholder{color:var(--mut)}
 .field:focus{box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi),0 0 0 1px var(--ac)}
+.two{display:flex;gap:10px}.two label{flex:1 1 0;min-width:0}.two label:first-child{flex:1.35 1 0}.field.nm{letter-spacing:0}
+.pk{margin-top:clamp(16px,3.2vh,26px);font-size:12.5px}
 .terms{height:84px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-top:14px;padding:10px 14px;border-radius:14px;box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi);font-size:11px;line-height:1.6;color:var(--sub)}
 .terms b{display:block;color:var(--ink);margin-bottom:4px}
 .terms p{margin-bottom:6px}
@@ -111,6 +113,9 @@ var q=new URLSearchParams(location.search),K=(q.get("k")||"").toUpperCase().repl
     T=q.get("t")||"",E=parseInt(q.get("e")||"",36)*1e3,TEST=q.get("mailtest")==="1",T0=Date.now();
 /* 짧은 주소 /f/<주제 1자><신청번호 4자><마감 4자>[x]: 마감은 2026-12-30 00:00(한국 시간)부터 센 분을 36진수로 적은 것, 끝의 x는 발송 시험 */
 var SH=/\/f\/([ipdg])([a-z0-9]{4})([a-z0-9]{4})(x?)\/?$/i.exec(location.pathname);
+/* 공통 링크(/db/final/, /f, mbkr.my/final): 신청번호·마감이 주소에 없다. 이 기기에서 처음 연 순간부터 24시간을 센다. */
+var C=!SH&&!q.get("k")&&!q.get("e");
+if(C){var t0=0;try{t0=+localStorage.getItem("mbfinal:t0")||0;t0||(t0=Date.now(),localStorage.setItem("mbfinal:t0",String(t0)))}catch(x){}E=(t0||Date.now())+864e5}
 if(SH){T={i:"irp",p:"pay",d:"div",g:"goal"}[SH[1].toLowerCase()];K=SH[2].toUpperCase();E=Date.UTC(2026,11,29,15)+parseInt(SH[3],36)*6e4;TEST=!!SH[4]}
 
 /* 주제별 질문: 첫 답에 따라 둘째 질문이 달라진다 */
@@ -137,7 +142,7 @@ var TP={
 };
 var TIME=["오전 (9~12시)","점심 (12~2시)","오후 (2~6시)","저녁 (6~9시)"];
 var OWN=["연금저축계좌","개인형 IRP","개인연금","기타"];
-var S={step:0,t:TP[T]?T:"",a1:-1,a2:-1,tm:-1,tel:"",own:[],want:!1},DONE="mbfinal:"+K;
+var S={step:0,t:TP[T]?T:"",a1:-1,a2:-1,tm:-1,tel:"",name:"",own:[],want:!1},DONE="mbfinal:"+(C?"common":K);
 
 function ans2(){var o=TP[S.t].o[S.a1];return Array.isArray(S.a2)?S.a2.map(function(i){return o[2][i]}).join(", "):o[2][S.a2]}
 function own(){return S.own.length?S.own.map(function(i){return OWN[i]}).join(", "):"없음"}
@@ -168,9 +173,12 @@ function draw(){
  if(n===7){swap('<div class="mark"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg></div><h1>이미 <b>최종 접수</b>되었습니다</h1><p class="sbt">한 분당 한 번만 접수됩니다.<br>담당 FC가 배정되면 순서대로 연락드립니다.</p>');return}
  if(n===0){
   swap('<div class="dial"><svg viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.915"/><circle class="pg" id="d-p" cx="18" cy="18" r="15.915" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><div><small>남은 시간</small><strong id="d-t">'+hms(left())+'</strong><em>'+esc(until())+'까지</em></div></div>'+
-   '<h1 style="margin-top:clamp(20px,4.4vh,34px)">'+(S.t?esc(TP[S.t].n)+"<br>":"")+'<b>최종 접수</b>가 남았습니다</h1>'+
+   '<h1 style="margin-top:clamp(20px,4.4vh,34px)">'+(S.t&&!C?esc(TP[S.t].n)+"<br>":"코칭 신청,<br>")+'<b>최종 접수</b>가 남았습니다</h1>'+
    '<div class="facts"><div>선착순 50명<small>기한 안에 접수하신 순서</small></div><div>한 분당 한 번<small>다시 접수되지 않습니다</small></div></div>'+
-   '<button type="button" class="go" id="start">준비서 작성하기</button><p class="sbt" style="font-size:12px">'+(S.t==="irp"?"질문 4개":"질문 3개")+' · 1분이면 끝납니다</p>',function(){clock();$("start").onclick=function(){S.step=S.t?1:10;draw()}});return}
+   (C?'<p class="sbt pk">신청하신 코칭을 눌러 주세요</p><div class="ch grid" id="tp" style="margin-top:12px">'+["irp","pay","div","goal"].map(function(k){return'<button type="button" data-t="'+k+'"'+(S.t===k?' class="sel"':'')+'>'+esc(TP[k].n.replace(" 코칭",""))+'</button>'}).join("")+'</div>'
+     :'<button type="button" class="go" id="start">준비서 작성하기</button><p class="sbt" style="font-size:12px">'+(S.t==="irp"?"질문 4개":"질문 3개")+' · 1분이면 끝납니다</p>'),function(){clock();
+    if(C)$("tp").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;b.classList.add("sel");var k=b.dataset.t;S.t!==k&&(S.a1=S.a2=-1,S.own=[],S.want=!1);S.t=k;setTimeout(function(){S.step=1;draw()},240)});
+    else $("start").onclick=function(){S.step=S.t?1:10;draw()}});return}
  if(n===10){$("bar").hidden=!0;pick("<b>어떤 코칭</b>을<br>신청하셨나요?",["퇴직연금","월급관리","월배당","금융코칭"],-1,function(i){S.t=["irp","pay","div","goal"][i];S.a1=S.a2=-1;S.step=1;draw()});return}
  var P=TP[S.t];
  if(n===1){pick(P.q,P.o.map(function(o){return o[0]}),S.a1,function(i){S.a1!==i&&(S.a2=-1);S.a1=i;S.step=2;draw()});return}
@@ -194,19 +202,22 @@ function draw(){
     $("f-want").addEventListener("change",function(){S.want=this.checked});
     $("nx").onclick=function(){go(1)}});return}
  if(n===4){
-  swap('<form id="form" novalidate><label class="f">본인 확인 · 휴대폰 번호 뒤 4자리<input class="field" id="f-tel" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" value="'+esc(S.tel)+'"></label>'+
+  swap('<form id="form" novalidate>'+(C?'<div class="two"><label class="f">신청하신 성함<input class="field nm" id="f-name" autocomplete="name" maxlength="20" placeholder="홍길동" value="'+esc(S.name)+'"></label><label class="f">번호 뒤 4자리<input class="field" id="f-tel" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" value="'+esc(S.tel)+'"></label></div>'
+   :'<label class="f">본인 확인 · 휴대폰 번호 뒤 4자리<input class="field" id="f-tel" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" value="'+esc(S.tel)+'"></label>')+
    '<div class="terms" tabindex="0" role="region" aria-label="개인정보 수집·이용 및 제공 동의 내용"><b>개인정보 수집·이용 및 제공 동의 (필수)</b>'+
    '<p><i>1. 수집·이용하는 자</i>메이크스베러(MAKESBETTER DIRECTION)</p>'+
    '<p><i>2. 목적</i>코칭 최종 접수 확인, 담당 FC 배정, 코칭 일정 안내를 위한 전화·문자 연락, 답하신 내용에 맞춘 코칭 준비</p>'+
-   '<p><i>3. 수집 항목</i>이 화면에서 고르신 답(퇴직연금 코칭은 보유 연금 종류와 코칭 희망 여부 포함), 통화가 편한 시간대, 휴대폰 번호 뒤 4자리, 신청번호, 접수 일시, 기기·브라우저 종류</p>'+
+   '<p><i>3. 수집 항목</i>'+(C?'성함, ':'')+'이 화면에서 고르신 답(퇴직연금 코칭은 보유 연금 종류와 코칭 희망 여부 포함), 통화가 편한 시간대, 휴대폰 번호 뒤 4자리, '+(C?'':'신청번호, ')+' 접수 일시, 기기·브라우저 종류</p>'+
    '<p><i>4. 담당 FC에게 전달</i>처음 신청하실 때 적으신 성함·지역·휴대폰 번호와 위 3번 항목을, 메이크스베러가 배정한 담당 FC 1명에게 코칭 연락과 진행을 위해 전달합니다. 담당 FC는 코칭이 끝날 때까지만 이 정보를 씁니다.</p>'+
    '<p><i>5. 보유·이용 기간</i>신청일로부터 1년. 그 전이라도 삭제를 요청하시면 지체 없이 파기합니다.</p>'+
    '<p><i>6. 동의를 거부할 권리</i>동의하지 않으실 수 있습니다. 다만 동의하지 않으시면 담당 FC를 배정할 수 없어 최종 접수가 되지 않습니다.</p>'+
    '<p><i>7. 열람·정정·삭제 요청과 문의</i>카카오톡 채널 ‘MAKESBETTER’</p></div>'+
    '<label class="agree"><input type="checkbox" id="f-agree"><span>위 내용을 읽었고 동의합니다. (필수)</span></label>'+
    '<p class="err" id="err" role="alert"></p><button type="submit" class="go" id="send">최종 접수하기</button></form>',function(){
-    $("f-tel").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,4);S.tel=this.value});
+    $("f-tel").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,4);S.tel=this.value;$("err").textContent=""});
+    C&&$("f-name").addEventListener("input",function(){S.name=this.value.trim();$("err").textContent=""});
     $("form").addEventListener("submit",function(e){e.preventDefault();var er=$("err");
+     if(C&&S.name.length<2){er.textContent="처음 신청하실 때 적으신 성함을 적어 주세요.";return}
      if(!/^\d{4}$/.test(S.tel)){er.textContent="휴대폰 번호 뒤 4자리를 적어 주세요.";return}
      if(!$("f-agree").checked){er.textContent="동의에 체크해 주세요.";return}
      if(left()<=0){S.step=9;draw();return}
@@ -215,23 +226,24 @@ function draw(){
  if(n===5){
   clearInterval(tick);var o=TP[S.t].o[S.a1];
   swap('<div class="mark"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg></div><p class="lb">'+esc(TP[S.t].n)+'</p><h1><b>최종 접수</b>되었습니다</h1><p class="sbt">담당 FC가 배정되면 순서대로 연락드립니다.<br>2~3일 걸립니다.</p>'+
-   '<div class="sum"><div><span>신청번호</span><b>'+esc(K)+'</b></div><div><span>고르신 답</span><b>'+esc(o[0])+'<br>'+esc(ans2())+'</b></div>'+(S.t==="irp"?'<div><span>보유 연금</span><b>'+esc(own())+(S.want?'<br>코칭 희망':'')+'</b></div>':'')+'<div><span>통화 시간</span><b>'+esc(TIME[S.tm])+'</b></div></div>');return}
+   '<div class="sum"><div><span>'+(C?'성함':'신청번호')+'</span><b>'+esc(C?S.name:K)+'</b></div><div><span>고르신 답</span><b>'+esc(o[0])+'<br>'+esc(ans2())+'</b></div>'+(S.t==="irp"?'<div><span>보유 연금</span><b>'+esc(own())+(S.want?'<br>코칭 희망':'')+'</b></div>':'')+'<div><span>통화 시간</span><b>'+esc(TIME[S.tm])+'</b></div></div>');return}
 }
 function send(cb){
  if(q.get("demo")==="1"&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){setTimeout(function(){cb(!0)},600);return}
  var P=TP[S.t],o=P.o[S.a1],now=new Date,sec=Math.round((Date.now()-T0)/1e3),plain=function(h){return h.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()};
- var rows=[["신청번호",K],["주제",P.n],["본인 확인(번호 뒤 4자리)",S.tel],["",""],
+ var who=C?S.name+" "+S.tel:K;
+ var rows=[C?["성함",S.name]:["신청번호",K],["주제",P.n],["본인 확인(번호 뒤 4자리)",S.tel],["",""],
   [plain(P.q),o[0]],[plain(o[1]),ans2()],["통화가 편한 시간",TIME[S.tm]]].concat(S.t==="irp"?[["보유 연금",own()],["이 상품도 코칭 희망",S.own.length?(S.want?"희망함":"체크 안 함"):"-"]]:[]).concat([["담당 FC 전달 동의","동의함"],["",""],
-  ["접수 일시",stamp(now)],["접수 기한",stamp(new Date(E))],["남은 시간",hms(left())],["기기",dev()],["작성에 걸린 시간",Math.floor(sec/60)+"분 "+sec%60+"초"]]);
+  ["접수 일시",stamp(now)],[C?"접수 기한(처음 연 뒤 24시간)":"접수 기한",stamp(new Date(E))],["남은 시간",hms(left())],["기기",dev()],["작성에 걸린 시간",Math.floor(sec/60)+"분 "+sec%60+"초"]]);
  var body='<div style="font-family:system-ui,-apple-system,Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif;font-size:15px;line-height:1.8;color:#111">'+rows.map(function(r){return r[0]?"<b>"+esc(r[0])+"</b>: "+esc(r[1]||"-"):""}).join("<br>")+"</div>";
- var h={subject:(TEST?"[발송 시험] ":"")+"최종접수 · "+P.n+" · "+K,body:body,to_email:TO,site_label:" · 최종접수",consult_type:P.n+" 최종 접수",date:stamp(now),time:TIME[S.tm],name:"신청번호 "+K,phone:"뒤 4자리 "+S.tel,email:"-",memo:"",director:"-"};
+ var h={subject:(TEST?"[발송 시험] ":"")+"최종접수 · "+P.n+" · "+who,body:body,to_email:TO,site_label:" · 최종접수",consult_type:P.n+" 최종 접수",date:stamp(now),time:TIME[S.tm],name:C?S.name:"신청번호 "+K,phone:"뒤 4자리 "+S.tel,email:"-",memo:"",director:"-"};
  if(!window.emailjs||!B.pk||!TO){cb(!1);return}
  var fin=!1,to=setTimeout(function(){fin||(fin=!0,cb(!1))},15e3);
  try{emailjs.send(B.sv,B.tp,h,{publicKey:B.pk}).then(function(){fin||(fin=!0,clearTimeout(to),cb(!0))},function(e){console.error(e);fin||(fin=!0,clearTimeout(to),cb(!1))})}catch(e){console.error(e);fin||(fin=!0,clearTimeout(to),cb(!1))}
 }
-$("back").onclick=function(){if(S.step===1){S.step=T&&TP[T]?0:10;draw()}else go(-1)};
+$("back").onclick=function(){if(S.step===1){S.step=C||(T&&TP[T])?0:10;draw()}else go(-1)};
 var done=!1;try{done=!!localStorage.getItem(DONE)}catch(x){}
-if(!K||!(E>0))S.step=8;else if(done&&!TEST)S.step=7;else if(left()<=0)S.step=9;
+if(!C&&(!K||!(E>0)))S.step=8;else if(done&&!TEST)S.step=7;else if(left()<=0)S.step=9;
 draw();if(S.step===0)tick=setInterval(clock,1e3);
 }();
 </script>
