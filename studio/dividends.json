@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 10:25",
+ "updated": "2026-12-30 20:20",
  "hol": [
   "2026-10-05",
   "2026-10-09",
@@ -526,10 +526,10 @@
    "buy": "2026-12-28",
    "rec": "2026-12-30",
    "pay": "2027-01-04",
-   "amt": null,
-   "rate": null,
+   "amt": 35,
+   "rate": 0.34,
    "est": true,
-   "src": ""
+   "src": "https://finance.yahoo.com/quote/0022T0.KS"
   },
   {
    "code": "332610",
@@ -538,10 +538,10 @@
    "buy": "2026-12-28",
    "rec": "2026-12-30",
    "pay": "2027-01-05",
-   "amt": null,
-   "rate": null,
+   "amt": 359,
+   "rate": 0.3,
    "est": true,
-   "src": ""
+   "src": "https://finance.yahoo.com/quote/332610.KS"
   },
   {
    "code": "473330",
@@ -550,10 +550,10 @@
    "buy": "2026-12-28",
    "rec": "2026-12-30",
    "pay": "2027-01-04",
-   "amt": null,
-   "rate": null,
+   "amt": 75,
+   "rate": 1.03,
    "est": true,
-   "src": ""
+   "src": "https://finance.yahoo.com/quote/473330.KS"
   },
   {
    "code": "475080",
