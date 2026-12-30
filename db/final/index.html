@@ -109,6 +109,9 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 var B={pk:"37rMXVT1INDvECR8k",sv:"service_lehvmhu",tp:"template_o2bn4wc"},TO="makesbetter.direction@gmail.com";
 var q=new URLSearchParams(location.search),K=(q.get("k")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8),
     T=q.get("t")||"",E=parseInt(q.get("e")||"",36)*1e3,TEST=q.get("mailtest")==="1",T0=Date.now();
+/* 짧은 주소 /f/<주제 1자><신청번호 4자><마감 4자>[x]: 마감은 2026-12-30 00:00(한국 시간)부터 센 분을 36진수로 적은 것, 끝의 x는 발송 시험 */
+var SH=/\/f\/([ipdg])([a-z0-9]{4})([a-z0-9]{4})(x?)\/?$/i.exec(location.pathname);
+if(SH){T={i:"irp",p:"pay",d:"div",g:"goal"}[SH[1].toLowerCase()];K=SH[2].toUpperCase();E=Date.UTC(2026,11,29,15)+parseInt(SH[3],36)*6e4;TEST=!!SH[4]}
 
 /* 주제별 질문: 첫 답에 따라 둘째 질문이 달라진다 */
 var TP={
