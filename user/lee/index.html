@@ -141,6 +141,7 @@ footer{padding-block:24px 72px;font-size:13px;color:var(--sub);border-top:1px so
 .lcard[hidden]{display:none}
 .lcard > small{display:block;font-size:13px;color:var(--sub)}
 .lcard > strong{display:block;font-size:19px;font-weight:700;letter-spacing:-.04em;margin-bottom:4px}
+.dbi{border-top:1px solid var(--line);padding-top:14px}.dbi img{display:block;width:100%;height:auto;border-radius:12px}.dbi .lrow{border-top:0;padding-top:10px}
 .lrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 12px;padding:14px 0;border-top:1px solid var(--line)}
 .lrow > div:first-child{min-width:0;display:flex;flex-direction:column;gap:1px}
 .lrow b{font-size:17px;font-weight:700}
@@ -170,6 +171,7 @@ footer{padding-block:24px 72px;font-size:13px;color:var(--sub);border-top:1px so
     <p class="lead">고객이 내 링크로 들어오면 담당이 이종호 디렉터로 연결돼요.</p>
     <p class="empty" id="lEmpty">내 링크(초대장 · 지인 전달 · 플랫폼 유입)는 대표님께 받은 내 전용 사용법 주소에서 확인해요.</p>
     <div class="lcard" id="lMine" hidden></div>
+    <div class="lcard" id="lDB" hidden></div>
     <div class="lcard" id="lCommon"></div>
     <div class="lcard" id="lPlanner"></div>
   </section>
@@ -329,6 +331,13 @@ function lrow(name,addr,note,send,warn){
   const href="https://"+addr;
   return `<div class="lrow"><div><b class="${send?"send":""}">${esc(name)}</b><code>${esc(addr)}</code>${note?`<em class="${warn?"no":""}">${esc(note)}</em>`:""}</div><div class="lact">${warn?"":`<button type="button" data-copy="${esc(href)}">복사</button>`}<a href="${esc(encodeURI(decodeURI(href)))}" target="_blank" rel="noopener">열기</a></div></div>`;
 }
+/* DB 섹터: 신청(DB)을 받는 링크. 컨셉이 늘면 여기에 한 줄씩 추가 (월배당 · 금융코칭 · 월급관리 예정) */
+const DB=[
+ ["퇴직연금 코칭","calc.makesbetter.co.kr/db/irp","질문 3개 → 팁 → 신청 · 메일 제목 퇴직연금DB"],
+ ["월배당 코칭","calc.makesbetter.co.kr/db/div","계좌별 세금 → 목표 금액 → 신청 · 메일 제목 월배당DB"],
+ ["월급관리 코칭","calc.makesbetter.co.kr/db/pay","스크롤로 월급 따라가기 → 신청 · 메일 제목 월급관리DB"],["금융코칭","calc.makesbetter.co.kr/db/goal","목표 고르기 → 기간·금액 → 매달 얼마 → 신청 · 메일 제목 금융코칭DB"]
+];
+const DB_OWNERS=["lee","lee1"];
 let ME=null;
 function renderLinks(){
   const m=document.getElementById("lMine");
@@ -345,6 +354,8 @@ function renderLinks(){
       lrow("코칭 신청서",ME.sip||("calc.makesbetter.co.kr/sip"+ME.k),"내가 담당으로 지정된 신청서",1)+
       (ME.k==="lee"?lrow("Money 4 Square 기준 확인","calc.makesbetter.co.kr/m4s/","피드백 후 고객 전용 링크로 발송 · 접수 메일이 나에게",1):"");
   }
+  const db=document.getElementById("lDB"),showDB=!!ME&&DB_OWNERS.includes(ME.k);db.hidden=!showDB;
+  if(showDB)db.innerHTML=`<small>신청이 대표 메일로 접수</small><strong>DB</strong>`+DB.map(([a,b,c])=>`<div class="dbi"><img src="https://${b}/og.jpg?v=6" alt="${esc(a)} 링크 썸네일" loading="lazy" width="1200" height="630">`+lrow(a,b,c,1)+`</div>`).join("");
   document.getElementById("lCommon").innerHTML=`<small>모든 디렉터 공통</small><strong>고객에게 보내는 링크</strong>`+COMMON.filter(r=>!ME||!/^(머니4스퀘어|금융 IQ)/.test(r[0])).map(([a,b,c])=>lrow(a,b,c,1)).join("");
   document.getElementById("lPlanner").innerHTML=`<small>보내지 않는 링크</small><strong>플래너 전용</strong>`+PLANNER.map(([a,b,c,w])=>lrow(a,b,c,0,w)).join("");
 }
