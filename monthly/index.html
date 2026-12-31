@@ -230,7 +230,7 @@ var yms=mine.map(function(e){return e.ym}).filter(function(v,i,a){return a.index
 function announced(y){return mine.some(function(e){return e.ym===y&&(!e.est||e.amt!=null)})}
 var upc=yms.filter(function(y){return mine.some(function(e){return e.ym===y&&e.pay>=today})});
 var ym=upc[0]&&announced(upc[0])?upc[0]:(yms.filter(function(y){return announced(y)&&(!upc[0]||y<upc[0])}).pop()||upc[0]||yms[yms.length-1]);
-var ev=mine.filter(function(e){return e.ym===ym});
+window.__YM=ym;var ev=mine.filter(function(e){return e.ym===ym});
 function hist(code){return V.ev.filter(function(e){return e.code===code&&e.amt!=null}).sort(function(a,b){return a.ym<b.ym?-1:1})}
 function view(code){var h=hist(code),cur=h.filter(function(e){return e.ym===ym})[0],prev=h.filter(function(e){return e.ym<ym});
   if(cur)return {amt:cur.amt,rate:cur.rate,fixed:true,prev:prev};var last=prev[prev.length-1];

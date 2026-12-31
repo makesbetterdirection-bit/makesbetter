@@ -1,0 +1,35 @@
+name: 배당 화면 검사
+
+# Studio 다음 배당 · monthly1 · monthly2 가 배당 데이터와 맞게 보이는지
+# 오늘부터 40일 동안 날짜를 바꿔 가며 검사한다. 실패하면 이 워크플로가 실패해 GitHub가 메일을 보낸다.
+on:
+  schedule:
+    - cron: "40 23 * * *"   # 매일 08:40 KST
+    - cron: "40 9 * * *"    # 매일 18:40 KST (배당 데이터 갱신 뒤)
+  push:
+    paths:
+      - "studio/**"
+      - "monthly/**"
+      - "scripts/update_dividends.py"
+      - "scripts/update_monthly_og.py"
+      - "scripts/check_div_pages.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Check dividend pages
+        run: python3 scripts/check_div_pages.py --days 40
