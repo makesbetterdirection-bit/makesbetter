@@ -1,6 +1,6 @@
 {
  "about": "그림자 계좌 병렬 비교. scripts/board_shadow.py 가 계산한다. 손으로 고치지 않는다.",
- "start": "2026-12-28",
+ "start": "2027-01-04",
  "back_start": "2026-11-12",
  "horizon": 5,
  "asof": "2026-12-30",

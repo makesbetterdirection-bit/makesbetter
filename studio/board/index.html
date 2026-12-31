@@ -71,7 +71,10 @@ svg text{font-family:inherit}
   <h2>근거별 적중 <small>어떤 근거로 낸 판단이 맞았는지</small></h2>
   <div class="card"><table id="byDriver"></table></div>
 
-  <h2>확신도별 적중 <small>확신이 높을수록 더 맞아야 정상</small></h2>
+  <h2>자동 신호와의 관계 <small>같음 = 자동 신호와 같은 확대·축소, 약화 = 자동 강·보류를 기본으로, 다른 방향 = 그 밖의 확대·축소</small></h2>
+  <div class="card"><table id="byAuto"></table></div>
+
+  <h2>확신도별 적중 <small>확신이 높을수록 더 맞아야 정상 · 2026-12-31부터 확신도는 기록만 하고 판단에 쓰지 않음</small></h2>
   <div class="card"><table id="byConf"></table></div>
 
   <h2>시장 판단(적극·분할·대기) <small>기본 비중 포트폴리오의 이후 수익률</small></h2>
@@ -110,7 +113,9 @@ function evalEntry(e,h){
   if(n<codes.length)return null;
   var avg=sum/n,calls=[],wb=0,wr=0,rb=0,rr=0;
   codes.forEach(function(c){var x=e.etf[c],rel=rs[c]-avg,s=x.call==='확대'?1:x.call==='축소'?-1:0;
-    calls.push({date:e.date,code:c,call:x.call,conf:x.conf,drivers:x.drivers||[],why:x.why,r:rs[c],rel:rel,edge:s?s*rel:null,hit:s?(s*rel>0):null,miss:!s&&Math.abs(rel)>MISS});
+    var au=({'강':'확대','중립':'기본','보류':'축소'})[(e.auto||{})[c]],sa=au==='확대'?1:au==='축소'?-1:0,
+      relation=!au?null:au===x.call?'같음':x.call==='기본'?'약화':'다른 방향';
+    calls.push({date:e.date,code:c,call:x.call,conf:x.conf,relation:relation,wedge:relation==='약화'?-sa*rel:null,drivers:x.drivers||[],why:x.why,r:rs[c],rel:rel,edge:s?s*rel:null,hit:s?(s*rel>0):null,miss:!s&&Math.abs(rel)>MISS});
     var b=BENCH[c]||0;wb+=b;wr+=b*(x.tilt||1);rb+=b*rs[c];rr+=b*(x.tilt||1)*rs[c]});
   return{calls:calls,avg:avg,base:rb/wb,rec:rr/wr,excess:rr/wr-rb/wb,to:to}
 }
@@ -147,6 +152,12 @@ function render(){
   var byD={};calls.forEach(function(c){(c.drivers.length?c.drivers:['(근거 없음)']).forEach(function(d){(byD[d]=byD[d]||[]).push(c)})});
   var dr=Object.keys(byD).map(function(k){return{k:k,g:agg(byD[k])}}).filter(function(x){return x.g.n}).sort(function(a,b){return a.g.edge-b.g.edge});
   $('byDriver').innerHTML='<tr><th>근거</th><th>확대·축소</th><th>적중률</th><th>평균 우위</th></tr>'+(dr.length?dr.map(function(r){return'<tr><td>'+esc(r.k)+'</td><td>'+r.g.n+'</td><td>'+r.g.rate.toFixed(0)+'%</td><td class="'+cls(r.g.edge)+'">'+pct(r.g.edge)+'%p</td></tr>'}).join(''):'<tr><td colspan="4" class="empty">평가 대기</td></tr>');
+  // 자동 신호와의 관계(약화는 자동 신호를 그대로 따랐을 때보다 나은 정도)
+  var RL=[['같음','자동 신호와 같은 방향'],['약화','자동 신호를 기본으로 약하게'],['다른 방향','자동 신호와 다른 확대·축소']];
+  $('byAuto').innerHTML='<tr><th>관계</th><th>판단</th><th>적중률</th><th>평균 우위</th><th style="text-align:left">설명</th></tr>'+RL.map(function(r){
+    var cs=calls.filter(function(c){return c.relation===r[0]}),g;
+    if(r[0]==='약화'){var d=cs.filter(function(c){return c.wedge!=null}),h=d.filter(function(c){return c.wedge>0}).length;g={n:d.length,rate:d.length?h/d.length*100:null,edge:d.length?d.reduce(function(a,c){return a+c.wedge},0)/d.length:null}}else g=agg(cs);
+    return'<tr><td>'+r[0]+'</td><td>'+g.n+'</td><td>'+(g.rate==null?'—':g.rate.toFixed(0)+'%')+'</td><td class="'+cls(g.edge)+'">'+(g.edge==null?'—':pct(g.edge)+'%p')+'</td><td class="l">'+r[1]+(r[0]==='약화'?' (+이면 약화가 도움)':'')+'</td></tr>'}).join('');
   // by confidence
   var B=[['확신 낮음 (0.5 미만)',function(c){return c.conf!=null&&c.conf<0.5}],['보통 (0.5~0.7)',function(c){return c.conf!=null&&c.conf>=0.5&&c.conf<0.7}],['확신 높음 (0.7 이상)',function(c){return c.conf!=null&&c.conf>=0.7}],['확신도 없음',function(c){return c.conf==null}]];
   $('byConf').innerHTML='<tr><th>확신도</th><th>확대·축소</th><th>적중률</th><th>평균 우위</th></tr>'+B.map(function(b){var g=agg(calls.filter(b[1]));return'<tr><td>'+b[0]+'</td><td>'+g.n+'</td><td>'+(g.rate==null?'—':g.rate.toFixed(0)+'%')+'</td><td class="'+cls(g.edge)+'">'+(g.edge==null?'—':pct(g.edge)+'%p')+'</td></tr>'}).join('');
