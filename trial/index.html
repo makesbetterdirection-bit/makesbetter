@@ -57,19 +57,9 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.35}
 .use li{position:relative;padding-left:16px;font-size:15.5px;line-height:1.65;margin-top:8px}
 .use li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1.5px;background:var(--cherry)}
 
-/* 선택 */
-.opt{display:block;margin-top:12px;padding:18px 18px 18px 52px;border:1px solid var(--line);border-radius:14px;background:transparent;position:relative;cursor:pointer;transition:border-color .2s,background-color .2s}
-.opt input{position:absolute;opacity:0;pointer-events:none}
-.opt::before{content:"";position:absolute;left:18px;top:21px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute);transition:border-color .2s}
-.opt::after{content:"";position:absolute;left:23px;top:26px;width:10px;height:10px;border-radius:50%;background:var(--cherry);transform:scale(0);transition:transform .2s cubic-bezier(.23,1,.32,1)}
-.opt:has(input:checked){border-color:var(--ink);background:var(--card)}
-.opt:has(input:checked)::before{border-color:var(--cherry)}
-.opt:has(input:checked)::after{transform:scale(1)}
-.opt:has(input:focus-visible){outline:2px solid var(--cherry);outline-offset:2px}
-.opt b{display:block;font-size:16.5px;font-weight:700;line-height:1.45}
-.opt small{display:block;margin-top:4px;font-size:14px;line-height:1.6;color:var(--sub)}
 
 .fld{margin-top:28px}
+.go .fld{margin-top:0}
 .fld label{display:block;font:600 13px/1 var(--ko);color:var(--sub)}
 .fld input{display:block;width:100%;margin-top:10px;padding:14px 0 10px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;font-size:20px;font-weight:600;letter-spacing:-.02em;border-radius:0}
 .fld input::placeholder{color:var(--mute);font-weight:400}
@@ -142,24 +132,11 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.35}
       <ol class="seq" id="seqList"></ol>
     </section>
 
-    <section>
-      <h2>자료는 이렇게만 씁니다</h2>
-      <ul class="use">
-        <li>베러 디렉터만 봅니다.</li>
-        <li>교육용 프리미팅 자료를 만드는 데만 씁니다.</li>
-        <li>함께하는 교육 시간에는 누구의 실제 숫자도 보여 주지 않습니다.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>어떤 자료로 할까요?</h2>
-      <label class="opt"><input type="radio" name="data" value="real" checked><b>내 실제 자료로 (권장)</b><small>내 돈으로 받아 봐야 고객의 마음을 압니다. 뱅크샐러드 1년 내역과 증권사 앱 캡처를 보냅니다.</small></label>
-      <label class="opt"><input type="radio" name="data" value="sample"><b>샘플 고객 자료로</b><small>내 자료는 보내지 않습니다. 1~4단계 숫자는 실제가 아니어도 되고, 프리미팅은 샘플 고객 자료로 진행합니다.</small></label>
-
+    <section class="go">
       <div class="fld"><label for="nm">이름</label><input id="nm" autocomplete="name" maxlength="20" placeholder="이름을 적어 주세요"></div>
-      <label class="agree"><input type="checkbox" id="ag"><span>위 내용을 읽었고, 체험 과정 참여에 동의합니다.</span></label>
+      <label class="agree"><input type="checkbox" id="ag"><span>위 순서대로 체험 과정에 참여합니다.</span></label>
       <p class="err" id="jErr" role="alert"></p>
-      <button class="btn" id="jBtn" type="button">동의하고 시작하기</button>
+      <button class="btn" id="jBtn" type="button">참여하고 시작하기</button>
     </section>
   </div>
   <footer class="foot"><div class="col"><p>담당 디렉터 · 오수현(베러)</p><span class="lab">Pre meeting trial · Makesbetter</span></div></footer>
@@ -243,9 +220,9 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.35}
   /* 1. 참여 동의 */
   $('seqList').innerHTML=STEPS.map(function(s,i){return '<li><span class="n">0'+(i+1)+'</span><div><b>'+esc(s.t)+'</b><small>'+esc(s.s)+'</small></div></li>'}).join('');
   $('jBtn').addEventListener('click',function(){
-    var name=$('nm').value.trim(),data=(document.querySelector('input[name=data]:checked')||{}).value,err=$('jErr');
+    var name=$('nm').value.trim(),data='real',err=$('jErr');
     if(!name){err.textContent='이름을 적어 주세요.';$('nm').focus();return}
-    if(!$('ag').checked){err.textContent='참여 동의에 체크해 주세요.';return}
+    if(!$('ag').checked){err.textContent='참여에 체크해 주세요.';return}
     err.textContent='';var b=$('jBtn');b.disabled=true;b.textContent='진행표를 만드는 중…';
     fetch('/api/trial',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'join',name:name,data:data,agree:true})})
       .then(function(r){return r.json()}).then(function(j){
@@ -253,9 +230,9 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.35}
         ID=j.id;try{localStorage.setItem(LS,ID)}catch(e){}
         history.replaceState(null,'','/trial/?trial='+ID+(TEST?'&test=1':'')+(MAILTEST?'&mailtest=1':''));
         ME={name:name,data:data,at:Date.now(),steps:{}};
-        mail('체험 참여 동의',[['이름',name],['자료',data==='real'?'내 실제 자료':'샘플 고객 자료'],['동의',stamp()],['진행표',myUrl()]]);
+        mail('체험 참여',[['이름',name],['참여',stamp()],['진행표',myUrl()]]);
         render();
-      }).catch(function(){err.textContent='잠시 후 다시 눌러 주세요. 계속 안 되면 베러 디렉터에게 알려 주세요.';b.disabled=false;b.textContent='동의하고 시작하기'});
+      }).catch(function(){err.textContent='잠시 후 다시 눌러 주세요. 계속 안 되면 베러 디렉터에게 알려 주세요.';b.disabled=false;b.textContent='참여하고 시작하기'});
   });
 
   /* 2. 진행표 */
@@ -287,7 +264,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.35}
         if(!j||!j.ok)throw 0;
         ME.steps=j.steps;
         var tag=(k==='data'&&ME.data==='sample')?'샘플 자료 확인':s.mail;
-        mail('[체험] '+tag,[['이름',ME.name],['단계',s.t],['자료',ME.data==='real'?'내 실제 자료':'샘플 고객 자료'],['시각',stamp()],['진행표',myUrl()]]);
+        mail('[체험] '+tag,[['이름',ME.name],['단계',s.t],['시각',stamp()],['진행표',myUrl()]]);
         render();
       }).catch(function(){b.disabled=false;b.textContent='다시 눌러 주세요'});
   }

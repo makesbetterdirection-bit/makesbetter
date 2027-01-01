@@ -73,7 +73,7 @@ h1 span{display:block;font-weight:300}
         var st=p.steps||{},n=0,cur='';
         STEPS.forEach(function(s){if(st[s[0]])n++;else if(!cur)cur=s[0]});
         if(n===7)done++;
-        return '<li class="p"><div class="h"><span class="nm">'+esc(p.name)+'</span><span class="dt">'+(p.data==='real'?'실제 자료':'샘플 자료')+' · '+day(p.at)+' 시작 · '+n+'/7</span></div>'+
+        return '<li class="p"><div class="h"><span class="nm">'+esc(p.name)+'</span><span class="dt">'+day(p.at)+' 시작 · '+n+'/7</span></div>'+
           '<p class="now">'+(cur?'지금: <b>'+FULL[cur]+'</b>':'<b>7단계 모두 완료</b>')+'</p>'+
           '<div class="dots">'+STEPS.map(function(s){return '<i class="'+(st[s[0]]?'on':'')+'" title="'+esc(FULL[s[0]])+'">'+(st[s[0]]?day(st[s[0]]):s[1])+'</i>'}).join('')+'</div>'+
           '<div class="acts"><a href="/trial/?trial='+p.id+'" target="_blank" rel="noopener">진행표 보기</a><button type="button" data-cp="'+p.id+'">진행표 주소 복사</button><button type="button" class="del" data-del="'+p.id+'">지우기</button></div></li>';
