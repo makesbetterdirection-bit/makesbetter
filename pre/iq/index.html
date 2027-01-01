@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>금융 I.Q 테스트 · PRE MEETING | MAKESBETTER</title>
+<meta name="description" content="20문항 · 약 5분 · 나의 금융 IQ를 확인하세요">
+<meta property="og:type" content="website">
+<meta property="og:title" content="투자 META">
+<meta property="og:description" content="금융I.Q 수준에 맞추어서 코칭을 진행합니다.">
+<meta property="og:image" content="https://calc.makesbetter.co.kr/meta/og-meta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#15201B">
+<link rel="icon" href="/studio/icon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/pre/scene.css">
+<style>
+/* PRE 테스트판 금융 IQ — /db/irp 기준(사진 · 유리 알약 · 가는 글씨 · 청록). 질문 · 점수 · PDF 리포트 · 메일은 meta 와 같다 */
+#mb-iq-root{min-height:100vh;min-height:100dvh}
+.mb-iq-screen{display:none}.mb-iq-screen.mb-iq-active{display:block}
+.sc-b{padding-top:34px;padding-bottom:230px}
+html.emb .sf-t{display:none}html.emb .sc-b{padding-top:22px}
+#mb-iq-qtext{transition:opacity .28s var(--out),transform .28s var(--out)}
+#mb-iq-qtext.out{opacity:0;transform:translateY(6px)}
+#mb-iq-opts .pill{min-height:56px;padding:0 8px;font-size:15px}
+.sc-score{display:flex;align-items:baseline;gap:10px;margin-top:26px}
+.sc-score b{font-size:104px;line-height:.9;font-weight:200;letter-spacing:-.05em}
+.sc-score span{font-size:18px;color:var(--dim)}
+#mb-iq-r-tier{margin-top:18px}
+.sc-bar{position:relative;height:2px;margin-top:26px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}
+.sc-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--aqua);transition:width 1.2s var(--inout)}
+.sc-leg{display:flex;justify-content:space-between;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+.sc-b .sub b{font-weight:500;color:var(--ink)}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="/trial/t.js"></script>
+</head>
+<body>
+<script>try{if(window.parent!==window)document.documentElement.classList.add("emb")}catch(e){}</script>
+<div id="mb-iq-root"></div>
+<script>
+
+(function(){
+  function initMbIq(root){
+    if (root.__mbIqInit) return;
+    root.__mbIqInit = true;
+
+    /* ====== EmailJS 설정 ====== */
+    var EMAILJS_PUBLIC_KEY  = '37rMXVT1INDvECR8k';
+    var EMAILJS_SERVICE_ID  = 'service_lehvmhu';
+    var EMAILJS_TEMPLATE_ID = 'template_9ljzh1k'; /* 공용 알림(PDF 첨부) — 11/18 template_yg28z2r(Contact Us)에서 변경 */
+    var NOTIFY_EMAIL = 'bd187@naver.com';
+  /* 디렉터 목록 — 주소 /meta코드 로 들어오면 담당 디렉터가 고정되고 선택 칸이 숨겨진다.
+     결과 메일은 담당 디렉터와 회사 메일에 함께 간다(공용 알림 PDF 첨부 양식 template_9ljzh1k). */
+  var DIRECTORS = [
+    { k:'lee',   label:'이종호 EDM',  email:'bd187@naver.com' },
+    { k:'oh',    label:'오수현 GDM',  email:'u0112383@naver.com' },
+    { k:'byun',  label:'변보라 JGDM', email:'wpqlrhc217@naver.com' },
+    { k:'hong',  label:'홍민아 DM',   email:'carrot8807@naver.com' },
+    { k:'kang',  label:'강소리 DM',   email:'kangpro1004@kakao.com' },
+    { k:'kimdh', label:'김다희 DM',   email:'plandh@naver.com' },
+    { k:'kimsy', label:'김상윤 JD',   email:'gnswnajr@naver.com' },
+    { k:'sy',    label:'김소연',      email:'silverswan7887@gmail.com' },
+    /* OFF-1221 { k:'jo',    label:'조숙원',      email:'swjoe12@naver.com' }, */
+    { k:'kimhh', label:'김현희',      email:'salesmanager2017@naver.com' },
+    /* OFF-1221 { k:'leejh', label:'이지훈',      email:'hoony33666@naver.com' }, */
+    { k:'hwangbo', label:'황보순옥',    email:'mdrt3526@gmail.com' },
+    { k:'parksh', label:'박성희',      email:'mdrtlove32@gmail.com' },
+    { k:'kimyj', label:'김윤정',       email:'ts1975@naver.com' }
+  ];
+  var DIRECTOR_EMAILS = {}; DIRECTORS.forEach(function(d){ DIRECTOR_EMAILS[d.label] = d.email; });
+  var FIXED0 = (function(){ var m = /^\/meta([a-z]+)\/?$/.exec(location.pathname); if (!m) return null; for (var i=0;i<DIRECTORS.length;i++) if (DIRECTORS[i].k===m[1]) return DIRECTORS[i]; return null; })();
+  var FIXED = DIRECTORS[0]; /* PRE 테스트판: 이종호 고정 */
+  var MAILTEST = /[?&]mailtest=1/.test(location.search), TEST = /[?&]test=1/.test(location.search);
+  /* 청주 금융 IQ(mbkr.my/meta1 → /meta1): 디렉터 3명만 고르게 */
+  var CJ = /^\/meta1\/?$/.test(location.pathname) || /[?&]set=cj(&|$)/.test(location.search);
+  var PICK = CJ ? ['김현희','이지훈','조숙원'].map(function(n){ return DIRECTORS.filter(function(d){ return d.label === n; })[0]; }).filter(Boolean) : DIRECTORS;
+    /* ========================== */
+
+    var QUESTIONS = [
+      { section: "투자 이해", text: "ETF와 펀드의 차이점을 알고 있습니까?" },
+      { section: "투자 이해", text: "복리 효과가 장기 투자에 미치는 영향을 이해하고 있습니까?" },
+      { section: "투자 이해", text: "환율 변동이 투자에 미치는 영향을 알고 있습니까?" },
+      { section: "투자 이해", text: "인플레이션과 금리 변화가 자산가치에 어떤 영향을 주는지 알고 있습니까?" },
+      { section: "투자 결정", text: "투자 목적과 기간을 명확히 설정한 후 실행합니까?" },
+      { section: "투자 결정", text: "단기 유행보다는 장기적 관점에서 투자 결정을 내립니까?" },
+      { section: "투자 결정", text: "투자 전, 해당 자산의 과거 변동성과 리스크를 확인합니까?" },
+      { section: "시장 이해", text: "경제 뉴스와 금융시장의 주요 흐름을 주기적으로 확인합니까?" },
+      { section: "시장 이해", text: "S&P500, 나스닥 등 주요 글로벌 지수의 의미를 이해합니까?" },
+      { section: "시장 이해", text: "AI·반도체·친환경에너지 등 미래 산업 트렌드를 파악하고 있습니까?" },
+      { section: "시장 이해", text: "월가 주요 기관(연준·IMF 등)의 정책 방향성을 확인하십니까?" },
+      { section: "투자 심리", text: "투자 손실이 발생했을 때 감정적으로 대응하지 않습니까?" },
+      { section: "투자 심리", text: "공포감에 급락장에서 손절하는 충동을 억제할 수 있습니까?" },
+      { section: "투자 심리", text: "투자 계획을 실행하는 데 꾸준함과 인내심을 유지합니까?" },
+      { section: "투자 심리", text: "시장의 과도한 낙관·비관 분위기에 휩쓸리지 않습니까?" },
+      { section: "세금 이해", text: "ISA의 비과세 한도와 세율 구조를 이해하고 있습니까?" },
+      { section: "세금 이해", text: "IRP 계좌가 세율 절감에 어떻게 도움이 되는지 알고 있습니까?" },
+      { section: "세금 이해", text: "국내·해외 주식과 ETF의 과세 방식을 이해하고 있습니까?" },
+      { section: "세금 이해", text: "절세형 계좌와 일반 계좌의 세금 부담 차이를 알고 있습니까?" },
+      { section: "세금 이해", text: "100% 비과세 혜택을 받기 위한 금액·기간·한도 조건을 알고 있습니까?" }
+    ];
+    var OPTIONS = ["아니다", "보통이다", "그렇다"];
+    var TIERS = [
+      { name: "Basic",        min: 0,  max: 30 },
+      { name: "Beginner",     min: 31, max: 45 },
+      { name: "Intermediate", min: 46, max: 65 },
+      { name: "Advanced",     min: 66, max: 85 },
+      { name: "Elite",        min: 86, max: 100 }
+    ];
+    function getTierName(score){
+      for (var i=0;i<TIERS.length;i++){ if (score>=TIERS[i].min && score<=TIERS[i].max) return TIERS[i].name; }
+      return '';
+    }
+    function buildAnswerDetail(){
+      var groups = [];
+      var lastSection = null;
+      QUESTIONS.forEach(function(q, i){
+        if (q.section !== lastSection){
+          groups.push({ section: q.section, items: [] });
+          lastSection = q.section;
+        }
+        groups[groups.length-1].items.push(i);
+      });
+      var lines = [];
+      groups.forEach(function(g, gi){
+        if (gi > 0) lines.push('');
+        lines.push('■ ' + g.section);
+        g.items.forEach(function(i){
+          var q = QUESTIONS[i];
+          var a = answers[i];
+          lines.push((i+1) + '. ' + q.text);
+          lines.push('→ ' + OPTIONS[a] + '  (점수: ' + a + '점)');
+          lines.push('');
+        });
+      });
+      return lines.join('\n');
+    }
+
+    /* ====== PDF 리포트 (표지 + 목차 + 등급 페이지) ====== */
+    var REPORT_BASE = '/meta/img/';
+    var REPORT_IMG = {
+      cover: '026603f2306d7.jpg',
+      contents: '9af847db1998e.jpg',
+      Basic: 'f49e63206b269.jpg',
+      Beginner: '16bb1c93141d9.jpg',
+      Intermediate: 'e4eac3f11136f.jpg',
+      Advanced: '075321498c8cb.jpg',
+      Elite: 'd9ff8d4685093.jpg'
+    };
+    var REPORT_W = 1240, REPORT_H = 1722;
+    function mbIqLoadJsPdf(){
+      if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+      return new Promise(function(resolve, reject){
+        var s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+        s.onload = function(){ (window.jspdf && window.jspdf.jsPDF) ? resolve(window.jspdf.jsPDF) : reject(new Error('jsPDF load failed')); };
+        s.onerror = function(){ reject(new Error('jsPDF load failed')); };
+        document.head.appendChild(s);
+      });
+    }
+    function mbIqFetchBytes(file){
+      return fetch(REPORT_BASE + file, { mode: 'cors' }).then(function(r){
+        if (!r.ok) throw new Error('image ' + r.status);
+        return r.arrayBuffer();
+      }).then(function(buf){ return new Uint8Array(buf); });
+    }
+    function mbIqBytesToImage(bytes){
+      return new Promise(function(resolve, reject){
+        var url = URL.createObjectURL(new Blob([bytes], { type: 'image/jpeg' }));
+        var im = new Image();
+        im.onload = function(){ resolve(im); };
+        im.onerror = function(){ reject(new Error('image decode failed')); };
+        im.src = url;
+      });
+    }
+    function mbIqTierPage(bytes, name, score, director){
+      return mbIqBytesToImage(bytes).then(function(im){
+        var c = document.createElement('canvas');
+        c.width = REPORT_W; c.height = REPORT_H;
+        var g = c.getContext('2d');
+        g.fillStyle = '#ffffff'; g.fillRect(0, 0, REPORT_W, REPORT_H);
+        g.drawImage(im, 0, 0, REPORT_W, REPORT_H);
+        g.fillStyle = '#1D2622';
+        g.textBaseline = 'alphabetic';
+        g.font = '700 22px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif';
+        g.fillText(name, 232, 631, 170);
+        g.fillText(score + '점', 232, 753, 170);
+        g.fillText(director, 262, 794, 140);
+        return c;
+      });
+    }
+    function mbIqReportFileName(name, tier){
+      return '금융메타인지_리포트_' + String(name).replace(/[\\\/:*?"<>|\s]+/g, '') + '_' + tier + '.pdf';
+    }
+    function mbIqBuildReport(name, score, tier, director){
+      if (!REPORT_IMG[tier]) return Promise.reject(new Error('unknown tier ' + tier));
+      return Promise.all([
+        mbIqLoadJsPdf(),
+        mbIqFetchBytes(REPORT_IMG.cover),
+        mbIqFetchBytes(REPORT_IMG.contents),
+        mbIqFetchBytes(REPORT_IMG[tier])
+      ]).then(function(r){
+        var JsPDF = r[0];
+        return mbIqTierPage(r[3], name, score, director).then(function(tierCanvas){
+          var MAX_B64 = 450000;
+          var qs = [0.72, 0.6, 0.5, 0.42, 0.34, 0.26];
+          var out = '';
+          for (var qi = 0; qi < qs.length; qi++) {
+          var tierJpeg = tierCanvas.toDataURL('image/jpeg', qs[qi]);
+          var pw = 595.28, ph = pw * REPORT_H / REPORT_W;
+          var doc = new JsPDF({ unit: 'pt', format: [pw, ph], orientation: 'portrait', compress: true });
+          doc.addImage(r[1], 'JPEG', 0, 0, pw, ph, 'cover', 'NONE');
+          doc.addPage([pw, ph], 'portrait');
+          doc.addImage(r[2], 'JPEG', 0, 0, pw, ph, 'contents', 'NONE');
+          doc.addPage([pw, ph], 'portrait');
+          doc.addImage(tierJpeg, 'JPEG', 0, 0, pw, ph, 'tier', 'NONE');
+          out = 'data:application/pdf;base64,' + btoa(doc.output());
+          if (out.length <= MAX_B64) break;
+          }
+          return out;
+        });
+      });
+    }
+    /* ================================================ */
+
+    var answers = new Array(QUESTIONS.length).fill(null);
+    var current = 0;
+
+    root.innerHTML =
+      '<header class="sf-t"><span class="brand">MAKESBETTER DIRECTION</span><span class="pl">금융 I.Q</span></header>' +
+      '<div class="mb-iq-screen mb-iq-active" id="mb-iq-s-intro"><div class="sw sc-b">' +
+        '<p class="no">00 / 20<b>시작</b></p>' +
+        '<span class="chip">금융 I.Q 테스트</span>' +
+        '<h1 class="hd">나의 금융 I.Q,<br><b>지금 몇 점일까요?</b></h1>' +
+        '<p class="sub">20개 질문에 답하면 점수를 바로 확인하고, 결과는 담당 디렉터에게 전달됩니다.</p>' +
+        '<ul class="ln"><li>투자 이해<span>ETF·복리·환율 기초</span></li><li>투자 결정<span>목표 설정과 실행 습관</span></li><li>시장 이해<span>뉴스·트렌드를 읽는 감각</span></li><li>투자 심리<span>손실·급락장 대응력</span></li><li>세금 이해<span>ISA·IRP 절세 활용도</span></li></ul>' +
+      '</div><div class="dock"><div class="dock-in"><button class="pill go" id="mb-iq-start-btn" type="button" style="width:100%">시작하기 · 20문항 · 약 5분</button><p class="fn">정답을 맞히는 시험이 아니라, 지금의 나를 확인하는 체크입니다.</p></div></div></div>' +
+
+      '<div class="mb-iq-screen" id="mb-iq-s-quiz"><div class="sw sc-b">' +
+        '<p class="no"><span id="mb-iq-qcount"></span><b id="mb-iq-qsection"></b><button class="pv" id="mb-iq-prev" type="button">이전</button></p>' +
+        '<h2 class="hd" id="mb-iq-qtext"></h2>' +
+      '</div><div class="dock"><div class="dock-in"><div class="pills three" id="mb-iq-opts"></div><button id="mb-iq-next" type="button" hidden></button><div class="pg"><i id="mb-iq-progress"></i></div></div></div></div>' +
+
+      '<div class="mb-iq-screen" id="mb-iq-s-contact"><div class="sw sc-b">' +
+        '<p class="no">20 / 20<b>마지막</b></p>' +
+        '<h2 class="hd">점수를 확인할<br><b>성함과 연락처</b></h2>' +
+        '<p class="sub">결과는 담당 디렉터에게 전달되어 1:1 코칭 준비에만 쓰입니다.</p>' +
+        '<label class="gf"><span class="lb">성함</span><span class="bx"><input class="tx" type="text" id="mb-iq-name" autocomplete="name" placeholder="홍길동" maxlength="20"></span></label>' +
+        '<label class="gf"><span class="lb">전화번호</span><span class="bx"><input class="tx" type="tel" id="mb-iq-phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></span></label>' +
+        '<div hidden><select id="mb-iq-director"><option selected>'+FIXED.label+'</option></select></div>' +
+        '<p class="er" id="mb-iq-err" role="alert"></p>' +
+      '</div><div class="dock"><div class="dock-in"><button class="pill go" id="mb-iq-submit" type="button" style="width:100%">내 점수 확인하기</button></div></div></div>' +
+
+      '<div class="mb-iq-screen" id="mb-iq-s-result"><div class="sw sc-b">' +
+        '<p class="no">RESULT<b>테스트 완료</b></p>' +
+        '<h2 class="hd"><span id="mb-iq-r-who"></span>의<br><b>금융 I.Q</b></h2>' +
+        '<div class="sc-score"><b id="mb-iq-r-score">0</b><span>/ 100</span></div>' +
+        '<span class="chip" id="mb-iq-r-tier"></span>' +
+        '<div class="sc-bar"><i id="mb-iq-r-bar"></i></div><div class="sc-leg"><span>0</span><span>30</span><span>45</span><span>65</span><span>85</span><span>100</span></div>' +
+        '<p class="sub">자세한 진단과 코칭 방향은 <b id="mb-iq-r-director"></b> 디렉터가 확인한 뒤 1:1 코칭에서 함께 봅니다.</p>' +
+      '</div></div>';
+
+    if (window.emailjs && EMAILJS_PUBLIC_KEY){
+      try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch(e){}
+    }
+
+    function showScreen(id){
+      root.querySelectorAll('.mb-iq-screen').forEach(function(s){ s.classList.remove('mb-iq-active'); });
+      root.querySelector('#'+id).classList.add('mb-iq-active');
+      window.scrollTo(0,0);
+    }
+
+    // ---- 인트로 → 퀴즈 ----
+    root.querySelector('#mb-iq-start-btn').addEventListener('click', function(){
+      current = 0;
+      renderQuestion();
+      showScreen('mb-iq-s-quiz');
+    });
+
+    // ---- 퀴즈 렌더링 ----
+    function renderProgress(){
+      root.querySelector('#mb-iq-progress').style.width = (current/QUESTIONS.length*100)+'%';
+    }
+    function renderQuestion(){
+      var q = QUESTIONS[current], qt = root.querySelector('#mb-iq-qtext');
+      root.querySelector('#mb-iq-qcount').textContent = (current<9?'0':'') + (current+1) + ' / ' + QUESTIONS.length;
+      root.querySelector('#mb-iq-qsection').textContent = q.section;
+      qt.classList.add('out');
+      setTimeout(function(){ qt.textContent = q.text; qt.classList.remove('out'); }, 140);
+      var optsHtml = '';
+      OPTIONS.forEach(function(label, idx){
+        optsHtml += '<button type="button" class="pill mb-iq-opt'+(answers[current] === idx ? ' on' : '')+'" data-idx="'+idx+'">'+label+'</button>';
+      });
+      root.querySelector('#mb-iq-opts').innerHTML = optsHtml;
+      var lock = false;
+      root.querySelectorAll('.mb-iq-opt').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if (lock) return; lock = true;
+          answers[current] = parseInt(btn.getAttribute('data-idx'),10);
+          root.querySelectorAll('.mb-iq-opt').forEach(function(b){ b.classList.toggle('on', b===btn); });
+          setTimeout(function(){
+            if (current < QUESTIONS.length-1){ current++; renderQuestion(); }
+            else { root.querySelector('#mb-iq-progress').style.width='100%'; showScreen('mb-iq-s-contact'); }
+          }, 280);
+        });
+      });
+      root.querySelector('#mb-iq-prev').style.visibility = current===0 ? 'hidden' : 'visible';
+      renderProgress();
+    }
+    root.querySelector('#mb-iq-prev').addEventListener('click', function(){
+      if (current>0){ current--; renderQuestion(); }
+    });
+    root.querySelector('#mb-iq-next').addEventListener('click', function(){
+      if (answers[current] === null){
+        alert('답변을 선택해주세요.');
+        return;
+      }
+      if (current < QUESTIONS.length-1){
+        current++;
+        renderQuestion();
+      } else {
+        showScreen('mb-iq-s-contact');
+      }
+    });
+
+    // ---- 연락처 → 결과 + 이메일 발송 ----
+    var submitBtn = root.querySelector('#mb-iq-submit');
+    submitBtn.addEventListener('click', function(){
+      var name = root.querySelector('#mb-iq-name').value.trim();
+      var phone = root.querySelector('#mb-iq-phone').value.trim();
+      var director = root.querySelector('#mb-iq-director').value;
+      if (!name || !phone || !director){
+        root.querySelector('#mb-iq-err').textContent = !name ? '성함을 적어 주세요.' : '전화번호를 적어 주세요.';
+        return;
+      }
+      var raw = answers.reduce(function(sum, a){ return sum + (a||0); }, 0);
+      var score100 = Math.round((raw/40)*100);
+      var tier = getTierName(score100);
+
+      root.querySelector('#mb-iq-err').textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.textContent = '점수를 계산하는 중…';
+
+      function showResult(){
+        root.querySelector('#mb-iq-r-who').textContent = name + '님';
+        root.querySelector('#mb-iq-r-score').textContent = score100;
+        root.querySelector('#mb-iq-r-tier').textContent = tier;
+        root.querySelector('#mb-iq-r-director').textContent = director.split(' ')[0];
+        showScreen('mb-iq-s-result');
+        setTimeout(function(){
+          var bar = root.querySelector('#mb-iq-r-bar');
+          if (bar) bar.style.width = score100 + '%';
+        }, 100);
+      }
+
+      if (window.emailjs && EMAILJS_PUBLIC_KEY){
+        var answerDetail = buildAnswerDetail();
+        mbIqBuildReport(name, score100, tier, director).then(null, function(e){ console.warn('리포트 PDF 생성 실패:', e); return ''; }).then(function(reportPdf){ var mbParams = {
+          report_pdf: reportPdf,
+          report_name: mbIqReportFileName(name, tier),
+          title: name + '님 ' + score100 + '점 (' + tier + ')',
+      site_label: " · 금융 아이큐",
+      
+          to_email: MAILTEST ? 'makesbetter.direction@gmail.com' : (DIRECTOR_EMAILS[director] || NOTIFY_EMAIL),
+          name: name,
+          phone: phone,
+          director: director,
+          score: score100,
+          tier: tier,
+          answers: answerDetail
+        };
+        /* 공용 알림 양식: 제목 {{subject}} · 본문 {{{body}}} */
+        var he = function(t){ return String(t==null?'':t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+        var nd = new Date(), z = function(n){ return (n<10?'0':'')+n; }, ymd = nd.getFullYear()+'-'+z(nd.getMonth()+1)+'-'+z(nd.getDate());
+        mbParams.subject = (MAILTEST ? '[발송 시험] ' : '') + '금융 IQ.' + name + ' 님.' + ymd;
+        if(window.MBTrial&&MBTrial.on){mbParams.subject=MBTrial.tag(mbParams.subject);MBTrial.done('meta')}
+        var iqHead = [['고객이름', name], ['전화번호', phone || '-'], ['담당자', director], ['날짜', ymd + ' ' + z(nd.getHours()) + ':' + z(nd.getMinutes())], ['점수', score100 + '점 · ' + tier]]
+          .map(function(r){ return he(r[0]) + ': ' + he(r[1]); }).join('<br>');
+        var WR = '<div style="font-family:system-ui,-apple-system,Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif;font-size:15px;line-height:1.8;color:#111">';
+        mbParams.body = WR + iqHead + (reportPdf ? '<br><br>금융 IQ 리포트(PDF)를 첨부했습니다.' : '') + '<br><br>' + he(answerDetail).replace(/\n/g, '<br>') + '</div>';
+        mbParams.body_plain = WR + iqHead + '<br><br>※ PDF 리포트 첨부에 실패해 본문만 보냅니다.<br><br>' + he(answerDetail).replace(/\n/g, '<br>') + '</div>';
+        /* 공용 알림(PDF 첨부) 양식은 참조(Cc)가 없어서 회사 메일을 받는 사람에 함께 넣는다 */
+        if (!MAILTEST && mbParams.to_email.indexOf('makesbetter.direction@gmail.com') < 0) mbParams.to_email += ',makesbetter.direction@gmail.com';
+        if (TEST) { window.__metaParams = mbParams; return Promise.resolve(); }
+        return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, mbParams).then(null, function(err){
+          console.warn('PDF 첨부 발송 실패, 첨부 없이 재발송:', err);
+          var p2 = {};
+          for (var k in mbParams) p2[k] = mbParams[k];
+          p2.report_pdf = '';
+          p2.answers = mbParams.answers + '\n\n※ PDF 리포트 첨부에 실패해 본문만 발송되었습니다.';
+          p2.body = mbParams.body_plain;
+          return emailjs.send(EMAILJS_SERVICE_ID, 'template_o2bn4wc', p2);
+        });
+        }).then(showResult, function(err){
+          console.warn('이메일 발송 실패 (진행은 계속됩니다):', err);
+          showResult();
+        });
+      } else {
+        showResult();
+      }
+    });
+  }
+
+  document.querySelectorAll('[id="mb-iq-root"]').forEach(initMbIq);
+})();
+
+
+</script>
+</body>
+</html>
