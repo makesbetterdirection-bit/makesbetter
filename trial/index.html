@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>이번엔, 고객이 되어 보세요 | MAKESBETTER</title>
+<meta name="description" content="베러 디렉터와 프리미팅까지 · 신입 플래너 고객 체험">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="이번엔, 고객이 되어 보세요">
+<meta property="og:description" content="베러 디렉터와 프리미팅까지 · 신입 플래너 체험">
+<meta property="og:image" content="https://calc.makesbetter.co.kr/d/og/oh-1202.jpg">
+<meta name="theme-color" content="#F4F0EC">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Montserrat:wght@600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" defer></script>
+<style>
+/* 코칭 자료 계열: 페이퍼 + 체리 + 남색 띠. 굵기 대비(제목 800 ↔ 본문 400), 번호는 가는 체리, 라벨은 모노 */
+:root{--paper:#F4F0EC;--card:#FBF9F6;--ink:#14161C;--sub:#5C5853;--mute:#9C978F;--line:rgba(20,22,28,.12);--cherry:#8E0007;--cherry2:#C21A22;--navy:#0A1A4A;
+--ko:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--ko);font-size:16px;line-height:1.7;letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:30}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.col{max-width:480px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.nw{white-space:nowrap}
+:focus-visible{outline:2px solid var(--cherry);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* 머리 */
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:6px}
+.logo{border-left:1.5px solid var(--ink);padding-left:9px;font:600 11px/1.18 Montserrat,var(--ko);letter-spacing:.16em}
+.logo span{display:block}.logo b{font-weight:600;color:var(--cherry)}
+.lab{font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
+.lab i{font:600 12px/1 var(--ko);font-style:normal;letter-spacing:0;margin-left:7px}
+.kl{font:600 13px/1.4 var(--ko);letter-spacing:-.01em;color:var(--sub)}
+
+h1{font-size:clamp(36px,10.6vw,46px);line-height:1.16;letter-spacing:-.045em;font-weight:800;margin-top:52px}
+h1 .lt{display:block;font-weight:300}
+.lead{margin-top:22px;font-size:17px;line-height:1.75;color:var(--ink)}
+.lead+.lead{margin-top:10px;color:var(--sub)}
+
+section{margin-top:56px}
+h2{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.35}
+.h2s{margin-top:4px;font-size:14px;color:var(--sub)}
+
+/* 진행 순서 · 가는 선 목록 + 고정폭 번호 */
+.seq{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
+.seq li{display:grid;grid-template-columns:44px 1fr;gap:0 6px;padding:14px 0;border-bottom:1px solid var(--line)}
+.seq .n{font:500 15px/1.55 var(--ko);color:var(--cherry);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.seq b{font-weight:700;font-size:16px;line-height:1.5}
+.seq small{display:block;font-size:14px;line-height:1.55;color:var(--sub);margin-top:1px}
+
+.use{list-style:none;margin-top:16px}
+.use li{position:relative;padding-left:16px;font-size:15.5px;line-height:1.65;margin-top:8px}
+.use li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1.5px;background:var(--cherry)}
+
+/* 선택 */
+.opt{display:block;margin-top:12px;padding:18px 18px 18px 52px;border:1px solid var(--line);border-radius:14px;background:transparent;position:relative;cursor:pointer;transition:border-color .2s,background-color .2s}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt::before{content:"";position:absolute;left:18px;top:21px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute);transition:border-color .2s}
+.opt::after{content:"";position:absolute;left:23px;top:26px;width:10px;height:10px;border-radius:50%;background:var(--cherry);transform:scale(0);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.opt:has(input:checked){border-color:var(--ink);background:var(--card)}
+.opt:has(input:checked)::before{border-color:var(--cherry)}
+.opt:has(input:checked)::after{transform:scale(1)}
+.opt:has(input:focus-visible){outline:2px solid var(--cherry);outline-offset:2px}
+.opt b{display:block;font-size:16.5px;font-weight:700;line-height:1.45}
+.opt small{display:block;margin-top:4px;font-size:14px;line-height:1.6;color:var(--sub)}
+
+.fld{margin-top:28px}
+.fld label{display:block;font:600 13px/1 var(--ko);color:var(--sub)}
+.fld input{display:block;width:100%;margin-top:10px;padding:14px 0 10px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;font-size:20px;font-weight:600;letter-spacing:-.02em;border-radius:0}
+.fld input::placeholder{color:var(--mute);font-weight:400}
+.fld input:focus{outline:none;border-bottom-color:var(--cherry)}
+.agree{display:flex;gap:12px;align-items:flex-start;margin-top:26px;font-size:15px;line-height:1.6;cursor:pointer}
+.agree input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin-top:1px;border:1.5px solid var(--mute);border-radius:6px;background:transparent;display:grid;place-content:center;cursor:pointer}
+.agree input:checked{background:var(--cherry);border-color:var(--cherry)}
+.agree input:checked::after{content:"";width:10px;height:6px;border-left:2px solid #F4F0EC;border-bottom:2px solid #F4F0EC;transform:translateY(-1px) rotate(-45deg)}
+.err{margin-top:14px;font-size:14px;color:var(--cherry);min-height:1.6em}
+
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:10px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:16px;font-weight:600;letter-spacing:-.01em;transition:transform .12s cubic-bezier(.23,1,.32,1),opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+/* 진행표 */
+.meter{display:flex;align-items:baseline;gap:10px;margin-top:30px}
+.meter .big{font-size:72px;line-height:1;font-weight:200;color:var(--cherry);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.meter .of{font:500 16px/1 var(--ko);color:var(--sub);font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:16px}
+.bar i{height:3px;border-radius:2px;background:var(--line)}
+.bar i.on{background:var(--cherry)}
+
+.steps{list-style:none;margin-top:34px;border-top:1px solid var(--line)}
+.st{display:grid;grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0;border-bottom:1px solid var(--line)}
+.st .n{font:500 15px/1.6 var(--ko);color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.st b{display:block;font-size:16.5px;font-weight:700;line-height:1.5;color:var(--mute)}
+.st .meta{display:block;font:400 13.5px/1.5 var(--ko);font-variant-numeric:tabular-nums;color:var(--sub);margin-top:2px}
+.st.ok .n{color:var(--cherry)}
+.st.ok b{color:var(--ink);font-weight:600}
+.st.ok .meta::before{content:"완료 · "}
+.st.now{grid-template-columns:1fr;padding:0;border-bottom:0;margin:14px 0}
+.now .card{background:var(--card);border-radius:18px;padding:22px 20px 20px;box-shadow:0 1px 0 rgba(20,22,28,.05),0 10px 28px rgba(20,22,28,.07)}
+.now .row{display:flex;align-items:baseline;gap:12px}
+.now .n{font:500 14px/1 var(--ko);color:var(--cherry);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.now .kl{margin-left:auto}
+.now b{font-size:22px;line-height:1.35;font-weight:800;color:var(--ink);letter-spacing:-.035em;margin-top:12px}
+.now p{margin-top:8px;font-size:15.5px;line-height:1.7;color:var(--sub)}
+.now .btn{margin-top:18px}
+.now .hint{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--sub);text-align:center}
+
+.doneall{margin-top:40px;padding:28px 22px;border-radius:18px;background:var(--card)}
+.doneall b{display:block;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1.4}
+.doneall p{margin-top:8px;color:var(--sub);font-size:15.5px}
+
+.foot{margin-top:64px;background:var(--navy);color:#E9E6F0}
+.foot .col{padding-top:26px;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+.foot p{font-size:14.5px;line-height:1.65}
+.foot .lab{display:block;margin-top:14px;color:rgba(233,230,240,.6)}
+.foot .kl{display:block;margin-top:12px;color:rgba(233,230,240,.62)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.toolbar button{font:600 13px/1 var(--ko);color:var(--sub);padding:10px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1. 참여 동의 -->
+<main id="join" hidden>
+  <div class="col">
+    <div class="top"><div class="logo"><span>MAKES</span><span>BE<b>++</b>ER</span></div><span class="lab">Pre meeting<i>체험</i></span></div>
+
+    <h1><span class="lt">이번엔,</span>고객이 되어<br>보세요</h1>
+    <p class="lead">베러 디렉터가 여러분의 담당 디렉터가 되어 초대장부터 프리미팅까지 직접 진행합니다.</p>
+    <p class="lead">고객이 겪는 과정을 먼저 겪어 봐야, 고객 앞에서 확신을 갖고 안내할 수 있습니다.</p>
+
+    <section>
+      <h2>진행 순서</h2>
+      <p class="h2s">단계를 마쳐야 다음 단계가 열립니다.</p>
+      <ol class="seq" id="seqList"></ol>
+    </section>
+
+    <section>
+      <h2>자료는 이렇게만 씁니다</h2>
+      <ul class="use">
+        <li>베러 디렉터만 봅니다.</li>
+        <li>교육용 프리미팅 자료를 만드는 데만 씁니다.</li>
+        <li>함께하는 교육 시간에는 누구의 실제 숫자도 보여 주지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>어떤 자료로 할까요?</h2>
+      <label class="opt"><input type="radio" name="data" value="real" checked><b>내 실제 자료로 (권장)</b><small>내 돈으로 받아 봐야 고객의 마음을 압니다. 뱅크샐러드 1년 내역과 증권사 앱 캡처를 보냅니다.</small></label>
+      <label class="opt"><input type="radio" name="data" value="sample"><b>샘플 고객 자료로</b><small>내 자료는 보내지 않습니다. 1~4단계 숫자는 실제가 아니어도 되고, 프리미팅은 샘플 고객 자료로 진행합니다.</small></label>
+
+      <div class="fld"><label for="nm">이름</label><input id="nm" autocomplete="name" maxlength="20" placeholder="이름을 적어 주세요"></div>
+      <label class="agree"><input type="checkbox" id="ag"><span>위 내용을 읽었고, 체험 과정 참여에 동의합니다.</span></label>
+      <p class="err" id="jErr" role="alert"></p>
+      <button class="btn" id="jBtn" type="button">동의하고 시작하기</button>
+    </section>
+  </div>
+  <footer class="foot"><div class="col"><p>담당 디렉터 · 오수현(베러)</p><span class="lab">Pre meeting trial · Makesbetter</span></div></footer>
+</main>
+
+<!-- 2. 진행표 -->
+<main id="prog" hidden>
+  <div class="col">
+    <div class="top"><div class="logo"><span>MAKES</span><span>BE<b>++</b>ER</span></div><span class="lab">Pre meeting<i>체험</i></span></div>
+
+    <h1 id="pTitle"></h1>
+    <p class="lead" id="pLead">고객으로서 한 단계씩 진행하세요. 단계를 마칠 때마다 베러 디렉터에게 알림이 갑니다.</p>
+
+    <div class="meter"><span class="big" id="pCount">0</span><span class="of">/ 7 완료</span></div>
+    <div class="bar" id="pBar"></div>
+
+    <ol class="steps" id="pSteps"></ol>
+    <div class="doneall" id="pAll" hidden><b>일곱 단계를 모두 마쳤어요.</b><p>이제 여러분의 고객 차례입니다. 고객이 같은 길을 편하게 걸을 수 있도록, 응원합니다.</p></div>
+
+    <div class="toolbar"><button type="button" id="pReload">새로 고침</button><button type="button" id="pCopy">내 진행표 주소 복사</button></div>
+  </div>
+  <footer class="foot"><div class="col"><p>막히는 곳이 있으면 베러 디렉터에게 카카오톡으로 알려 주세요. 막힌 그 자리가 나중에 고객에게 해 줄 안내가 됩니다.</p><span class="kl">담당 디렉터 · 오수현(베러)</span></div></footer>
+</main>
+
+<main id="miss" hidden>
+  <div class="col">
+    <div class="top"><div class="logo"><span>MAKES</span><span>BE<b>++</b>ER</span></div></div>
+    <h1><span class="lt">진행표를</span>찾을 수 없어요</h1>
+    <p class="lead">주소가 바뀌었거나 지워진 진행표입니다. 베러 디렉터에게 카카오톡으로 알려 주세요.</p>
+    <button class="btn line" type="button" id="mNew" style="margin-top:32px">처음부터 시작하기</button>
+  </div>
+</main>
+
+<script>
+(function(){
+  var DIR={code:'oh',name:'오수현',nick:'베러',mail:'u0112383@naver.com'},MON='makesbetter.direction@gmail.com';
+  var qs=new URLSearchParams(location.search),TEST=!!qs.get('test'),MAILTEST=!!qs.get('mailtest');
+  /* 단계: link 가 있으면 그 화면에서 제출할 때 자동으로 완료된다. 없으면 이 화면의 버튼으로 완료한다. */
+  var STEPS=[
+    {k:'invite',t:'초대장 받고 코칭 신청',s:'베러 디렉터의 초대장으로 시작합니다',link:'/d/'+DIR.code,btn:'초대장 열기',
+      p:'초대장을 끝까지 읽고, 마지막에 코칭 신청까지 해 보세요. 고객이 처음 받는 화면입니다.'},
+    {k:'open',t:'플랫폼 등록',s:'고객이 처음 만나는 플랫폼 화면',link:'/p/'+DIR.code,btn:'플랫폼 화면 열기',
+      p:'이름과 연락처로 플랫폼에 등록합니다. 등록하면 카카오톡 채널 추가 화면이 열립니다.'},
+    {k:'meta',t:'금융 IQ 테스트',s:'나의 금융 지식 수준 확인',link:'/meta'+DIR.code,btn:'테스트 시작',
+      p:'금융 IQ 테스트를 풉니다. 결과 리포트는 베러 디렉터에게 갑니다.'},
+    {k:'basic',t:'현금흐름 베이직',s:'내가 생각하는 나의 돈 흐름',link:'/cash'+DIR.code,btn:'베이직 시작',
+      p:'소득 · 고정지출 · 저축을 떠오르는 대로 적어 보세요. 앱이나 통장은 보지 않고 적는 것이 규칙입니다.'},
+    {k:'data',t:'자료 보내기',s:'뱅크샐러드 1년 내역 · 증권사 앱 캡처',btn:'보냈어요',mail:'자료 제출',
+      p:'뱅크샐러드에서 1년 거래 내역을 엑셀로 내보내고, 증권사 앱에서 연금저축 · IRP 계좌 화면을 캡처해 베러 디렉터에게 보내 주세요. 방법은 먼저 혼자 찾아보고, 막힌 곳을 메모해 두세요. 고객이 가장 많이 멈추는 단계입니다.',
+      sp:'샘플 고객 자료로 진행합니다. 따로 보낼 자료는 없어요.',sbtn:'확인했어요'},
+    {k:'pre',t:'프리미팅',s:'베러 디렉터와 1:1 (60~90분)',btn:'프리미팅 받았어요',mail:'프리미팅 완료',
+      p:'베러 디렉터가 일정을 잡아 연락드립니다. 내 자료로 만든 프리미팅 자료를 1:1로 받아 보세요.',
+      sp:'베러 디렉터가 일정을 잡아 연락드립니다. 샘플 고객의 프리미팅 자료를 1:1로 받아 보세요.'},
+    {k:'back',t:'거꾸로 설명하기',s:'내가 디렉터가 되어 설명 (30분)',btn:'설명 마쳤어요',mail:'거꾸로 설명 완료',
+      p:'이번엔 내가 디렉터입니다. 받은 프리미팅 자료를 고객에게 하듯 베러 디렉터에게 설명해 보세요.'}
+  ];
+  var $=function(id){return document.getElementById(id)};
+  var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var pad=function(n){return n<10?'0'+n:''+n};
+  var WD='일월화수목금토';
+  function day(ts){var d=new Date(ts);return (d.getMonth()+1)+'월 '+d.getDate()+'일('+WD[d.getDay()]+')'}
+  function stamp(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+  var LS='mb-trial-id',ID='',ME=null;
+  try{ID=qs.get('trial')||localStorage.getItem(LS)||''}catch(e){ID=qs.get('trial')||''}
+  if(!/^[a-z0-9]{8,16}$/.test(ID))ID='';
+  function myUrl(){return location.origin+'/trial/?trial='+ID}
+  function show(id){['join','prog','miss'].forEach(function(x){$(x).hidden=x!==id});window.scrollTo(0,0)}
+
+  /* 메일 알림 — EmailJS 공용 알림(기본) template_o2bn4wc: 제목 {{subject}} · 본문 {{{body}}} */
+  function mail(kind,rows){
+    if(TEST)return;
+    var subject=kind+'.'+(ME?ME.name:'')+' 님.'+stamp().slice(0,10);
+    var body='<div style="font-family:system-ui,-apple-system,Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif;font-size:15px;line-height:1.8;color:#111">'+
+      rows.map(function(r){return esc(r[0])+': '+esc(r[1])}).join('<br>')+'</div>';
+    var p={name:ME?ME.name:'',phone:'-',email:'-',director:DIR.name,date:stamp(),to_email:DIR.mail+','+MON,subject:subject,body:body};
+    if(MAILTEST){p.to_email=MON;p.subject='[발송 시험] '+p.subject}
+    (function go(n){if(!window.emailjs){if(n<20)setTimeout(function(){go(n+1)},250);return}
+      try{emailjs.init({publicKey:'37rMXVT1INDvECR8k'});emailjs.send('service_lehvmhu','template_o2bn4wc',p).catch(function(e){console.warn('메일 실패',e)})}catch(e){}})(0);
+  }
+
+  /* 1. 참여 동의 */
+  $('seqList').innerHTML=STEPS.map(function(s,i){return '<li><span class="n">0'+(i+1)+'</span><div><b>'+esc(s.t)+'</b><small>'+esc(s.s)+'</small></div></li>'}).join('');
+  $('jBtn').addEventListener('click',function(){
+    var name=$('nm').value.trim(),data=(document.querySelector('input[name=data]:checked')||{}).value,err=$('jErr');
+    if(!name){err.textContent='이름을 적어 주세요.';$('nm').focus();return}
+    if(!$('ag').checked){err.textContent='참여 동의에 체크해 주세요.';return}
+    err.textContent='';var b=$('jBtn');b.disabled=true;b.textContent='진행표를 만드는 중…';
+    fetch('/api/trial',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'join',name:name,data:data,agree:true})})
+      .then(function(r){return r.json()}).then(function(j){
+        if(!j||!j.ok)throw new Error(j&&j.msg||'fail');
+        ID=j.id;try{localStorage.setItem(LS,ID)}catch(e){}
+        history.replaceState(null,'','/trial/?trial='+ID+(TEST?'&test=1':'')+(MAILTEST?'&mailtest=1':''));
+        ME={name:name,data:data,at:Date.now(),steps:{}};
+        mail('체험 참여 동의',[['이름',name],['자료',data==='real'?'내 실제 자료':'샘플 고객 자료'],['동의',stamp()],['진행표',myUrl()]]);
+        render();
+      }).catch(function(){err.textContent='잠시 후 다시 눌러 주세요. 계속 안 되면 베러 디렉터에게 알려 주세요.';b.disabled=false;b.textContent='동의하고 시작하기'});
+  });
+
+  /* 2. 진행표 */
+  function render(){
+    var st=ME.steps||{},n=0,cur=-1;
+    STEPS.forEach(function(s,i){if(st[s.k])n++;else if(cur<0)cur=i});
+    var real=ME.data!=='sample';
+    $('pTitle').innerHTML='<span class="lt">'+esc(ME.name)+' 님의</span>프리미팅 체험';
+    $('pCount').textContent=n;
+    $('pBar').innerHTML=STEPS.map(function(s){return '<i class="'+(st[s.k]?'on':'')+'"></i>'}).join('');
+    $('pSteps').innerHTML=STEPS.map(function(s,i){
+      var num='0'+(i+1);
+      if(st[s.k])return '<li class="st ok"><span class="n">'+num+'</span><div><b>'+esc(s.t)+'</b><span class="meta">'+day(st[s.k])+'</span></div></li>';
+      if(i!==cur)return '<li class="st"><span class="n">'+num+'</span><div><b>'+esc(s.t)+'</b></div></li>';
+      var p=(!real&&s.sp)?s.sp:s.p,bt=(!real&&s.sbtn)?s.sbtn:s.btn;
+      var act=s.link?'<a class="btn" href="'+s.link+'?trial='+ID+(TEST?'&test=1':'')+(MAILTEST?'&mailtest=1':'')+'">'+esc(bt)+'</a><p class="hint">제출하면 이 진행표에 자동으로 기록됩니다.</p>'
+        :'<button class="btn" type="button" data-self="'+s.k+'">'+esc(bt)+'</button>';
+      return '<li class="st now"><div class="card"><div class="row"><span class="n">'+num+' / 07</span><span class="kl">지금 할 일</span></div><b>'+esc(s.t)+'</b><p>'+esc(p)+'</p>'+act+'</div></li>';
+    }).join('');
+    $('pAll').hidden=n<STEPS.length;
+    $('pLead').hidden=n>=STEPS.length;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-self]'),function(b){b.addEventListener('click',function(){selfDone(b)})});
+    show('prog');
+  }
+  function selfDone(b){
+    var k=b.getAttribute('data-self'),s=STEPS.filter(function(x){return x.k===k})[0];b.disabled=true;b.textContent='기록하는 중…';
+    fetch('/api/trial',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'done',id:ID,step:k})})
+      .then(function(r){return r.json()}).then(function(j){
+        if(!j||!j.ok)throw 0;
+        ME.steps=j.steps;
+        var tag=(k==='data'&&ME.data==='sample')?'샘플 자료 확인':s.mail;
+        mail('[체험] '+tag,[['이름',ME.name],['단계',s.t],['자료',ME.data==='real'?'내 실제 자료':'샘플 고객 자료'],['시각',stamp()],['진행표',myUrl()]]);
+        render();
+      }).catch(function(){b.disabled=false;b.textContent='다시 눌러 주세요'});
+  }
+  function load(){
+    if(!ID){show('join');return}
+    fetch('/api/trial?id='+ID,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.ok){try{localStorage.removeItem(LS)}catch(e){}show('miss');return}
+      ME=j.me;try{localStorage.setItem(LS,ID)}catch(e){}
+      if(!qs.get('trial'))history.replaceState(null,'','/trial/?trial='+ID);
+      render();
+    }).catch(function(){if(ME)render();else show('miss')});
+  }
+  $('pReload').addEventListener('click',load);
+  $('pCopy').addEventListener('click',function(){var b=this,u=myUrl();
+    var ok=function(){b.textContent='복사했어요';setTimeout(function(){b.textContent='내 진행표 주소 복사'},1600)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){prompt('주소를 복사해 주세요',u)});else prompt('주소를 복사해 주세요',u)});
+  $('mNew').addEventListener('click',function(){ID='';history.replaceState(null,'','/trial/');show('join')});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&ID&&ME)load()});
+  window.addEventListener('pageshow',function(e){if(e.persisted&&ID)load()});
+  load();
+})();
+</script>
+</body>
+</html>

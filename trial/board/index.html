@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>프리미팅 체험 현황 | MAKESBETTER</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F4F0EC">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Montserrat:wght@600&display=swap">
+<style>
+/* 베러용 현황판: /trial/ 과 같은 색·글꼴. 주소 뒤 #k=관리키 로 연다(키는 저장소에 없음) */
+:root{--paper:#F4F0EC;--card:#FBF9F6;--ink:#14161C;--sub:#5C5853;--mute:#9C978F;--line:rgba(20,22,28,.12);--cherry:#8E0007;
+--ko:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--ko);font-size:16px;line-height:1.6;letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.col{max-width:720px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) 60px max(24px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{border-left:1.5px solid var(--ink);padding-left:9px;font:600 11px/1.18 Montserrat,var(--ko);letter-spacing:.16em}
+.logo span{display:block}.logo b{font-weight:600;color:var(--cherry)}
+.lab{font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
+.lab i{font:600 12px/1 var(--ko);font-style:normal;letter-spacing:0;margin-left:7px}
+h1{margin-top:40px;font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.045em}
+h1 span{display:block;font-weight:300}
+.sum{display:flex;gap:28px;margin-top:22px}
+.sum div{font:600 13px/1.4 var(--ko);color:var(--sub)}
+.sum b{display:block;font:200 44px/1 var(--ko);color:var(--cherry);letter-spacing:-.04em;margin-bottom:6px}
+.list{list-style:none;margin-top:30px;border-top:1px solid var(--line)}
+.p{padding:18px 0;border-bottom:1px solid var(--line)}
+.p .h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.p .nm{font-size:18px;font-weight:700}
+.p .dt{font:400 13px/1 var(--ko);color:var(--sub);font-variant-numeric:tabular-nums}
+.p .now{margin-top:6px;font-size:14.5px;color:var(--sub)}
+.p .now b{color:var(--ink);font-weight:600}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.dots i{display:block;font:normal 500 11px/1.35 var(--ko);font-variant-numeric:tabular-nums;color:var(--mute);padding-top:7px;border-top:3px solid var(--line);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots i.on{border-top-color:var(--cherry);color:var(--ink)}
+.acts{display:flex;gap:18px;margin-top:12px}
+.acts button,.acts a{font:600 13px/1 var(--ko);color:var(--sub);text-decoration:none;padding:8px 0}
+.acts .del.arm{color:var(--cherry)}
+.empty,.msg{margin-top:34px;color:var(--sub);font-size:15px}
+.rl{margin-top:22px;font:600 13px/1 var(--ko);color:var(--sub);padding:10px 0}
+</style>
+</head>
+<body>
+<div class="col">
+  <div class="top"><div class="logo"><span>MAKES</span><span>BE<b>++</b>ER</span></div><span class="lab">Pre meeting<i>체험 현황</i></span></div>
+  <h1><span>신입 플래너</span>프리미팅 체험 현황</h1>
+  <div class="sum" id="sum" hidden><div><b id="sAll">0</b>참여</div><div><b id="sIng">0</b>진행 중</div><div><b id="sDone">0</b>7단계 완료</div></div>
+  <ol class="list" id="list"></ol>
+  <p class="msg" id="msg"></p>
+  <button class="rl" type="button" id="rl">새로 고침</button>
+</div>
+<script>
+(function(){
+  var STEPS=[['invite','초대장'],['open','플랫폼'],['meta','금융IQ'],['basic','베이직'],['data','자료'],['pre','프리미팅'],['back','설명']];
+  var FULL={invite:'초대장 받고 코칭 신청',open:'플랫폼 등록',meta:'금융 IQ 테스트',basic:'현금흐름 베이직',data:'자료 보내기',pre:'프리미팅',back:'거꾸로 설명하기'};
+  var KEY=(location.hash.match(/k=([A-Za-z0-9_-]+)/)||[])[1]||'';
+  var $=function(id){return document.getElementById(id)};
+  var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var WD='일월화수목금토';
+  function day(ts){var d=new Date(ts);return (d.getMonth()+1)+'/'+d.getDate()+'('+WD[d.getDay()]+')'}
+  function load(){
+    if(!KEY){$('msg').textContent='관리 주소(#k=…)로 열어 주세요.';return}
+    $('msg').textContent='불러오는 중…';
+    fetch('/api/trial?list=1',{headers:{'x-trial-key':KEY},cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.ok){$('msg').textContent='관리 키가 맞지 않습니다.';return}
+      var L=j.list||[],done=0;
+      $('list').innerHTML=L.map(function(p){
+        var st=p.steps||{},n=0,cur='';
+        STEPS.forEach(function(s){if(st[s[0]])n++;else if(!cur)cur=s[0]});
+        if(n===7)done++;
+        return '<li class="p"><div class="h"><span class="nm">'+esc(p.name)+'</span><span class="dt">'+(p.data==='real'?'실제 자료':'샘플 자료')+' · '+day(p.at)+' 시작 · '+n+'/7</span></div>'+
+          '<p class="now">'+(cur?'지금: <b>'+FULL[cur]+'</b>':'<b>7단계 모두 완료</b>')+'</p>'+
+          '<div class="dots">'+STEPS.map(function(s){return '<i class="'+(st[s[0]]?'on':'')+'" title="'+esc(FULL[s[0]])+'">'+(st[s[0]]?day(st[s[0]]):s[1])+'</i>'}).join('')+'</div>'+
+          '<div class="acts"><a href="/trial/?trial='+p.id+'" target="_blank" rel="noopener">진행표 보기</a><button type="button" data-cp="'+p.id+'">진행표 주소 복사</button><button type="button" class="del" data-del="'+p.id+'">지우기</button></div></li>';
+      }).join('');
+      $('sAll').textContent=L.length;$('sDone').textContent=done;$('sIng').textContent=L.length-done;$('sum').hidden=false;
+      $('msg').textContent=L.length?'':'아직 참여한 사람이 없습니다.';
+    }).catch(function(){$('msg').textContent='불러오지 못했습니다. 새로 고침을 눌러 주세요.'});
+  }
+  document.addEventListener('click',function(e){
+    var c=e.target.closest('[data-cp]'),d=e.target.closest('[data-del]');
+    if(c){var u=location.origin+'/trial/?trial='+c.getAttribute('data-cp');
+      var ok=function(){c.textContent='복사했어요';setTimeout(function(){c.textContent='진행표 주소 복사'},1500)};
+      if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('주소',u)});else prompt('주소',u)}
+    if(d){
+      if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent='한 번 더 누르면 지워집니다';setTimeout(function(){d.classList.remove('arm');d.textContent='지우기'},3000);return}
+      fetch('/api/trial',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'del',id:d.getAttribute('data-del'),key:KEY})}).then(load);
+    }
+  });
+  $('rl').addEventListener('click',load);
+  load();
+})();
+</script>
+</body>
+</html>

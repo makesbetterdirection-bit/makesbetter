@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#0A0A0B">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" defer></script>
+<script src="/trial/t.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&display=swap">
 <style>
 /* CASH FLOW DESIGN STUDIO: 흑백 + 빨강 한 점. 얇은 글자와 굵은 글자의 대비, 가는 선, 넓은 여백. 둥근 카드·그림자·금색 없음. */
@@ -528,6 +529,7 @@ body.open .sticky{display:none}
     /* 공용 알림 양식: 제목 {{subject}} · 본문 {{{body}}} */
     var he=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
     params.subject=(ig?SRC+'.':'플랫폼 유입.')+params.name;
+    if(window.MBTrial&&MBTrial.on){params.subject=MBTrial.tag(params.subject);MBTrial.done('open')}
     params.body='<div style="font-family:system-ui,-apple-system,Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif;font-size:15px;line-height:1.8;color:#111">'+[['고객이름',name],['전화번호',phone],['담당자',params.director],['날짜',params.date]].map(function(r){return he(r[0])+': '+he(r[1])}).join('<br>')+'</div>';
     if(qs.get('test')){window.__regParams=params;return}
     try{emailjs.init({publicKey:'37rMXVT1INDvECR8k'});emailjs.send('service_lehvmhu','template_o2bn4wc',params).then(function(){hit(TAG+'-mail')},function(){try{localStorage.removeItem('mb-open-reg')}catch(e){}})}catch(e){}

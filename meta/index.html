@@ -83,6 +83,7 @@ body{min-height:100vh}
 .mb-iq-f-line { font-size: 11px; color: rgb(168, 172, 159); margin-top: 5px; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="/trial/t.js"></script>
 </head>
 <body>
 <div id="mb-iq-root"></div>
@@ -456,6 +457,7 @@ body{min-height:100vh}
         var he = function(t){ return String(t==null?'':t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
         var nd = new Date(), z = function(n){ return (n<10?'0':'')+n; }, ymd = nd.getFullYear()+'-'+z(nd.getMonth()+1)+'-'+z(nd.getDate());
         mbParams.subject = (MAILTEST ? '[발송 시험] ' : '') + '금융 IQ.' + name + ' 님.' + ymd;
+        if(window.MBTrial&&MBTrial.on){mbParams.subject=MBTrial.tag(mbParams.subject);MBTrial.done('meta')}
         var iqHead = [['고객이름', name], ['전화번호', phone || '-'], ['담당자', director], ['날짜', ymd + ' ' + z(nd.getHours()) + ':' + z(nd.getMinutes())], ['점수', score100 + '점 · ' + tier]]
           .map(function(r){ return he(r[0]) + ': ' + he(r[1]); }).join('<br>');
         var WR = '<div style="font-family:system-ui,-apple-system,Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif;font-size:15px;line-height:1.8;color:#111">';

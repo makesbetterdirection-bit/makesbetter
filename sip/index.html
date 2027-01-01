@@ -104,6 +104,7 @@ body.cf-hero::after{content:"";position:fixed;inset:0;background-image:var(--gra
 <div class="cf-wrap"><div id="mb-sip-root"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="/sip/coach-report.js"></script>
+<script src="/trial/t.js"></script>
 <script>
 (function(){
   var CONFIG={
@@ -228,6 +229,7 @@ body.cf-hero::after{content:"";position:fixed;inset:0;background-image:var(--gra
     /* 공용 알림 양식: 제목 {{subject}} · 본문 {{{body}}} */
     var nw=new Date(),stampT=today()+" "+pad(nw.getHours())+":"+pad(nw.getMinutes());
     params.subject=(HDF?"현대차 DC·IRP 코칭 신청.":"코칭 신청.")+(S.name||"고객")+" 님."+today();if(HDF)params.consult_type="현대차 DC·IRP 코칭 신청";
+    if(window.MBTrial&&MBTrial.on){params.subject=MBTrial.tag(params.subject);MBTrial.done('invite')}
     var head=[["고객이름",S.name||"-"],["전화번호",S.phone||"-"],["담당자",S.director||"-"],["날짜",stampT],["신청 경로",HDF?"현대자동차 DC 전환 & IRP 이전 초대장":"The Opening Sip (초대장)"],["추천인",S.referrer||"-"],["웰컴 드링크",(S.sip||"-")+" — 만나기 전에 먼저 보내 주세요"]]
       .map(function(r){return esc(r[0])+": "+esc(r[1])}).join("<br>");
     var WR='<div style="font-family:system-ui,-apple-system,Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif;font-size:15px;line-height:1.8;color:#111">';
