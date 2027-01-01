@@ -237,38 +237,40 @@ body{min-height:100vh}
         return c;
       });
     }
-    function mbIqReportFileName(name, tier){
-      return '금융메타인지_리포트_' + String(name).replace(/[\\\/:*?"<>|\s]+/g, '') + '_' + tier + '.pdf';
+    function mbIqReportFileName(name, tier, data){
+      return '금융메타인지_리포트_' + String(name).replace(/[\\\/:*?"<>|\s]+/g, '') + '_' + tier + (String(data||'').indexOf('image/png') === 5 ? '.png' : '.jpg');
     }
     function mbIqBuildReport(name, score, tier, director){
       if (!REPORT_IMG[tier]) return Promise.reject(new Error('unknown tier ' + tier));
       return Promise.all([
-        mbIqLoadJsPdf(),
         mbIqFetchBytes(REPORT_IMG.cover),
         mbIqFetchBytes(REPORT_IMG.contents),
         mbIqFetchBytes(REPORT_IMG[tier])
       ]).then(function(r){
-        var JsPDF = r[0];
-        return mbIqTierPage(r[3], name, score, director).then(function(tierCanvas){
-          var MAX_B64 = 450000;
-          var qs = [0.72, 0.6, 0.5, 0.42, 0.34, 0.26];
-          var out = '';
-          for (var qi = 0; qi < qs.length; qi++) {
-          var tierJpeg = tierCanvas.toDataURL('image/jpeg', qs[qi]);
-          var pw = 595.28, ph = pw * REPORT_H / REPORT_W;
-          var doc = new JsPDF({ unit: 'pt', format: [pw, ph], orientation: 'portrait', compress: true });
-          doc.addImage(r[1], 'JPEG', 0, 0, pw, ph, 'cover', 'NONE');
-          doc.addPage([pw, ph], 'portrait');
-          doc.addImage(r[2], 'JPEG', 0, 0, pw, ph, 'contents', 'NONE');
-          doc.addPage([pw, ph], 'portrait');
-          doc.addImage(tierJpeg, 'JPEG', 0, 0, pw, ph, 'tier', 'NONE');
-          out = 'data:application/pdf;base64,' + btoa(doc.output());
-          if (out.length <= MAX_B64) break;
-          }
-          return out;
+        return Promise.all([mbIqBytesToImage(r[0]), mbIqBytesToImage(r[1]), mbIqTierPage(r[2], name, score, director)]).then(function(p){
+          /* PDF 대신 세 장을 세로로 이어 붙인 이미지 한 장 — 카톡에서 바로 보이게 */
+          var all = document.createElement('canvas');
+          all.width = REPORT_W; all.height = REPORT_H * 3;
+          var g = all.getContext('2d');
+          g.drawImage(p[0], 0, 0, REPORT_W, REPORT_H);
+          g.drawImage(p[1], 0, REPORT_H, REPORT_W, REPORT_H);
+          g.drawImage(p[2], 0, REPORT_H * 2, REPORT_W, REPORT_H);
+          return mbToImage(all, 450000);
         });
       });
     }
+    function mbToImage(cv, cap){ /* PNG 우선, 메일 용량(cap)을 넘으면 같은 해상도 JPEG */
+      var W = 1080, s = Math.min(1, W / cv.width), c = document.createElement('canvas');
+      c.width = Math.round(cv.width * s); c.height = Math.round(cv.height * s);
+      var g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(cv, 0, 0, c.width, c.height);
+      var out = c.toDataURL('image/png');
+      if (out.length <= cap) return out;
+      var qs = [0.92, 0.86, 0.8, 0.72, 0.64, 0.56, 0.48, 0.4];
+      for (var i = 0; i < qs.length; i++) { out = c.toDataURL('image/jpeg', qs[i]); if (out.length <= cap) break; }
+      return out;
+    }
+    if (TEST) window.__mbIqBuild = mbIqBuildReport;
     /* ================================================ */
 
     var answers = new Array(QUESTIONS.length).fill(null);
@@ -441,7 +443,7 @@ body{min-height:100vh}
         var answerDetail = buildAnswerDetail();
         mbIqBuildReport(name, score100, tier, director).then(null, function(e){ console.warn('리포트 PDF 생성 실패:', e); return ''; }).then(function(reportPdf){ var mbParams = {
           report_pdf: reportPdf,
-          report_name: mbIqReportFileName(name, tier),
+          report_name: mbIqReportFileName(name, tier, reportPdf),
           title: name + '님 ' + score100 + '점 (' + tier + ')',
       site_label: " · 금융 아이큐",
       
@@ -461,8 +463,8 @@ body{min-height:100vh}
         var iqHead = [['고객이름', name], ['전화번호', phone || '-'], ['담당자', director], ['날짜', ymd + ' ' + z(nd.getHours()) + ':' + z(nd.getMinutes())], ['점수', score100 + '점 · ' + tier]]
           .map(function(r){ return he(r[0]) + ': ' + he(r[1]); }).join('<br>');
         var WR = '<div style="font-family:system-ui,-apple-system,Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif;font-size:15px;line-height:1.8;color:#111">';
-        mbParams.body = WR + iqHead + (reportPdf ? '<br><br>금융 IQ 리포트(PDF)를 첨부했습니다.' : '') + '<br><br>' + he(answerDetail).replace(/\n/g, '<br>') + '</div>';
-        mbParams.body_plain = WR + iqHead + '<br><br>※ PDF 리포트 첨부에 실패해 본문만 보냅니다.<br><br>' + he(answerDetail).replace(/\n/g, '<br>') + '</div>';
+        mbParams.body = WR + iqHead + (reportPdf ? '<br><br>금융 IQ 리포트 이미지를 첨부했습니다.' : '') + '<br><br>' + he(answerDetail).replace(/\n/g, '<br>') + '</div>';
+        mbParams.body_plain = WR + iqHead + '<br><br>※ 리포트 이미지 첨부에 실패해 본문만 보냅니다.<br><br>' + he(answerDetail).replace(/\n/g, '<br>') + '</div>';
         /* 공용 알림(PDF 첨부) 양식은 참조(Cc)가 없어서 회사 메일을 받는 사람에 함께 넣는다 */
         if (!MAILTEST && mbParams.to_email.indexOf('makesbetter.direction@gmail.com') < 0) mbParams.to_email += ',makesbetter.direction@gmail.com';
         if (TEST) { window.__metaParams = mbParams; return Promise.resolve(); }
@@ -471,7 +473,7 @@ body{min-height:100vh}
           var p2 = {};
           for (var k in mbParams) p2[k] = mbParams[k];
           p2.report_pdf = '';
-          p2.answers = mbParams.answers + '\n\n※ PDF 리포트 첨부에 실패해 본문만 발송되었습니다.';
+          p2.answers = mbParams.answers + '\n\n※ 리포트 이미지 첨부에 실패해 본문만 발송되었습니다.';
           p2.body = mbParams.body_plain;
           return emailjs.send(EMAILJS_SERVICE_ID, 'template_o2bn4wc', p2);
         });

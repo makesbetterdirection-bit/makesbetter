@@ -172,6 +172,17 @@
     return Promise.race([p, new Promise(function (ok) { setTimeout(ok, 6000); })]);
   }
 
+  function mbToImage(cv, cap) { /* PDF 대신 카톡에서 바로 보이는 이미지: PNG 우선, 메일 용량(cap)을 넘으면 같은 해상도 JPEG */
+    var W = 1080, s = Math.min(1, W / cv.width), c = document.createElement("canvas");
+    c.width = Math.round(cv.width * s); c.height = Math.round(cv.height * s);
+    var g = c.getContext("2d"); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(cv, 0, 0, c.width, c.height);
+    var out = c.toDataURL("image/png");
+    if (out.length <= cap) return out;
+    var qs = [0.92, 0.86, 0.8, 0.72, 0.64, 0.56, 0.48, 0.4];
+    for (var i = 0; i < qs.length; i++) { out = c.toDataURL("image/jpeg", qs[i]); if (out.length <= cap) break; }
+    return out;
+  }
   function build(data) {
     var box = document.createElement("div");
     box.setAttribute("aria-hidden", "true");
@@ -181,19 +192,12 @@
     var el = box.firstChild;
     return Promise.all([
       loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", function () { return !!window.html2canvas; }),
-      loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", function () { return !!(window.jspdf && window.jspdf.jsPDF); }),
       loadFonts(el.textContent)
     ]).then(function () {
       return window.html2canvas(el, { scale: 2, backgroundColor: C.bg, logging: false, useCORS: true, windowWidth: 794 });
     }).then(function (cv) {
       window.__basicReportCanvas = cv;
-      var pw = 595.28, ph = pw * cv.height / cv.width, out = "", qs = [0.86, 0.74, 0.62, 0.5, 0.4];
-      for (var i = 0; i < qs.length; i++) {
-        var doc = new window.jspdf.jsPDF({ unit: "pt", format: [pw, ph], orientation: "portrait", compress: true });
-        doc.addImage(cv.toDataURL("image/jpeg", qs[i]), "JPEG", 0, 0, pw, ph, "p1", "NONE");
-        out = "data:application/pdf;base64," + btoa(doc.output());
-        if (out.length <= 450000) break;
-      }
+      var out = mbToImage(cv, 450000);
       box.remove();
       return out;
     }, function (e) { box.remove(); throw e; });

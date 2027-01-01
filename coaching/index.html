@@ -335,7 +335,7 @@ h1,h2,h3,p{margin:0}
       .concat(LITE?[]:[['첫 인사 커피',S.sip+' — 만나기 전에 먼저 보내 주세요']]).map(function(r){return he(r[0])+': '+he(r[1])}).join('<br>');
     var note='※ 디렉터 일정이 되는 시점에 차례로 연락해 2시간 코칭을 잡아 주세요. 쿠폰은 받은 날부터 7일 안에 등록하는 조건이며, 코칭 후 파트너센터에서 쿠폰 사용 처리.';
     var WR='<div style="font-family:system-ui,-apple-system,Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif;font-size:15px;line-height:1.8;color:#111">';
-    var bodyPdf=WR+head+'<br><br>코칭 신청 리포트(PDF)를 첨부했습니다.<br><br>'+he(note)+'</div>';
+    var bodyPdf=WR+head+'<br><br>코칭 신청 리포트 이미지를 첨부했습니다.<br><br>'+he(note)+'</div>';
     var bodyPlain=WR+head+'<br><br>'+he(memo).replace(/\n/g,'<br>')+'</div>';
     params.body=bodyPdf;
     if(MAILTEST){params.to_email=CONFIG.monitorEmail;params.consult_type='[발송 시험] '+params.consult_type;params.subject='[발송 시험] '+params.subject;}
@@ -348,7 +348,7 @@ h1,h2,h3,p{margin:0}
       worry:S.worry,method:S.method,goal:S.goal,income:S.income,accounts:S.accounts,need:S.need,rate:S.rate,mgoal:S.mgoal,hasAccountsQ:!LITE};
     function plain(){var p2={};for(var k in params)p2[k]=params[k];p2.report_pdf='';p2.body=bodyPlain;emailjs.send(CONFIG.emailjsServiceId,CONFIG.emailjsTemplateId,p2).then(function(){finish(true)},function(){finish(false)})}
     if(!CONFIG.reportTemplateId||!window.MBCoachReport){plain();return}
-    window.MBCoachReport.build(rdata).then(function(pdf){params.report_pdf=pdf;
+    window.MBCoachReport.build(rdata).then(function(pdf){params.report_pdf=pdf;params.report_name=params.report_name.replace(/\.pdf$/,'')+(String(pdf||"").indexOf("image/png")===5?".png":".jpg");
       emailjs.send(CONFIG.emailjsServiceId,CONFIG.reportTemplateId,params).then(function(){finish(true)},function(e){console.warn('첨부 발송 실패, 첨부 없이 재발송',e);plain()})
     },function(e){console.warn('리포트 PDF 생성 실패',e);plain()});
   });
