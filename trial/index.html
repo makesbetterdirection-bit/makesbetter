@@ -199,8 +199,10 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.35}
   var WD='일월화수목금토';
   function day(ts){var d=new Date(ts);return (d.getMonth()+1)+'월 '+d.getDate()+'일('+WD[d.getDay()]+')'}
   function stamp(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
-  var LS='mb-trial-id',ID='',ME=null;
-  try{ID=qs.get('trial')||localStorage.getItem(LS)||''}catch(e){ID=qs.get('trial')||''}
+  var LS='mb-trial-id',ID='',ME=null,FROM_LS=false;
+  /* ?new=1 : 이 기기에 기억된 진행표를 잊고 참여 화면부터 (시험해 본 뒤 처음 화면을 다시 볼 때) */
+  if(qs.get('new')){try{localStorage.removeItem(LS)}catch(e){}}
+  try{ID=qs.get('trial')||'';if(!ID&&!qs.get('new')){ID=localStorage.getItem(LS)||'';FROM_LS=!!ID}}catch(e){ID=qs.get('trial')||''}
   if(!/^[a-z0-9]{8,16}$/.test(ID))ID='';
   function myUrl(){return location.origin+'/trial/?trial='+ID}
   function show(id){['join','prog','miss'].forEach(function(x){$(x).hidden=x!==id});window.scrollTo(0,0)}
@@ -271,7 +273,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.35}
   function load(){
     if(!ID){show('join');return}
     fetch('/api/trial?id='+ID,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-      if(!j||!j.ok){try{localStorage.removeItem(LS)}catch(e){}show('miss');return}
+      if(!j||!j.ok){try{localStorage.removeItem(LS)}catch(e){}if(FROM_LS){ID='';show('join')}else show('miss');return}
       ME=j.me;try{localStorage.setItem(LS,ID)}catch(e){}
       if(!qs.get('trial'))history.replaceState(null,'','/trial/?trial='+ID);
       render();
