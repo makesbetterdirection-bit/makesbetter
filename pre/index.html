@@ -57,7 +57,7 @@ h1 .lt{display:block;font-weight:200;color:var(--sub)}
 .chip.on{border-color:var(--fg);color:var(--fg)}
 .chip.ok{border-color:transparent;background:var(--card);color:var(--fg)}
 .chip.ok i{color:var(--acc)}
-#frameWrap{position:fixed;left:0;right:0;top:var(--hd);bottom:0;background:#fff}
+#frameWrap{position:fixed;left:0;right:0;top:var(--hd);bottom:0;background:var(--bg1)}
 #frame{display:block;width:100%;height:100%;border:0}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(23,29,35,.98);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .32s cubic-bezier(.23,1,.32,1)}
 .sheet.show{transform:none}
@@ -112,12 +112,12 @@ h1 .lt{display:block;font-weight:200;color:var(--sub)}
 
 <script>
 (function(){
-  /* 담당 디렉터: /pre/?d=코드 (기본 이종호). 금융 IQ·베이직 주소는 /meta코드 · /cash코드 */
-  var NAMES={lee:'이종호',oh:'오수현',sy:'김소연',hong:'홍민아',kang:'강소리',byun:'변보라',kimsy:'김상윤',kimdh:'김다희',kimhh:'김현희',hwangbo:'황보순옥',parksh:'박성희',kimyj:'김윤정'};
+  /* 지금은 이종호 대표 전용 테스트(1/1 대표 지시: 메타+현금은 대표만 먼저). 금융 IQ는 /metalee, 베이직은 새 디자인 /pre/basic/ */
+  var NAMES={lee:'이종호'};
   var qs=new URLSearchParams(location.search),code=(qs.get('d')||'lee').toLowerCase();if(!NAMES[code])code='lee';
   var STEPS=[
     {k:'meta',chip:'금융 I.Q',t:'금융 I.Q 테스트',src:'/meta'+code+'?pre=embed'},
-    {k:'basic',chip:'현금흐름',t:'M4S 현금흐름 체크',src:'/cash'+code+'?pre=embed'}
+    {k:'basic',chip:'현금흐름',t:'M4S 현금흐름 체크',src:'/pre/basic/?pre=embed'}
   ];
   var $=function(id){return document.getElementById(id)};
   $('dName').textContent=$('dName2').textContent=NAMES[code];
