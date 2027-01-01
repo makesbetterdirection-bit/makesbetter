@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PRE MEETING · 1:1 코칭 준비 | MAKESBETTER</title>
+<meta name="description" content="금융 I.Q 테스트 · M4S 현금흐름 체크를 한 번에">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="PRE MEETING · 1:1 코칭 준비">
+<meta property="og:description" content="금융 I.Q 테스트 · M4S 현금흐름 체크">
+<meta property="og:image" content="https://calc.makesbetter.co.kr/pre/og.jpg">
+<meta name="theme-color" content="#0F1418">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Montserrat:wght@600&display=swap">
+<style>
+/* PRE MEETING 다크 기준(학습노트 12/19 프리미팅 M4S): 배경 #0F1418→#2C333B, 글자 #F4F0EC, 보조 #9AA3AD, 강조 #E04A55, 카드 #171D23, 선 #36404A
+   금융 IQ(/meta코드)와 베이직(/cash코드)을 이 화면 안에서 차례로 연다. 각 화면이 제출되면 trial/t.js 가 완료를 알려 준다(?pre=embed). */
+:root{--bg1:#0F1418;--bg2:#2C333B;--fg:#F4F0EC;--sub:#9AA3AD;--acc:#E04A55;--card:#171D23;--line:#36404A;--aqua:#00FDFF;
+--ko:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;color-scheme:dark;--hd:calc(58px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{min-height:100%;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%) fixed;background-color:var(--bg1);color:var(--fg);font-family:var(--ko);font-size:16px;line-height:1.7;letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.col{max-width:480px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.logo{border-left:1.5px solid var(--fg);padding-left:9px;font:600 11px/1.18 Montserrat,var(--ko);letter-spacing:.16em}
+.logo span{display:block}.logo b{font-weight:600;color:var(--acc)}
+.lab{font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--sub)}
+
+/* 시작 화면 */
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:calc(22px + env(safe-area-inset-top,0px))}
+h1{margin-top:60px;font-size:clamp(34px,10vw,44px);line-height:1.18;letter-spacing:-.045em;font-weight:800}
+h1 .lt{display:block;font-weight:200;color:var(--sub)}
+.lead{margin-top:20px;font-size:16.5px;line-height:1.75;color:var(--sub)}
+.lead b{color:var(--fg);font-weight:600}
+.seq{list-style:none;margin-top:40px;border-top:1px solid var(--line)}
+.seq li{display:grid;grid-template-columns:48px 1fr auto;align-items:baseline;gap:0 6px;padding:18px 0;border-bottom:1px solid var(--line)}
+.seq .n{font:200 26px/1 var(--ko);color:var(--acc);font-variant-numeric:tabular-nums}
+.seq b{display:block;font-size:17px;font-weight:700;line-height:1.45}
+.seq small{display:block;margin-top:2px;font-size:14px;color:var(--sub);line-height:1.5}
+.seq .tm{font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--sub)}
+.rule{margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--card);font-size:14.5px;line-height:1.65;color:var(--sub)}
+.rule b{color:var(--fg);font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:28px;border-radius:999px;background:var(--fg);color:var(--bg1);font-size:16px;font-weight:700;letter-spacing:-.01em;transition:transform .12s cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}
+.btn.acc{background:var(--acc);color:#fff}
+.foot{margin-top:48px;padding-bottom:calc(36px + env(safe-area-inset-bottom,0px));font-size:13.5px;color:var(--sub);line-height:1.6}
+
+/* 진행 화면: 위 고정 띠 + 아래 화면(iframe) */
+.bar{position:fixed;left:0;right:0;top:0;z-index:20;height:var(--hd);padding-top:env(safe-area-inset-top,0px);background:rgba(15,20,24,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar .in{height:58px;display:flex;align-items:center;gap:14px;max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.bar .lab{flex:none}
+.chips{display:flex;gap:6px;margin-left:auto;min-width:0}
+.chip{display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--sub);white-space:nowrap}
+.chip i{font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.04em}
+.chip.on{border-color:var(--fg);color:var(--fg)}
+.chip.ok{border-color:transparent;background:var(--card);color:var(--fg)}
+.chip.ok i{color:var(--acc)}
+#frameWrap{position:fixed;left:0;right:0;top:var(--hd);bottom:0;background:#fff}
+#frame{display:block;width:100%;height:100%;border:0}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(23,29,35,.98);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .32s cubic-bezier(.23,1,.32,1)}
+.sheet.show{transform:none}
+.sheet .in{max-width:480px;margin:0 auto}
+.sheet p{font-size:14.5px;color:var(--sub);line-height:1.55}
+.sheet p b{color:var(--fg);font-weight:700}
+.sheet .btn{margin-top:12px;min-height:52px}
+
+/* 끝 화면 */
+.done h1{margin-top:72px}
+.done .big{font:200 80px/1 var(--ko);color:var(--acc);letter-spacing:-.05em;margin-top:40px}
+.stamp{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.stamp li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.stamp span{color:var(--sub)}
+.stamp b{font-weight:600;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="intro" hidden>
+  <div class="col">
+    <div class="top"><div class="logo"><span>MAKES</span><span>BE<b>++</b>ER</span></div><span class="lab">PRE MEETING</span></div>
+    <h1><span class="lt">1:1 코칭 전,</span>두 가지만 먼저</h1>
+    <p class="lead"><b id="dName">이종호</b> 디렉터가 1차 코칭 전에 확인하는 자료입니다. 한 화면에서 이어서 진행되고, 결과는 담당 디렉터에게 바로 전달됩니다.</p>
+    <ol class="seq">
+      <li><span class="n">01</span><div><b>금융 I.Q 테스트</b><small>나의 금융 지식 수준 · 20문항</small></div><span class="tm">5 MIN</span></li>
+      <li><span class="n">02</span><div><b>M4S 현금흐름 체크</b><small>내가 생각하는 나의 돈 흐름</small></div><span class="tm">4 STEP</span></li>
+    </ol>
+    <p class="rule"><b>현금흐름 체크는 통장이나 앱을 보지 말고, 떠오르는 대로 적어 주세요.</b> 지금 알고 계신 그대로가 코칭의 출발점입니다.</p>
+    <button class="btn" id="go" type="button">시작하기</button>
+    <p class="foot">진행 중 창을 닫아도, 같은 휴대폰에서 이 링크를 다시 열면 이어서 할 수 있습니다.</p>
+  </div>
+</main>
+
+<div id="run" hidden>
+  <header class="bar"><div class="in"><span class="lab">PRE MEETING</span><div class="chips" id="chips"></div></div></header>
+  <div id="frameWrap"><iframe id="frame" title="PRE MEETING 진행 화면" allow="clipboard-write"></iframe></div>
+  <div class="sheet" id="sheet" role="status" aria-live="polite"><div class="in"><p id="sheetTxt"></p><button class="btn acc" id="sheetBtn" type="button"></button></div></div>
+</div>
+
+<main id="done" class="done" hidden>
+  <div class="col">
+    <div class="top"><div class="logo"><span>MAKES</span><span>BE<b>++</b>ER</span></div><span class="lab">PRE MEETING</span></div>
+    <p class="big">2/2</p>
+    <h1><span class="lt">준비를 모두</span>마쳤습니다</h1>
+    <p class="lead"><b id="dName2">이종호</b> 디렉터가 결과를 확인한 뒤, 1차 코칭 일정과 다음 단계를 안내해 드립니다.</p>
+    <ul class="stamp" id="stamp"></ul>
+    <p class="foot">MAKESBETTER · NO MAGIC, JUST COMMON SENSE.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  /* 담당 디렉터: /pre/?d=코드 (기본 이종호). 금융 IQ·베이직 주소는 /meta코드 · /cash코드 */
+  var NAMES={lee:'이종호',oh:'오수현',sy:'김소연',hong:'홍민아',kang:'강소리',byun:'변보라',kimsy:'김상윤',kimdh:'김다희',kimhh:'김현희',hwangbo:'황보순옥',parksh:'박성희',kimyj:'김윤정'};
+  var qs=new URLSearchParams(location.search),code=(qs.get('d')||'lee').toLowerCase();if(!NAMES[code])code='lee';
+  var STEPS=[
+    {k:'meta',chip:'금융 I.Q',t:'금융 I.Q 테스트',src:'/meta'+code+'?pre=embed'},
+    {k:'basic',chip:'현금흐름',t:'M4S 현금흐름 체크',src:'/cash'+code+'?pre=embed'}
+  ];
+  var $=function(id){return document.getElementById(id)};
+  $('dName').textContent=$('dName2').textContent=NAMES[code];
+  var LS='mb-pre-'+code,st={steps:{},cur:0};
+  try{var sv=JSON.parse(localStorage.getItem(LS)||'null');if(sv&&sv.steps)st=sv}catch(e){}
+  function save(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
+  var WD='일월화수목금토';function day(ts){var d=new Date(ts);return (d.getMonth()+1)+'월 '+d.getDate()+'일('+WD[d.getDay()]+') '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+  function show(id){['intro','run','done'].forEach(function(x){$(x).hidden=x!==id});window.scrollTo(0,0)}
+  function chips(){
+    $('chips').innerHTML=STEPS.map(function(s,i){var c=st.steps[s.k]?'ok':(i===st.cur?'on':'');return '<span class="chip '+c+'"><i>'+(st.steps[s.k]?'✓':'0'+(i+1))+'</i>'+s.chip+'</span>'}).join('');
+  }
+  function open(i){
+    st.cur=i;save();chips();$('sheet').classList.remove('show');
+    $('frame').src=STEPS[i].src;show('run');
+  }
+  function finish(){
+    $('stamp').innerHTML=STEPS.map(function(s){return '<li><span>'+s.t+'</span><b>'+(st.steps[s.k]?day(st.steps[s.k]):'-')+'</b></li>'}).join('');
+    show('done');
+  }
+  /* 안쪽 화면이 제출되면(t.js) 완료 표시 → 아래 띠에서 다음 단계로. 결과 화면은 고객이 보고 넘어가도록 자동으로 넘기지 않는다 */
+  window.addEventListener('message',function(e){
+    if(e.origin!==location.origin||!e.data||e.data.mbPre!=='done')return;
+    var i=STEPS.map(function(s){return s.k}).indexOf(e.data.step);if(i<0)return;
+    if(!st.steps[e.data.step])st.steps[e.data.step]=Date.now();save();chips();
+    var last=STEPS.every(function(s){return st.steps[s.k]});
+    if(last){$('sheetTxt').innerHTML='<b>두 가지를 모두 마쳤어요.</b> 결과를 확인하신 뒤 마쳐 주세요.';$('sheetBtn').textContent='마치기';$('sheetBtn').onclick=finish}
+    else{var n=STEPS[i+1];$('sheetTxt').innerHTML='<b>'+STEPS[i].t+' 완료.</b> 결과를 확인하신 뒤 다음으로 넘어가 주세요.';$('sheetBtn').textContent='다음: '+n.t;$('sheetBtn').onclick=function(){open(i+1)}}
+    setTimeout(function(){$('sheet').classList.add('show')},700);
+  });
+  $('go').addEventListener('click',function(){var i=0;while(i<STEPS.length&&st.steps[STEPS[i].k])i++;if(i>=STEPS.length)finish();else open(i)});
+  /* 처음 · 이어서 · 끝 */
+  var doneAll=STEPS.every(function(s){return st.steps[s.k]});
+  if(doneAll)finish();
+  else{ if(st.steps.meta){$('go').textContent='이어서 하기'} show('intro') }
+  if(qs.get('reset')){try{localStorage.removeItem(LS)}catch(e){}location.replace(location.pathname+(code!=='lee'?'?d='+code:''))}
+})();
+</script>
+</body>
+</html>

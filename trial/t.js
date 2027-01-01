@@ -1,13 +1,15 @@
-/* 신입 플래너 프리미팅 체험 표시 (/trial/)
-   진행표에서 연 링크(?trial=아이디)로 들어오면, 같은 탭에서 머무는 동안(sessionStorage) 체험 중으로 본다.
-   - MBTrial.tag(제목)  : 체험 중이면 메일 제목 앞에 [체험] 을 붙인다 (실제 고객 메일과 구분)
-   - MBTrial.done(단계) : 진행표에 그 단계 완료를 기록하고, 화면 위에 「진행표로」 안내를 띄운다
-   다른 탭·다른 사람이 연 같은 페이지는 영향을 받지 않는다. */
+/* 신입 플래너 프리미팅 체험 표시 (/trial/) + PRE 미팅 한 링크 진행(/pre/) 연결
+   1) ?trial=아이디 : 체험 진행표에서 연 링크. 같은 탭 동안 메일 제목 앞에 [체험], 제출 시 진행표에 기록.
+   2) ?pre=embed    : /pre/ 화면 안(iframe)에서 연 금융 IQ·베이직. 메일은 평소 그대로, 제출하면 바깥 화면에 완료를 알림.
+   - MBTrial.tag(제목)  : 체험 중일 때만 [체험] 을 붙인다
+   - MBTrial.done(단계) : 체험이면 진행표에 기록, PRE 이면 바깥 화면에 알림 */
 (function () {
-  var K = "mb-trial", id = "";
+  var K = "mb-trial", KE = "mb-pre-embed", id = "", emb = false;
   try {
-    var q = new URLSearchParams(location.search).get("trial");
-    if (q && /^[a-z0-9]{8,16}$/.test(q)) { id = q; sessionStorage.setItem(K, q); }
+    var sp = new URLSearchParams(location.search), q = sp.get("trial");
+    if (sp.get("pre") === "embed" && window.parent !== window) { emb = true; sessionStorage.setItem(KE, "1"); }
+    else if (q && /^[a-z0-9]{8,16}$/.test(q)) { id = q; sessionStorage.setItem(K, q); }
+    else if (sessionStorage.getItem(KE) === "1" && window.parent !== window) { emb = true; }
     else { id = sessionStorage.getItem(K) || ""; }
   } catch (e) {}
   var home = "/trial/?trial=" + id;
@@ -27,9 +29,11 @@
 
   window.MBTrial = {
     id: id,
-    on: !!id,
+    on: !!id || emb,
+    embed: emb,
     tag: function (s) { return id ? "[체험] " + s : s; },
     done: function (step) {
+      if (emb) { try { window.parent.postMessage({ mbPre: "done", step: step }, location.origin); } catch (e) {} return; }
       if (!id) return;
       try {
         fetch("/api/trial", { method: "POST", headers: { "content-type": "application/json" }, keepalive: true,
